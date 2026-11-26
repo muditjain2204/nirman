@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-ivory: #f7f5f0;
+  --color-charcoal: #171717;
+  --color-obsidian: #130c08;
+  --color-pitch: #0a0a0a;
+  --color-neutral-soft: #e8e6e1;
+  --color-accent: #f24e1e;
+  --color-accent-bright: #ff633e;
+  --color-muted-light: #59544e;
+  --color-muted-dark: #a69f96;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #130c08;
+    color: #f7f5f0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #130c08;
+    color: #f7f5f0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ff633e;
+    color: #130c08;
+  }
+}
+
+/* Editorial 12-column Swiss grid backdrop inspired by ref1 */
+.editorial-grid-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(247, 245, 240, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+.editorial-grid-lines-light {
+  background-image: linear-gradient(
+    to right,
+    rgba(23, 23, 23, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+/* Subtle matte studio grain overlay */
+.studio-grain {
+  background-image: radial-gradient(rgba(247, 245, 240, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ff633e;
+  outline-offset: 2px;
+}

@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
+import { FinalCtaSection } from "@/components/FinalCtaSection";
+import { SectionPill } from "@/components/SectionPill";
+import { siteConfig } from "@/config/site";
+import { ACTIVE_SERVICES } from "@/data/services";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description: `Explore ${siteConfig.name} capabilities across business website development, landing pages, website redesigns, and Instagram & Facebook brand systems.`,
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <section className="editorial-grid-lines border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <SectionPill label="Capabilities" tone="dark" />
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <h1 className="text-4xl leading-[0.98] font-semibold tracking-[-0.04em] sm:text-5xl lg:col-span-7 lg:text-[4rem]">
+              Focused digital services built to{" "}
+              <span className="text-[#ff633e]">earn trust and convert.</span>
+            </h1>
+            <p className="text-base leading-relaxed text-[#a69f96] lg:col-span-5">
+              We focus deeply on six core web and social disciplines so every engagement
+              receives dedicated design attention, crisp execution, and clear business
+              alignment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f7f5f0] py-16 text-[#171717] lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {ACTIVE_SERVICES.map((service) => (
+              <article
+                key={service.slug}
+                className="flex flex-col justify-between rounded-[24px] border border-[#171717]/12 bg-white/80 p-8 transition-colors hover:border-[#f24e1e]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs tracking-[0.14em] text-[#f24e1e] uppercase">
+                      {service.index} ·{" "}
+                      {service.category === "web" ? "Web Engineering" : "Social Brand"}
+                    </span>
+                    <span className="rounded-full bg-[#e8e6e1] px-3 py-1 font-mono text-[11px] text-[#59544e]">
+                      {service.timeline}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+                    {service.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#59544e] sm:text-base">
+                    {service.overview}
+                  </p>
+
+                  <div className="mt-6 border-t border-[#171717]/10 pt-5">
+                    <p className="font-mono text-[11px] tracking-[0.14em] text-[#171717]/60 uppercase">
+                      Key Deliverables
+                    </p>
+                    <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {service.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs text-[#171717]/85"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f24e1e]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#171717]/10 pt-5">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#171717] hover:text-[#f24e1e]"
+                  >
+                    <span>View Service Details</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#f24e1e]" />
+                  </Link>
+
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(service.title)}`}
+                    className="rounded-full bg-[#f24e1e] px-4 py-2 text-xs font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
+                  >
+                    Enquire Now
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FinalCtaSection />
+    </>
+  );
+}
