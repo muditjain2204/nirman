@@ -3,6 +3,7 @@ export type AnalyticsEventName =
   | "whatsapp_click"
   | "portfolio_filter"
   | "project_view"
+  | "project_live_visit"
   | "service_view"
   | "enquiry_submit"
   | "package_select";

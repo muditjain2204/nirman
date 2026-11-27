@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Layers3 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
 import { ActionPillButton, SectionPill } from "@/components/SectionPill";
 import { PORTFOLIO_CATEGORIES, ProjectCategory, PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
@@ -22,8 +22,12 @@ export function PortfolioSection() {
   const featuredProject = PROJECTS[0];
 
   return (
-    <section id="work" aria-labelledby="work-heading" className="bg-[#130c08] px-3 py-6 sm:px-6 lg:px-10">
-      {/* Warm Ivory Rounded Editorial Container (ref2 lower showcase silhouette) */}
+    <section
+      id="work"
+      aria-labelledby="work-heading"
+      className="bg-[#130c08] px-3 py-6 sm:px-6 lg:px-10"
+    >
+      {/* Warm Ivory Rounded Editorial Container */}
       <div className="mx-auto max-w-[1440px] rounded-[28px] bg-[#f7f5f0] px-5 py-12 text-[#171717] sm:rounded-[36px] sm:px-8 sm:py-16 lg:px-12 lg:py-20">
         {/* Top Headline Row */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
@@ -43,12 +47,12 @@ export function PortfolioSection() {
             <SectionPill label="Selected Work" tone="light" />
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#171717]/15 bg-[#e8e6e1] px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#59544e] uppercase">
               <Layers3 className="h-3 w-3 text-[#f24e1e]" aria-hidden="true" />
-              <span>Sample Concept Showcases</span>
+              <span>Live Portfolio Showcase</span>
             </span>
           </div>
         </div>
 
-        {/* Ref2-inspired Signature 3-Panel Featured Concept Triptych */}
+        {/* Signature 3-Panel Featured Work Triptych */}
         {featuredProject ? (
           <div className="mt-10">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -72,20 +76,20 @@ export function PortfolioSection() {
                 className="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl bg-[#130c08] p-6 text-[#f7f5f0] sm:p-8 lg:col-span-6 lg:min-h-[340px]"
               >
                 <Image
-                  src="/images/showcase-gradient-identity.jpg"
-                  alt={`${featuredProject.title} editorial visual system`}
+                  src={featuredProject.heroImage}
+                  alt={`${featuredProject.title} live website showcase`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/35" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="font-mono text-xs tracking-[0.14em] text-[#f7f5f0] uppercase">
                     ◆ {featuredProject.mockupPreview.brandMark}
                   </span>
-                  <span className="rounded-full border border-white/25 bg-black/30 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-[#f7f5f0] uppercase backdrop-blur-sm">
-                    {featuredProject.sampleLabel}
+                  <span className="rounded-full border border-white/25 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-[#f7f5f0] uppercase backdrop-blur-sm">
+                    {featuredProject.badgeLabel}
                   </span>
                 </div>
 
@@ -99,7 +103,7 @@ export function PortfolioSection() {
                       {featuredProject.mockupPreview.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/35 px-3 py-1 text-[11px] font-medium text-[#f7f5f0]"
+                          className="rounded-full border border-white/35 bg-black/25 px-3 py-1 text-[11px] font-medium text-[#f7f5f0] backdrop-blur-xs"
                         >
                           {tag}
                         </span>
@@ -127,9 +131,9 @@ export function PortfolioSection() {
 
             <div className="mt-6 flex flex-col justify-between gap-4 border-b border-[#171717]/12 pb-10 sm:flex-row sm:items-center">
               <p className="max-w-lg text-sm leading-relaxed text-[#59544e]">
-                Every sample project below illustrates our approach to layout clarity,
-                industry storytelling, and conversion structure—ready to replace with your
-                live brand story.
+                Explore real shipped work across full e-commerce websites with payment
+                integration, high-craft brand landing pages, real-time software, and
+                AI voice applications.
               </p>
               <ActionPillButton
                 href="/work"
@@ -172,7 +176,7 @@ export function PortfolioSection() {
           </div>
 
           <span className="font-mono text-xs text-[#59544e]">
-            Showing {filteredProjects.length} of {PROJECTS.length} concepts
+            Showing {filteredProjects.length} of {PROJECTS.length} projects
           </span>
         </div>
 
@@ -185,26 +189,26 @@ export function PortfolioSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: index * 0.04 }}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#171717]/12 bg-white/75 transition-colors hover:border-[#f24e1e]/60"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#171717]/12 bg-white/80 transition-colors hover:border-[#f24e1e]/60"
             >
               <div>
-                {/* Visual Thumbnail + Interactive Mini UI Mockup Header */}
+                {/* Visual Thumbnail + Overlay Caption */}
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#171717]">
                   <Image
                     src={project.heroImage}
-                    alt={`${project.title} — ${project.sampleLabel}`}
+                    alt={`${project.title} — ${project.badgeLabel}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/25" />
 
-                  {/* Sample Label + Category Badges */}
+                  {/* Build Type + Category Badges */}
                   <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
                     <span className="rounded-full bg-[#130c08]/85 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-[#f7f5f0] uppercase backdrop-blur-sm">
-                      {project.sampleLabel}
+                      {project.badgeLabel}
                     </span>
-                    <span className="rounded-full bg-[#f24e1e] px-2.5 py-1 font-mono text-[10px] font-medium text-[#f7f5f0]">
+                    <span className="shrink-0 rounded-full bg-[#f24e1e] px-2.5 py-1 font-mono text-[10px] font-medium text-[#f7f5f0]">
                       {project.category}
                     </span>
                   </div>
@@ -239,11 +243,21 @@ export function PortfolioSection() {
                 </div>
               </div>
 
-              {/* Card Footer CTA */}
-              <div className="flex items-center justify-between border-t border-[#171717]/10 px-6 py-4">
-                <span className="font-mono text-[11px] text-[#59544e]">
-                  Case Breakdown
-                </span>
+              {/* Card Footer CTAs: Live URL + Case Breakdown */}
+              <div className="flex items-center justify-between gap-3 border-t border-[#171717]/10 px-6 py-4">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("project_live_visit", { label: project.title })
+                  }
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#171717] transition-colors hover:text-[#f24e1e]"
+                >
+                  <span>Visit Live Site</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+
                 <Link
                   href={`/work/${project.slug}`}
                   onClick={() => trackEvent("project_view", { label: project.title })}

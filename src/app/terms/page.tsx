@@ -47,12 +47,12 @@ export default function TermsPage() {
 
           <div>
             <h2 className="text-xl font-semibold text-[#171717]">
-              3. Sample Showcase Notice
+              3. Portfolio Showcase Notice
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#59544e]">
-              Portfolio entries marked as &ldquo;Sample Concept Showcase&rdquo; represent
-              studio design concepts created to demonstrate capability and industry
-              layout direction.
+              Portfolio entries represent shipped websites, landing pages, software
+              platforms, and AI applications built to demonstrate studio capability
+              and visual engineering direction.
             </p>
           </div>
 

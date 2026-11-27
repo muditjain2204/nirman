@@ -1,4 +1,4 @@
-export type ProjectCategory = "Business Websites" | "Landing Pages" | "Social Media";
+export type ProjectCategory = "Full Websites" | "Landing Pages" | "AI Apps";
 
 export interface ProjectItem {
   slug: string;
@@ -6,8 +6,8 @@ export interface ProjectItem {
   category: ProjectCategory;
   industry: string;
   servicesDelivered: string[];
-  isSample: boolean;
-  sampleLabel: string;
+  badgeLabel: string;
+  liveUrl: string;
   year: string;
   tagline: string;
   shortDescription: string;
@@ -31,300 +31,409 @@ export interface ProjectItem {
 
 export const PORTFOLIO_CATEGORIES: ("All Projects" | ProjectCategory)[] = [
   "All Projects",
-  "Business Websites",
+  "Full Websites",
   "Landing Pages",
-  "Social Media",
+  "AI Apps",
 ];
 
 /**
- * Sample concept portfolio entries.
- * Clearly labeled as sample concept showcases until client case studies are published.
+ * Shipped portfolio showcase across full-stack websites with payments,
+ * bespoke industry landing pages, software web apps, and AI applications.
  */
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: "kanso-artisan-roasters",
-    title: "Kanso Artisan Roasters",
-    category: "Business Websites",
-    industry: "Restaurants & Cafes",
-    servicesDelivered: ["Business Website Development", "Landing Page Design & Development"],
-    isSample: true,
-    sampleLabel: "Sample Concept Showcase",
-    year: "2026",
-    tagline: "Editorial brand home & tasting room booking concept for a specialty coffee roastery.",
-    shortDescription:
-      "A warm ivory and charcoal web experience structured around origin stories, cafe locations, and wholesale enquiries.",
-    overview:
-      "Kanso Artisan Roasters is a studio concept demonstrating how an independent hospitality & roastery brand can present menus, tasting sessions, and wholesale partnerships in one streamlined editorial website.",
-    problemStatement:
-      "Independent cafes and roasteries often rely solely on social links or cluttered PDF menus, making it difficult for diners to find locations or for B2B buyers to send wholesale enquiries.",
-    ourApproach:
-      "We structured an editorial grid that balances sensory storytelling with immediate utility—location hours, seasonal roast highlights, and a clean two-step wholesale enquiry form.",
-    outcome:
-      "Designed to give visitors effortless mobile menu access, clear tasting room direction, and a dedicated B2B contact pathway.",
-    deliverables: [
-      "Multi-page information architecture",
-      "Responsive menu & location showcase",
-      "Wholesale & event enquiry workflow",
-      "WhatsApp reservation quick-link",
-    ],
-    heroImage: "/images/work-website-showcase.jpg",
-    galleryImages: [
-      {
-        src: "/images/work-website-showcase.jpg",
-        caption: "Editorial desktop homepage composition and typographic hierarchy.",
-      },
-      {
-        src: "/images/showcase-gradient-identity.jpg",
-        caption: "Warm roasted amber & espresso brand atmosphere treatment.",
-      },
-    ],
-    accentColor: "#FF5B22",
-    mockupPreview: {
-      brandMark: "KANSO ROASTERY",
-      domain: "kansoroasters.example",
-      headline: "Single-Origin Craft, Poured Daily.",
-      subline: "Small-batch roasting, neighborhood tasting rooms, and hospitality supply.",
-      ctaLabel: "Reserve a Tasting",
-      tags: ["Hospitality", "Editorial UI", "Mobile-First"],
-    },
-  },
-  {
-    slug: "aurelia-atelier-launch",
-    title: "Aurelia Bespoke Studio",
-    category: "Landing Pages",
-    industry: "Fashion & Clothing",
-    servicesDelivered: ["Landing Page Design & Development", "Social Media Content & Creative Design"],
-    isSample: true,
-    sampleLabel: "Sample Concept Showcase",
-    year: "2026",
-    tagline: "Capsule collection launch page with private studio appointment booking.",
-    shortDescription:
-      "High-contrast editorial lookbook layout built for a bespoke clothing atelier launching a seasonal capsule.",
-    overview:
-      "Aurelia Bespoke Studio showcases how fashion labels and boutique studios can turn seasonal collection drops into high-intent private consultation bookings.",
-    problemStatement:
-      "Static image galleries fail to convey garment craftsmanship or guide interested shoppers toward booking an in-studio or virtual fitting.",
-    ourApproach:
-      "Built an asymmetric editorial scroll rhythm combining full-bleed campaign imagery, fabric specification callouts, and an unobtrusive sticky appointment drawer.",
-    outcome:
-      "Creates a memorable digital lookbook experience engineered to drive private fitting requests and WhatsApp consultations.",
-    deliverables: [
-      "Campaign launch landing page",
-      "Lookbook visual grid & motion choreography",
-      "Private fitting booking form",
-      "Matching Instagram launch carousel templates",
-    ],
-    heroImage: "/images/showcase-amber-portrait.jpg",
-    galleryImages: [
-      {
-        src: "/images/showcase-amber-portrait.jpg",
-        caption: "Editorial campaign mood and warm studio lighting direction.",
-      },
-      {
-        src: "/images/work-social-showcase.jpg",
-        caption: "Coordinated social launch print & carousel assets.",
-      },
-    ],
-    accentColor: "#FF5B22",
-    mockupPreview: {
-      brandMark: "AURELIA ATELIER",
-      domain: "aureliaatelier.example",
-      headline: "Tailored Silhouettes. Quiet Precision.",
-      subline: "Autumn capsule lookbook & private studio fitting appointments.",
-      ctaLabel: "Book Private Fitting",
-      tags: ["Fashion", "Launch Page", "Art Direction"],
-    },
-  },
-  {
-    slug: "prana-care-clinics",
-    title: "Prana Care Clinics",
-    category: "Business Websites",
-    industry: "Healthcare & Clinics",
-    servicesDelivered: ["Website Redesign", "Business Website Development"],
-    isSample: true,
-    sampleLabel: "Sample Concept Showcase",
-    year: "2026",
-    tagline: "Calm, trustworthy clinic website redesign focused on doctor clarity and patient bookings.",
-    shortDescription:
-      "Restructured healthcare website concept replacing dense legacy pages with clear specialties and appointment steps.",
-    overview:
-      "Prana Care Clinics illustrates how a multi-specialty medical practice can modernize its digital trust through clear hierarchy, accessible typography, and straightforward appointment scheduling.",
-    problemStatement:
-      "Patients searching on mobile frequently encounter cluttered clinic sites with buried contact numbers, confusing department lists, and outdated visuals.",
-    ourApproach:
-      "Prioritized calm readability, accessible contrast, structured doctor & specialty cards, and immediate click-to-call / WhatsApp booking options.",
-    outcome:
-      "Delivers an accessible, reassuring patient experience where finding a specialist takes seconds on any mobile device.",
-    deliverables: [
-      "Legacy site UX & accessibility audit",
-      "Specialty & practitioner directory structure",
-      "Mobile-first appointment enquiry flow",
-      "Performance-tuned responsive pages",
-    ],
-    heroImage: "/images/showcase-gradient-identity.jpg",
-    galleryImages: [
-      {
-        src: "/images/showcase-gradient-identity.jpg",
-        caption: "Warm visual system and calm structural tone.",
-      },
-      {
-        src: "/images/work-website-showcase.jpg",
-        caption: "Desktop and responsive patient journey layout.",
-      },
-    ],
-    accentColor: "#FF5B22",
-    mockupPreview: {
-      brandMark: "PRANA CARE",
-      domain: "pranacare.example",
-      headline: "Thoughtful Care, Clearly Organized.",
-      subline: "Find your specialist, review clinic hours, and request appointments in seconds.",
-      ctaLabel: "Book Consultation",
-      tags: ["Healthcare", "Redesign", "Accessibility"],
-    },
-  },
-  {
-    slug: "monolith-residences",
-    title: "Monolith Living Residences",
-    category: "Landing Pages",
-    industry: "Real Estate",
-    servicesDelivered: ["Landing Page Design & Development", "Facebook Management"],
-    isSample: true,
-    sampleLabel: "Sample Concept Showcase",
-    year: "2026",
-    tagline: "Architectural property launch landing page built for qualified site-visit enquiries.",
-    shortDescription:
-      "High-intent property showcase pairing floor-plan clarity, neighborhood highlights, and instant brochure requests.",
-    overview:
-      "Monolith Living Residences demonstrates an architectural real estate landing page built to capture serious homebuyer enquiries from paid campaigns.",
-    problemStatement:
-      "Generic real estate microsites overwhelm buyers with popups before answering core questions about configuration, location, and connectivity.",
-    ourApproach:
-      "Designed a crisp, structured narrative presenting spatial highlights, interactive configuration tabs, location advantages, and a clean site-visit request form.",
-    outcome:
-      "Gives prospective buyers complete clarity before submitting an enquiry, improving lead quality for sales teams.",
-    deliverables: [
-      "Architectural landing page design & build",
-      "Interactive floor configuration showcase",
-      "Site-visit & brochure enquiry integration",
-      "Facebook lead-generation creative pack",
-    ],
-    heroImage: "/images/work-website-showcase.jpg",
-    galleryImages: [
-      {
-        src: "/images/work-website-showcase.jpg",
-        caption: "Primary hero frame and spatial highlights grid.",
-      },
-      {
-        src: "/images/showcase-amber-portrait.jpg",
-        caption: "Warm architectural dusk mood visual.",
-      },
-    ],
-    accentColor: "#FF5B22",
-    mockupPreview: {
-      brandMark: "MONOLITH LIVING",
-      domain: "monolithliving.example",
-      headline: "Spaces Shaped Around Light & Calm.",
-      subline: "3 & 4 BHK architectural residences with open courtyard terraces.",
-      ctaLabel: "Schedule Site Visit",
-      tags: ["Real Estate", "Lead Capture", "Responsive"],
-    },
-  },
-  {
-    slug: "sutra-botanicals-social",
-    title: "Sutra Botanicals Creative System",
-    category: "Social Media",
-    industry: "Retail & D2C Brands",
+    slug: "maa-laxmi-store",
+    title: "MAA LAXMI",
+    category: "Full Websites",
+    industry: "Ethnic Apparel & Sarees",
     servicesDelivered: [
-      "Instagram Management",
-      "Social Media Content & Creative Design",
-      "Facebook Management",
+      "Business Website Development",
+      "E-Commerce Storefront",
+      "Payment Gateway Integration",
     ],
-    isSample: true,
-    sampleLabel: "Sample Concept Showcase",
+    badgeLabel: "Full Website · Payment Integration",
+    liveUrl: "https://maalaxmistore.vercel.app/",
     year: "2026",
-    tagline: "Cohesive Instagram & Facebook editorial content system for a D2C skincare brand.",
+    tagline:
+      "Full-fledged handcrafted Indian saree e-commerce website with online checkout and payment integration.",
     shortDescription:
-      "Modular carousel templates, product storytelling frames, and monthly content grid architecture.",
+      "Premium Indian saree storefront spanning Banarasi, Silk, Cotton, and Kanjivaram weaves with full cart, catalog filtering, and payment integration.",
     overview:
-      "Sutra Botanicals showcases how Nirman Studio builds repeatable, unmistakable social visual systems that elevate D2C brands beyond disconnected promotional graphics.",
+      "MAA LAXMI is a complete e-commerce web application built to showcase authentic handcrafted Indian sarees online—combining rich editorial textile presentation with a smooth end-to-end shopping and payment checkout experience.",
     problemStatement:
-      "Many consumer brands publish inconsistent fonts, colors, and layouts across reels, carousels, and Facebook updates—weakening brand recall.",
+      "Traditional ethnic wear retailers often rely on scattered WhatsApp catalogs or clunky template stores that fail to convey weave quality or handle seamless online payments.",
     ourApproach:
-      "Created a disciplined typographic and color grid spanning educational carousels, ingredient breakdowns, launch announcements, and story formats.",
+      "Designed a warm luxury storefront with curated fabric collections, fast mobile browsing, structured product pages, cart management, and integrated online payment processing.",
     outcome:
-      "Establishes instant visual recognition across Instagram and Facebook feeds with reusable monthly templates.",
+      "Delivered a production e-commerce experience supporting pan-India online orders with clear category discovery and streamlined checkout.",
     deliverables: [
-      "Instagram grid visual language",
-      "12+ modular carousel & post layouts",
-      "Facebook campaign banner adaptations",
-      "Monthly content calendar blueprint",
+      "Full-stack Next.js e-commerce storefront",
+      "Category & fabric collection architecture",
+      "Shopping cart & checkout flow",
+      "Online payment gateway integration",
     ],
-    heroImage: "/images/work-social-showcase.jpg",
+    heroImage: "/images/projects/maa-laxmi-store.webp",
     galleryImages: [
       {
-        src: "/images/work-social-showcase.jpg",
-        caption: "Curated print & mobile social grid specimens.",
-      },
-      {
-        src: "/images/showcase-gradient-identity.jpg",
-        caption: "Campaign color accent & backdrop templates.",
-      },
-    ],
-    accentColor: "#FF5B22",
-    mockupPreview: {
-      brandMark: "SUTRA BOTANICALS",
-      domain: "@sutrabotanicals.example",
-      headline: "Pure Rituals. Editorial Storytelling.",
-      subline: "Coordinated Instagram carousels, story kits & Facebook seasonal drops.",
-      ctaLabel: "View Creative Pack",
-      tags: ["Instagram", "Social Design", "D2C"],
-    },
-  },
-  {
-    slug: "kinetics-precision-b2b",
-    title: "Kinetics Precision Systems",
-    category: "Business Websites",
-    industry: "Manufacturing & B2B",
-    servicesDelivered: ["Website Redesign", "Business Website Development"],
-    isSample: true,
-    sampleLabel: "Sample Concept Showcase",
-    year: "2026",
-    tagline: "Modern industrial B2B website architecture built for spec clarity and RFQ conversion.",
-    shortDescription:
-      "Structured capability showcase replacing dated PDF catalogs with clean scannable product specifications.",
-    overview:
-      "Kinetics Precision Systems demonstrates how B2B manufacturers can project engineering precision online to win domestic and international procurement enquiries.",
-    problemStatement:
-      "Outdated industrial websites hide manufacturing tolerances, quality certifications, and contact pathways behind clunky navigation.",
-    ourApproach:
-      "Applied strict Swiss grid clarity—monospace technical specs, clean capability matrices, downloadable spec sheet hooks, and a direct RFQ enquiry module.",
-    outcome:
-      "Presents engineering capability with immediate credibility for procurement leads and international partners.",
-    deliverables: [
-      "B2B capability & specification architecture",
-      "Technical matrix responsive tables",
-      "RFQ / quote enquiry form",
-      "Clean SEO page hierarchy",
-    ],
-    heroImage: "/images/showcase-gradient-identity.jpg",
-    galleryImages: [
-      {
-        src: "/images/showcase-gradient-identity.jpg",
-        caption: "Industrial color system and crisp visual contrast.",
+        src: "/images/projects/maa-laxmi-store.webp",
+        caption: "Handcrafted saree hero showcase and flagship collection presentation.",
       },
       {
         src: "/images/work-website-showcase.jpg",
-        caption: "Desktop specification layout and structured navigation.",
+        caption: "Responsive storefront browsing and mobile checkout layout.",
       },
     ],
     accentColor: "#FF5B22",
     mockupPreview: {
-      brandMark: "KINETICS SYSTEMS",
-      domain: "kineticssystems.example",
-      headline: "Precision Engineering Built to Spec.",
-      subline: "CNC fabrication, industrial tolerances, and global B2B fulfillment.",
-      ctaLabel: "Request Capabilities",
-      tags: ["Manufacturing", "B2B", "Website Redesign"],
+      brandMark: "MAA LAXMI",
+      domain: "maalaxmistore.vercel.app",
+      headline: "Timeless Elegance, Woven with Tradition.",
+      subline:
+        "Banarasi, Silk, Cotton, and Kanjivaram sarees crafted with integrated online checkout.",
+      ctaLabel: "Explore Storefront",
+      tags: ["E-Commerce", "Payment Integration", "Next.js"],
+    },
+  },
+  {
+    slug: "kanak-fine-jewels",
+    title: "KANAK | Fine Jewels",
+    category: "Landing Pages",
+    industry: "Fine Jewellery & Bridal",
+    servicesDelivered: ["Landing Page Design & Development", "Editorial Visual Direction"],
+    badgeLabel: "Jewellery Landing Page",
+    liveUrl: "https://kanak-lime.vercel.app/",
+    year: "2026",
+    tagline:
+      "Luxury jewellery landing page showcasing certified solitaires, natural gemstones, and bespoke bridal heirlooms.",
+    shortDescription:
+      "High-craft jewellery showcase pairing luminous solitaire imagery, refined serif hierarchy, and private bridal consultation pathways.",
+    overview:
+      "KANAK Fine Jewels is a luxury jewellery landing page created to spotlight certified solitaires, natural gemstones, and heirloom bridal pieces with timeless visual poise.",
+    problemStatement:
+      "Fine jewellery buyers expect quiet prestige and clarity around craftsmanship—overcrowded discount banners undermine trust in high-ticket pieces.",
+    ourApproach:
+      "Built an editorial showcase rhythm with generous negative space, crisp typographic contrast, curated piece highlights, and smooth scroll choreography.",
+    outcome:
+      "Presents high-value bridal and solitaire collections in a trustworthy digital showroom tailored for high-intent customer enquiries.",
+    deliverables: [
+      "Bespoke luxury jewellery landing page",
+      "Curated collection & craftsmanship sections",
+      "Responsive mobile-first visual layout",
+      "Enquiry & private appointment calls-to-action",
+    ],
+    heroImage: "/images/projects/kanak-fine-jewels.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/kanak-fine-jewels.jpg",
+        caption: "Fine solitaire and gemstone showcase photography treatment.",
+      },
+      {
+        src: "/images/showcase-amber-portrait.jpg",
+        caption: "Warm editorial luxury tone and visual pacing.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "KANAK FINE JEWELS",
+      domain: "kanak-lime.vercel.app",
+      headline: "Timeless Brilliance.",
+      subline:
+        "Certified solitaires, natural gemstones, and bespoke bridal heirlooms.",
+      ctaLabel: "View Collection",
+      tags: ["Jewellery", "Landing Page", "Luxury UI"],
+    },
+  },
+  {
+    slug: "sugandh-parfumerie",
+    title: "SUGANDH",
+    category: "Landing Pages",
+    industry: "Haute Parfumerie & Fragrances",
+    servicesDelivered: ["Landing Page Design & Development", "Brand Storytelling UI"],
+    badgeLabel: "Perfume Landing Page",
+    liveUrl: "https://sugandh-henna.vercel.app/",
+    year: "2026",
+    tagline:
+      "Haute parfumerie landing page blending sacred Indian botanicals, Kashmiri saffron, and Grasse extraction artistry.",
+    shortDescription:
+      "Sensory fragrance showcase highlighting signature scent profiles, botanical notes, and luxury bottle storytelling.",
+    overview:
+      "SUGANDH is a niche luxury fragrance landing page designed to translate aroma, heritage ingredients, and artisanal perfumery into an atmospheric web narrative.",
+    problemStatement:
+      "Selling fragrances online requires evocative sensory storytelling—plain product cards cannot communicate top, heart, and base note character.",
+    ourApproach:
+      "Crafted a rich editorial layout pairing dramatic dark-and-gold bottle imagery with structured fragrance note breakdowns across fresh, floral, and woody accords.",
+    outcome:
+      "Elevates brand perception into haute parfumerie territory while guiding visitors effortlessly through signature scents.",
+    deliverables: [
+      "Atmospheric fragrance hero & scroll narrative",
+      "Botanical & olfactory note breakdown UI",
+      "Mobile-responsive editorial visual system",
+      "Brand launch showcase deployment",
+    ],
+    heroImage: "/images/projects/sugandh-parfumerie.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/sugandh-parfumerie.jpg",
+        caption: "Signature gold-accented fragrance hero visual.",
+      },
+      {
+        src: "/images/showcase-gradient-identity.jpg",
+        caption: "Rich atmospheric color contrast and editorial framing.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "SUGANDH PARFUMERIE",
+      domain: "sugandh-henna.vercel.app",
+      headline: "The Art of Unforgettable.",
+      subline:
+        "Luxury Indian haute parfumerie blending sacred botanicals and Grasse extraction.",
+      ctaLabel: "Discover Scents",
+      tags: ["Fragrance", "Landing Page", "Art Direction"],
+    },
+  },
+  {
+    slug: "vastraa-couture",
+    title: "VASTRAA",
+    category: "Landing Pages",
+    industry: "Fashion & Ready-Made Clothing",
+    servicesDelivered: ["Landing Page Design & Development", "Interactive Lookbook UI"],
+    badgeLabel: "Clothing Landing Page",
+    liveUrl: "https://vastraa-flame.vercel.app/",
+    year: "2026",
+    tagline:
+      "Immersive fashion showroom landing page featuring contemporary menswear, artisanal womenswear, and royal couture.",
+    shortDescription:
+      "Editorial apparel showcase built around new arrivals, menswear & womenswear lookbooks, and modern fashion storytelling.",
+    overview:
+      "VASTRAA is a luxury ready-made clothing landing page engineered as an immersive digital showroom across contemporary menswear, artisanal womenswear, and couture lines.",
+    problemStatement:
+      "Fashion labels need dynamic visual pacing that lets silhouettes breathe while keeping collection navigation intuitive on mobile devices.",
+    ourApproach:
+      "Structured bold campaign lookbook frames alongside clean category splits for menswear, womenswear, and seasonal arrivals.",
+    outcome:
+      "Creates a standout fashion-house presence with smooth motion and crisp lookbook presentation.",
+    deliverables: [
+      "Immersive apparel showroom landing page",
+      "Menswear & womenswear collection showcase",
+      "Editorial campaign imagery choreography",
+      "Responsive performance-tuned build",
+    ],
+    heroImage: "/images/projects/vastraa-couture.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/vastraa-couture.jpg",
+        caption: "Editorial womenswear lookbook specimen from the live showroom.",
+      },
+      {
+        src: "/images/work-social-showcase.jpg",
+        caption: "Coordinated lookbook grid and fashion framing.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "VASTRAA COUTURE",
+      domain: "vastraa-flame.vercel.app",
+      headline: "Wear Your Story.",
+      subline:
+        "Contemporary menswear, artisanal womenswear, new arrivals, and royal couture.",
+      ctaLabel: "Enter Showroom",
+      tags: ["Fashion", "Landing Page", "Lookbook"],
+    },
+  },
+  {
+    slug: "smartroad-ai",
+    title: "SmartRoad AI",
+    category: "Full Websites",
+    industry: "Civic Tech & Infrastructure",
+    servicesDelivered: ["Business Website Development", "Full-Stack Web Platform"],
+    badgeLabel: "Personal Project Platform",
+    liveUrl: "https://startup-self-six.vercel.app/",
+    year: "2026",
+    tagline:
+      "AI road damage detection and public infrastructure repair contract platform with competitive contractor bidding.",
+    shortDescription:
+      "Full-stack web platform enabling AI road inspection reporting, verified contractor onboarding, competitive bidding, and PostGIS allocation.",
+    overview:
+      "SmartRoad AI is a full-stack web platform built for civic infrastructure workflows—connecting AI-detected road damage reports with verified repair contractors through transparent competitive bidding and geospatial allocation.",
+    problemStatement:
+      "Municipal road repairs suffer from fragmented damage reporting, opaque contractor selection, and limited progress visibility.",
+    ourApproach:
+      "Architected a structured multi-role web application bringing together damage detection flows, geospatial mapping concepts, and contractor bidding dashboards.",
+    outcome:
+      "Demonstrates full-stack product execution from public landing narrative to structured data-backed platform workflows.",
+    deliverables: [
+      "Full-stack Next.js web application",
+      "AI damage detection & reporting workflow",
+      "Contractor bidding & PostGIS allocation views",
+      "Responsive product landing & dashboard UI",
+    ],
+    heroImage: "/images/projects/smartroad-ai.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/smartroad-ai.jpg",
+        caption: "Civic road damage visual narrative and hero framing.",
+      },
+      {
+        src: "/images/work-website-showcase.jpg",
+        caption: "Structured web platform layout and multi-step interface.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "SMARTROAD AI",
+      domain: "startup-self-six.vercel.app",
+      headline: "Building Smarter Roads Through AI.",
+      subline:
+        "Detect road damage with AI, connect verified contractors, and manage repairs.",
+      ctaLabel: "Explore Platform",
+      tags: ["Full-Stack", "Civic Tech", "Geospatial"],
+    },
+  },
+  {
+    slug: "lakkadhaara-furniture",
+    title: "Lakkadhaara",
+    category: "Landing Pages",
+    industry: "Handcrafted Solid Wood Furniture",
+    servicesDelivered: ["Landing Page Design & Development", "Product Catalog Showcase"],
+    badgeLabel: "Furniture Landing Page",
+    liveUrl: "https://furniture-nu-kohl.vercel.app/",
+    year: "2026",
+    tagline:
+      "Luxury handcrafted solid wood furniture landing page featuring Sheesham & Mango wood artistry.",
+    shortDescription:
+      "Warm architectural furniture showcase highlighting heirloom wooden silhouettes, custom finishes, and nationwide white-glove delivery.",
+    overview:
+      "Lakkadhaara is a bespoke furniture landing page crafted to present solid Sheesham and Mango wood pieces with architectural warmth and clear buyer confidence.",
+    problemStatement:
+      "Artisanal furniture brands struggle when generic catalog templates hide wood grain craftsmanship, customization options, and delivery assurances.",
+    ourApproach:
+      "Paired full-bleed interior photography with clean product showcase cards, material highlights, and custom-order enquiry pathways.",
+    outcome:
+      "Communicates heirloom woodcraft quality immediately and guides interior buyers toward custom furniture enquiries.",
+    deliverables: [
+      "Luxury furniture showcase landing page",
+      "Product highlight cards & material storytelling",
+      "White-glove delivery & trust indicators",
+      "Responsive desktop and mobile polish",
+    ],
+    heroImage: "/images/projects/lakkadhaara-furniture.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/lakkadhaara-furniture.jpg",
+        caption: "Handcrafted solid wood interior hero banner.",
+      },
+      {
+        src: "/images/showcase-amber-portrait.jpg",
+        caption: "Warm timber & studio palette direction.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "LAKKADHAARA",
+      domain: "furniture-nu-kohl.vercel.app",
+      headline: "Luxury Handcrafted Wooden Furniture.",
+      subline:
+        "Custom designs, heirloom Sheesham & Mango wood artistry, and white-glove delivery.",
+      ctaLabel: "Browse Furniture",
+      tags: ["Furniture", "Landing Page", "Craftsmanship"],
+    },
+  },
+  {
+    slug: "omegleplus",
+    title: "OmeglePlus",
+    category: "Full Websites",
+    industry: "Real-Time Communication Software",
+    servicesDelivered: ["Business Website Development", "Software Product UI"],
+    badgeLabel: "Software Website",
+    liveUrl: "https://omegleplus.vercel.app/",
+    year: "2026",
+    tagline:
+      "Instant live video and text discovery software web application engineered for zero-confusion onboarding.",
+    shortDescription:
+      "Clean, responsive real-time video and text chat software website designed for instant matching and frictionless browser sessions.",
+    overview:
+      "OmeglePlus is a software web product built around instant live video and text discovery—stripping away cluttered controls in favor of fast, clear browser-based sessions.",
+    problemStatement:
+      "Browser-based chat tools often suffer from dated interfaces, confusing popups, and poor mobile ergonomics that drive users away before connecting.",
+    ourApproach:
+      "Built a crisp modern software interface focused on immediate clarity, instant session controls, and responsive desktop/mobile video layout.",
+    outcome:
+      "Provides a fast, zero-confusion real-time web experience accessible straight from the browser.",
+    deliverables: [
+      "Software product website & web interface",
+      "Instant live video & text session UI",
+      "Responsive layout across desktop and mobile",
+      "Fast Next.js production deployment",
+    ],
+    heroImage: "/images/projects/omegleplus.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/omegleplus.jpg",
+        caption: "Real-time dual-stream video and text interface showcase.",
+      },
+      {
+        src: "/images/showcase-gradient-identity.jpg",
+        caption: "High-contrast product UI accent system.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "OMEGLEPLUS",
+      domain: "omegleplus.vercel.app",
+      headline: "Instant Live Video & Text Discovery.",
+      subline: "Zero-confusion browser-based real-time video and text matching.",
+      ctaLabel: "Launch App",
+      tags: ["Software", "Real-Time Web", "Video UI"],
+    },
+  },
+  {
+    slug: "voice-interview-ai",
+    title: "VoiceInterview AI",
+    category: "AI Apps",
+    industry: "EdTech & Conversational AI",
+    servicesDelivered: ["AI Web App Development", "Voice Interface & UX Design"],
+    badgeLabel: "AI App Website",
+    liveUrl: "https://voice-interview-practice.vercel.app/",
+    year: "2026",
+    tagline:
+      "AI-powered voice conversation application for realistic spoken interview practice and feedback.",
+    shortDescription:
+      "Interactive AI voice application enabling candidates to practice real-time spoken mock interviews with natural conversational flow.",
+    overview:
+      "VoiceInterview AI is an interactive AI web application designed to help job seekers practice realistic interviews through natural voice conversations rather than static text forms.",
+    problemStatement:
+      "Traditional interview prep relies on reading static question lists, leaving candidates unprepared for the pacing and pressure of live spoken interviews.",
+    ourApproach:
+      "Created a focused, distraction-free voice interaction interface with clear acoustic state feedback, intuitive session controls, and low-latency web UX.",
+    outcome:
+      "Delivers an engaging AI voice practice workflow directly in the browser without heavy setup.",
+    deliverables: [
+      "Interactive AI voice web application",
+      "Conversational audio session UI & controls",
+      "Responsive dark-mode product experience",
+      "Production Vercel deployment",
+    ],
+    heroImage: "/images/projects/voice-interview-ai.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/voice-interview-ai.jpg",
+        caption: "VoiceInterview AI acoustic waveform and dark studio interface.",
+      },
+      {
+        src: "/images/work-website-showcase.jpg",
+        caption: "Clean session layout and responsive web controls.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "VOICEINTERVIEW AI",
+      domain: "voice-interview-practice.vercel.app",
+      headline: "Practice Interviews with AI Voice.",
+      subline:
+        "Realistic spoken interview simulations powered by conversational AI.",
+      ctaLabel: "Start Practice",
+      tags: ["AI App", "Voice UX", "Conversational AI"],
     },
   },
 ];

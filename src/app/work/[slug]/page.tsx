@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers3 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink, Layers3 } from "lucide-react";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
 import { getProjectBySlug, getRelatedProjects, PROJECTS } from "@/data/projects";
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} (${project.sampleLabel})`,
+    title: `${project.title} — ${project.badgeLabel}`,
     description: project.tagline,
     openGraph: {
       images: [project.heroImage],
@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({
             <SectionPill label={project.category} tone="dark" />
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f24e1e]/20 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#ff633e] uppercase">
               <Layers3 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{project.sampleLabel}</span>
+              <span>{project.badgeLabel}</span>
             </span>
           </div>
 
@@ -67,12 +67,23 @@ export default async function ProjectDetailPage({
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#a69f96]">
                 {project.tagline}
               </p>
+              <div className="mt-6">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#f24e1e] px-5 py-2.5 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
+                >
+                  <span>Visit Live Website</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 border-t border-white/12 pt-5 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div>
                 <p className="font-mono text-[10px] tracking-[0.14em] text-[#a69f96] uppercase">
-                  Client Industry
+                  Industry
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[#f7f5f0]">
                   {project.industry}
@@ -80,7 +91,7 @@ export default async function ProjectDetailPage({
               </div>
               <div>
                 <p className="font-mono text-[10px] tracking-[0.14em] text-[#a69f96] uppercase">
-                  Concept Year
+                  Launch Year
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[#f7f5f0]">{project.year}</p>
               </div>
@@ -110,11 +121,17 @@ export default async function ProjectDetailPage({
                 <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
               </div>
-              <span className="font-mono text-[11px] text-[#a69f96]">
-                {project.mockupPreview.domain} · Concept Preview
-              </span>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#a69f96] transition-colors hover:text-[#ff633e]"
+              >
+                <span>{project.mockupPreview.domain}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
               <span className="font-mono text-[10px] text-[#ff633e] uppercase">
-                {project.sampleLabel}
+                {project.badgeLabel}
               </span>
             </div>
 
@@ -133,9 +150,15 @@ export default async function ProjectDetailPage({
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-[#f24e1e] px-5 py-2.5 text-xs font-semibold text-[#f7f5f0]">
-                    {project.mockupPreview.ctaLabel}
-                  </span>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#f24e1e] px-5 py-2.5 text-xs font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
+                  >
+                    <span>{project.mockupPreview.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                   {project.mockupPreview.tags.map((tag) => (
                     <span
                       key={tag}
@@ -208,7 +231,7 @@ export default async function ProjectDetailPage({
                   04 · Project Outcome
                 </span>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-                  Intended Experience &amp; Value
+                  Delivered Experience &amp; Value
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-[#59544e]">
                   {project.outcome}
@@ -232,8 +255,8 @@ export default async function ProjectDetailPage({
 
                 <div className="mt-8 border-t border-[#171717]/12 pt-6">
                   <p className="text-xs leading-relaxed text-[#59544e]">
-                    Want a tailored structure like this built specifically for your
-                    business?
+                    Want a tailored website, landing page, or AI web product built for
+                    your brand?
                   </p>
                   <Link
                     href={`/contact?service=${encodeURIComponent(project.servicesDelivered[0] || "Business Website Development")}`}
@@ -276,7 +299,7 @@ export default async function ProjectDetailPage({
           {/* Related Projects */}
           <div className="mt-16 border-t border-[#171717]/12 pt-12">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-semibold tracking-tight">Related Concepts</h2>
+              <h2 className="text-2xl font-semibold tracking-tight">Related Projects</h2>
               <Link
                 href="/work"
                 className="text-sm font-semibold text-[#f24e1e] hover:underline"
@@ -292,12 +315,12 @@ export default async function ProjectDetailPage({
                   className="group flex flex-col justify-between rounded-2xl border border-[#171717]/12 bg-white p-6 transition-colors hover:border-[#f24e1e]"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs text-[#f24e1e] uppercase">
                         {rel.category}
                       </span>
                       <span className="font-mono text-[11px] text-[#59544e]">
-                        {rel.sampleLabel}
+                        {rel.badgeLabel}
                       </span>
                     </div>
                     <h3 className="mt-3 text-xl font-semibold text-[#171717] group-hover:text-[#f24e1e]">
