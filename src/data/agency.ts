@@ -25,9 +25,15 @@ export interface IndustryItem {
   focus: string;
 }
 
+export interface PackageFeatureGroup {
+  heading: string;
+  items: string[];
+}
+
 export interface PackageTier {
   id: string;
   name: string;
+  packTitle: string;
   badge: string;
   startingPrice: string;
   priceNote: string;
@@ -35,9 +41,22 @@ export interface PackageTier {
   timeline: string;
   support: string;
   description: string;
+  extendsFrom?: string;
   deliverables: string[];
+  featureGroups: PackageFeatureGroup[];
+  offerCallout?: {
+    badge: string;
+    text: string;
+  };
   highlighted?: boolean;
   ctaLabel: string;
+}
+
+export interface PackComparisonRow {
+  feature: string;
+  starter: string;
+  business: string;
+  premium: string;
 }
 
 export const TRUST_POINTS: TrustPoint[] = [
@@ -249,14 +268,15 @@ export const PRICING_PACKAGES: PackageTier[] = [
   {
     id: "starter-website",
     name: "Starter Website",
-    badge: "Essential Launch",
+    packTitle: "Starter Pack – Build Your Digital Presence",
+    badge: "Starter Pack · Essential Launch",
     startingPrice: "From ₹20,000",
     priceNote: "Final pricing determined by exact scope & content volume.",
     pagesScope: "1 – 3 custom pages or high-focus landing page",
     timeline: "Approx. 1 – 2 weeks",
     support: "Post-launch handover + 2 weeks stabilization support",
     description:
-      "Ideal for startups, solo founders, or campaigns needing a sharp, custom-designed online presence quickly.",
+      "Helps local shops, retailers, and showrooms establish their digital presence and attract customers online with Instagram, Facebook, and a Business Landing Page.",
     deliverables: [
       "Original custom UI design (zero generic templates)",
       "Responsive mobile, tablet & desktop layout",
@@ -264,19 +284,51 @@ export const PRICING_PACKAGES: PackageTier[] = [
       "On-page SEO essentials & fast asset loading",
       "2 structured revision rounds included",
     ],
+    featureGroups: [
+      {
+        heading: "1. Instagram Management",
+        items: [
+          "Instagram business account setup (if not already active)",
+          "On-site shop/showroom video shooting & reel editing",
+          "~5–6 reels/month (Week 1: 2 reels; following weeks: 1/week)",
+        ],
+      },
+      {
+        heading: "2. Facebook Management",
+        items: [
+          "Facebook business page creation (if required)",
+          "On-site shop/showroom video shooting & promotional editing",
+          "Regular social media publishing & page management",
+        ],
+      },
+      {
+        heading: "3. Business Landing Page",
+        items: [
+          "Shop/showroom address, photos, videos & contact info",
+          "Product or upcoming product listings (if requested)",
+          "Optional payment integration (extra charge) & monthly care plans",
+        ],
+      },
+    ],
+    offerCallout: {
+      badge: "Premium Upgrade Opportunity",
+      text: "Upgrade to Premium Pack for 3 months of marketing at the price of 1 month (~20 reels over 3 months).",
+    },
     ctaLabel: "Request Starter Quote",
   },
   {
     id: "business-website",
     name: "Business Website",
-    badge: "Most Versatile",
+    packTitle: "Business Pack – Complete Digital Business Presence",
+    badge: "Business Pack · Most Versatile",
     startingPrice: "Custom Scope · ₹35,000+",
     priceNote: "Tailored to page count, custom mockups, and integrations.",
     pagesScope: "5 – 8 custom pages (Home, Services, Work, About, Contact)",
     timeline: "Approx. 2 – 4 weeks",
     support: "Guided team walkthrough + 30 days post-launch support",
     description:
-      "Built for growing businesses ready to replace an outdated site or establish an authoritative digital presence.",
+      "An extension of the Starter Pack—built for growing businesses ready for complete website development, online payments, shipping, and SEO visibility.",
+    extendsFrom: "Includes Everything in Starter Pack +",
     deliverables: [
       "Complete custom brand & layout direction",
       "Interactive portfolio or service showcase architecture",
@@ -284,20 +336,34 @@ export const PRICING_PACKAGES: PackageTier[] = [
       "Open Graph, sitemap, robots & schema metadata",
       "3 structured revision rounds & cross-browser QA",
     ],
+    featureGroups: [
+      {
+        heading: "Additional Business Website Functionalities",
+        items: [
+          "All Starter Pack services (Instagram, Facebook & Landing Page)",
+          "Complete multi-page business website development",
+          "Payment gateway integration for direct online payments",
+          "Shipping & delivery service integration for order dispatch",
+          "One dedicated type of SEO optimization for search visibility",
+        ],
+      },
+    ],
     highlighted: true,
     ctaLabel: "Get Business Quote",
   },
   {
     id: "custom-digital-experience",
     name: "Custom Digital Experience",
-    badge: "Web + Social / Tailored",
+    packTitle: "Premium Pack – Complete Digital Growth & Marketing",
+    badge: "Premium Pack · Full Growth Suite",
     startingPrice: "Scoped by Proposal",
     priceNote: "For bespoke multi-page builds, agency partnerships, or combined social launches.",
-    pagesScope: "Flexible multi-route architecture + creative kits",
+    pagesScope: "Flexible multi-route architecture + 3-month campaign",
     timeline: "Defined in milestone plan",
-    support: "Dedicated milestone check-ins & optional care retainer",
+    support: "3 months free website updates + dedicated milestone check-ins",
     description:
-      "Designed for established brands or agencies seeking custom digital builds paired with ongoing social creative.",
+      "Our most comprehensive subscription—combining every Business Pack & Starter Pack feature with a 3-month ~20-reel campaign and 3 months of free website updates.",
+    extendsFrom: "Includes All Business Pack & Starter Pack Features +",
     deliverables: [
       "Bespoke website or full brand website redesign",
       "Coordinated Instagram & Facebook creative system",
@@ -305,6 +371,85 @@ export const PRICING_PACKAGES: PackageTier[] = [
       "Scalable content architecture ready for future blog/services",
       "Dedicated project communication & asset handoff",
     ],
+    featureGroups: [
+      {
+        heading: "1. Complete Custom Business Website",
+        items: [
+          "Everything in Business Pack & Starter Pack included",
+          "Any type of business website tailored to your exact needs",
+        ],
+      },
+      {
+        heading: "2. Extended 3-Month Social Campaign",
+        items: [
+          "~20 pro promotional reels created & shot on-site at your shop",
+          "Published across Instagram, Facebook & Twitter/X over 3 months",
+        ],
+      },
+      {
+        heading: "3. Free Updates & Modification Limits (3 Months)",
+        items: [
+          "Month 1: Unlimited website modifications & changes",
+          "Month 2: Up to 5 website modifications included",
+          "Month 3: Up to 5 website modifications (no extra maintenance fee)",
+        ],
+      },
+    ],
+    offerCallout: {
+      badge: "3-for-1 Marketing Offer",
+      text: "3 months of marketing across Instagram, Facebook & Twitter/X for the price of 1 month (~20 reels + 3 months free site updates).",
+    },
     ctaLabel: "Discuss Custom Scope",
+  },
+];
+
+export const PACK_COMPARISON_ROWS: PackComparisonRow[] = [
+  {
+    feature: "Instagram Account Setup & Reels",
+    starter: "Account setup + on-site shoots (~5–6 reels/mo: Wk 1: 2, Wk 2–4: 1/wk)",
+    business: "Included (All Starter Pack Instagram features)",
+    premium: "3-Month Campaign (~20 reels across 3 months for 1-month price)",
+  },
+  {
+    feature: "Facebook Business Page & Videos",
+    starter: "Page setup + on-site promotional shoots & scheduled posts",
+    business: "Included (All Starter Pack Facebook features)",
+    premium: "Included + Cross-distributed across 3-month campaign",
+  },
+  {
+    feature: "Twitter / X Campaign Distribution",
+    starter: "—",
+    business: "—",
+    premium: "Included (~20 reels distributed on Instagram, Facebook & Twitter/X)",
+  },
+  {
+    feature: "Website Scope",
+    starter: "Mobile-responsive Business Landing Page (address, media, products, contact)",
+    business: "Complete Business Website Development",
+    premium: "Any Custom Business Website built to exact business requirements",
+  },
+  {
+    feature: "Payment Gateway Integration",
+    starter: "Optional add-on (additional charge)",
+    business: "Included on website",
+    premium: "Included on website",
+  },
+  {
+    feature: "Shipping & Delivery Integration",
+    starter: "—",
+    business: "Included for dispatch & deliveries",
+    premium: "Included for dispatch & deliveries",
+  },
+  {
+    feature: "SEO Optimization",
+    starter: "On-page SEO essentials",
+    business: "1 type of dedicated SEO optimization included",
+    premium: "Included + ongoing optimization support",
+  },
+  {
+    feature: "Website Maintenance & Updates",
+    starter: "Monthly maintenance & bug fixes (separate monthly charge)",
+    business: "30 days post-launch support + optional monthly care",
+    premium: "3 Months Free Updates (M1: Unlimited, M2: up to 5, M3: up to 5)",
   },
 ];

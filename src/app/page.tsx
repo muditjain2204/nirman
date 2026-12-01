@@ -1,4 +1,5 @@
 import { AgencyAndWhySection } from "@/components/AgencyAndWhySection";
+import { ElectricHeroWaves } from "@/components/ElectricHeroWaves";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { HeroSection } from "@/components/HeroSection";
@@ -13,8 +14,17 @@ import { TrustSection } from "@/components/TrustSection";
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <StudioPreviewSection />
+      <div className="relative overflow-hidden border-b border-white/10 bg-[#11100F]">
+        {/* Continuous 12-column Swiss editorial lines across Hero + Studio Preview */}
+        <div
+          aria-hidden="true"
+          className="editorial-grid-lines pointer-events-none absolute inset-0 mx-auto max-w-[1440px]"
+        />
+        {/* Continuous Electric Blue Waves flowing seamlessly from Hero into Studio Preview */}
+        <ElectricHeroWaves />
+        <HeroSection />
+        <StudioPreviewSection />
+      </div>
       <TrustSection />
       <ServicesBentoSection />
       <PortfolioSection />

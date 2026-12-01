@@ -78,3 +78,60 @@ textarea:focus-visible {
   outline: 2px solid #ff633e;
   outline-offset: 2px;
 }
+
+/* Apple-inspired liquid glass water-like refraction flow */
+@keyframes liquid-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-10%, -8%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12%, 4%, 0) scale(1.08) rotate(8deg);
+  }
+  66% {
+    transform: translate3d(-4%, 10%, 0) scale(0.96) rotate(-6deg);
+  }
+}
+
+@keyframes liquid-drift-b {
+  0%,
+  100% {
+    transform: translate3d(10%, 8%, 0) scale(1) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-12%, -4%, 0) scale(1.1) rotate(-10deg);
+  }
+  75% {
+    transform: translate3d(6%, -10%, 0) scale(0.95) rotate(6deg);
+  }
+}
+
+@keyframes liquid-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  50%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.liquid-blob-a {
+  animation: liquid-drift-a 11s ease-in-out infinite;
+}
+
+.liquid-blob-b {
+  animation: liquid-drift-b 14s ease-in-out infinite;
+}
+
+.liquid-sheen-sweep {
+  animation: liquid-sheen 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-blob-a,
+  .liquid-blob-b,
+  .liquid-sheen-sweep {
+    animation: none;
+  }
+}

@@ -177,7 +177,7 @@ export default async function ProjectDetailPage({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
@@ -279,13 +279,13 @@ export default async function ProjectDetailPage({
                   key={img.caption}
                   className="overflow-hidden rounded-2xl border border-[#171717]/12 bg-white"
                 >
-                  <div className="relative aspect-[4/3]">
+                  <div className="relative aspect-[16/10]">
                     <Image
                       src={img.src}
                       alt={img.caption}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="px-5 py-3.5 text-xs text-[#59544e]">

@@ -57,14 +57,14 @@ const BOTTOM_LEFT_CONFIG: RibbonConfig = {
   speed: 1.55,
   pulseSpeed: 0.31,
   centerPoint: (t, w, h) => {
-    // Enters from left edge below (01 - Digital Presence), crests in negative space, glides toward bottom-center
-    const x = w * (-0.03 + t * 0.55);
-    const crest = Math.sin(t * Math.PI * 1.35 + 0.15) * (h * 0.095);
-    const slope = t * (h * 0.24);
+    // Enters from left edge, crests in negative space, and flows seamlessly down into Studio Preview
+    const x = w * (-0.03 + t * 0.68);
+    const crest = Math.sin(t * Math.PI * 1.45 + 0.15) * (h * 0.095);
+    const slope = t * (h * 0.36);
     const y = h * 0.72 - crest + slope;
     return { x, y };
   },
-  alphaEnvelope: (t) => (1 - smoothstep(0.75, 1.0, t)) * (0.65 + 0.35 * smoothstep(0.0, 0.18, t)),
+  alphaEnvelope: (t) => (1 - smoothstep(0.68, 1.0, t)) * (0.65 + 0.35 * smoothstep(0.0, 0.18, t)),
   fanWidth: (t, h) => {
     const pinch = 0.24 + 0.76 * Math.pow(Math.sin(t * Math.PI * 0.9 + 0.25), 2);
     return h * 0.0078 * (0.35 + pinch);
@@ -228,6 +228,7 @@ export function ElectricHeroWaves() {
 
     let width = 0;
     let height = 0;
+    let heroHeight = 0;
     let dpr = 1;
     let rafId = 0;
     let lastTimestamp = 0;
@@ -238,6 +239,8 @@ export function ElectricHeroWaves() {
       if (!parent) return;
       width = parent.clientWidth;
       height = parent.clientHeight;
+      const heroEl = parent.parentElement?.querySelector<HTMLElement>('[aria-label="Hero"]');
+      heroHeight = heroEl && heroEl.clientHeight > 0 ? heroEl.clientHeight : height;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
@@ -252,7 +255,7 @@ export function ElectricHeroWaves() {
         ctx,
         TOP_RIGHT_CONFIG,
         width,
-        height,
+        heroHeight,
         timeSec,
         Boolean(shouldReduceMotion)
       );
@@ -260,7 +263,7 @@ export function ElectricHeroWaves() {
         ctx,
         BOTTOM_LEFT_CONFIG,
         width,
-        height,
+        heroHeight,
         timeSec,
         Boolean(shouldReduceMotion)
       );

@@ -12,13 +12,8 @@ export function StudioPreviewSection() {
     <section
       id="studio-preview"
       aria-label="Interactive Studio Preview"
-      className="relative overflow-hidden border-b border-white/10 bg-[#11100F] py-14 text-[#F4F0E8] lg:py-20"
+      className="relative py-14 text-[#F4F0E8] lg:py-20"
     >
-      {/* 12-column Swiss editorial lines */}
-      <div
-        aria-hidden="true"
-        className="editorial-grid-lines pointer-events-none absolute inset-0 mx-auto max-w-[1440px]"
-      />
       {/* Subtle electric blue glow behind laptop frame */}
       <div
         aria-hidden="true"

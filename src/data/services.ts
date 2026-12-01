@@ -2,6 +2,13 @@ export type ServiceStatus = "active" | "planned";
 export type ServiceCategory = "web" | "social";
 export type ServiceCardTone = "ivory" | "orange";
 
+export interface ServiceFeatureHighlight {
+  number?: string;
+  title: string;
+  description: string;
+  badge?: string;
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
@@ -18,6 +25,15 @@ export interface ServiceItem {
   idealFor: string[];
   timeline: string;
   processFocus: string;
+  featureHighlights?: ServiceFeatureHighlight[];
+  scheduleNotes?: { week: string; output: string; detail: string }[];
+  premiumOfferNote?: {
+    badge: string;
+    headline: string;
+    description: string;
+    metrics: string[];
+  };
+  maintenanceNote?: string;
 }
 
 /**
@@ -36,24 +52,51 @@ export const SERVICES: ServiceItem[] = [
     category: "web",
     status: "active",
     tone: "ivory",
-    tagline: "Credible, mobile-first digital homes engineered to turn visitors into enquiries.",
+    tagline:
+      "Complete business website solutions engineered with payment gateway, shipping integration, and SEO optimization.",
     shortDescription:
-      "Custom multi-page websites structured around your brand positioning, customer clarity, and enquiry conversion.",
+      "Custom multi-page business websites extending Starter Pack foundations with payment gateway, shipping & delivery integration, and SEO optimization.",
     overview:
-      "Your website is often the first serious impression a customer forms of your business. We architect, design, and build responsive business websites from scratch—combining editorial visual clarity, intuitive navigation, fast load performance, and frictionless enquiry pathways.",
+      "Your website is often the first serious impression a customer forms of your business. Building on everything included in our Starter Pack, we architect complete business websites equipped with online payment gateway integration, shipping and delivery workflows, and search engine optimization to turn visitors into paying customers and direct enquiries.",
     deliverables: [
       "Custom UI/UX architecture & visual design",
       "Responsive desktop, tablet & mobile build",
       "Enquiry forms & WhatsApp integration",
       "Technical on-page SEO foundation & metadata",
+      "Online payment gateway integration for direct checkout",
+      "Shipping & delivery service integration for order dispatch",
+      "Dedicated SEO optimization (one focused optimization type included)",
     ],
     idealFor: [
-      "Growing SMBs establishing credibility",
-      "Service firms & clinics needing direct enquiries",
-      "B2B & manufacturing companies modernizing presence",
+      "Growing SMBs establishing credibility & online orders",
+      "Retailers & showrooms upgrading from a Starter Pack landing page",
+      "Service firms, clinics & B2B companies modernizing presence",
     ],
     timeline: "2 – 4 weeks depending on scope",
-    processFocus: "Discovery → Wireframe & Art Direction → Clean Build → QA & Launch",
+    processFocus: "Discovery → Wireframe & Art Direction → Integrations & Build → QA & Launch",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Payment Gateway Integration",
+        badge: "Direct Checkout",
+        description:
+          "Integrate a secure online payment gateway directly into your website so customers can pay seamlessly for products or bookings.",
+      },
+      {
+        number: "02",
+        title: "Shipping & Delivery Integration",
+        badge: "Order Dispatch",
+        description:
+          "Connect shipping and delivery services to streamline product dispatch, tracking workflows, and customer fulfillment.",
+      },
+      {
+        number: "03",
+        title: "SEO Optimization (1 Type Included)",
+        badge: "Search Visibility",
+        description:
+          "Includes one dedicated type of SEO optimization—structured metadata, semantic hierarchy, and search readiness—to improve search engine visibility.",
+      },
+    ],
   },
   {
     id: "landing-page-development",
@@ -64,24 +107,69 @@ export const SERVICES: ServiceItem[] = [
     category: "web",
     status: "active",
     tone: "orange",
-    tagline: "High-focus campaign and launch pages designed for clear storytelling and decisive action.",
+    tagline:
+      "Modern, mobile-responsive digital identity for your shop or showroom with visuals, product showcase, and direct contact.",
     shortDescription:
-      "Conversion-focused single pages crafted for product launches, paid campaigns, and high-intent offers.",
+      "Mobile-responsive shop & showroom landing pages featuring address details, photos/videos, product showcases, contact channels, and optional payments.",
     overview:
-      "When traffic arrives from ads, referrals, or a launch campaign, generic homepages leak attention. We build tightly sequenced landing pages with clear hierarchy, persuasive copy structure, mobile ergonomics, and direct lead capture.",
+      "We create a simple, modern, mobile-responsive landing page that acts as the complete digital identity for your shop or showroom. Visitors immediately see your location, real shop photos and videos, featured or upcoming products, and direct phone/WhatsApp contact details—with optional online payment integration and ongoing monthly maintenance plans available.",
     deliverables: [
       "Narrative & conversion section flow",
       "Custom hero mockups & brand graphics",
       "Speed-optimized, low-CLS implementation",
       "Lead form, tracking hooks & WhatsApp CTA",
+      "Complete shop/showroom address & location display",
+      "Professional shop images, videos & product showcase sections",
+      "Optional online payment integration (at additional charge)",
     ],
     idealFor: [
+      "Local shops, boutiques & showrooms going online",
       "Product launches & seasonal promotions",
-      "Paid search or social ad campaigns",
       "Founders validating a flagship service offer",
     ],
     timeline: "1 – 2 weeks",
     processFocus: "Offer Framing → Persuasive Layout → Responsive Build → Launch",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Shop / Showroom Address",
+        description:
+          "Display your business's complete address, landmarks, and location information clearly so local buyers can visit with confidence.",
+      },
+      {
+        number: "02",
+        title: "Shop Images & Videos",
+        description:
+          "Showcase high-quality photographs and videos of your shop or showroom tailored to your brand preferences.",
+      },
+      {
+        number: "03",
+        title: "Product Showcase",
+        description:
+          "Highlight upcoming products, available inventory, new arrivals, or selected product details whenever requested.",
+      },
+      {
+        number: "04",
+        title: "Contact Information",
+        description:
+          "Feature phone numbers, direct WhatsApp buttons, email, and other communication channels for instant customer reach.",
+      },
+      {
+        number: "05",
+        title: "Optional Payment Integration",
+        badge: "Optional Add-On",
+        description:
+          "Online payment functionality can be added to your landing page as an optional service at an additional charge.",
+      },
+      {
+        number: "06",
+        title: "Business Updates",
+        description:
+          "Keep your landing page fresh and accurate with the latest offers, timings, and business announcements.",
+      },
+    ],
+    maintenanceNote:
+      "Monthly updates, ongoing maintenance, and bug resolution are available as a separate monthly maintenance plan.",
   },
   {
     id: "website-redesign",
@@ -92,7 +180,8 @@ export const SERVICES: ServiceItem[] = [
     category: "web",
     status: "active",
     tone: "ivory",
-    tagline: "Transform outdated, slow, or generic websites into sharp contemporary brand experiences.",
+    tagline:
+      "Transform outdated, slow, or generic websites into sharp contemporary brand experiences.",
     shortDescription:
       "Complete visual, structural, and mobile overhaul for existing sites that no longer reflect your quality.",
     overview:
@@ -120,24 +209,77 @@ export const SERVICES: ServiceItem[] = [
     category: "social",
     status: "active",
     tone: "ivory",
-    tagline: "Consistent visual presence, intentional grid curation, and editorial storytelling for Instagram.",
+    tagline:
+      "Account setup, on-site showroom reel shoots, professional editing, and scheduled monthly reel publishing.",
     shortDescription:
-      "End-to-end content planning, cohesive feed design, caption copywriting, and profile optimization.",
+      "Instagram business account setup, personal on-site shop reel shooting, editing, and ~5–6 scheduled reels every month.",
     overview:
-      "An active, well-directed Instagram profile reinforces trust alongside your website. We manage your monthly calendar, craft cohesive visual posts, carousels, and story assets aligned with your brand language, and keep publishing steady and intentional.",
+      "If you do not already have an Instagram business account, we create and configure one for your shop or showroom from scratch. Our professional reel creator personally visits your location to shoot high-quality videos of your interiors, products, collections, and shopping experience—editing and publishing ~5–6 engaging reels every month on a structured schedule.",
     deliverables: [
       "Monthly content calendar & visual themes",
       "Cohesive feed posts, carousels & story kits",
       "Brand-aligned captions & bio optimization",
       "Consistent publishing workflow & review cycle",
+      "Instagram Business account creation & setup (if needed)",
+      "On-site shop/showroom video shoot by professional reel creator",
+      "5–6 professionally edited & scheduled reels per month",
     ],
     idealFor: [
+      "Local shops, boutiques & showrooms",
       "Cafes, restaurants & hospitality brands",
-      "Fashion, lifestyle & boutique retail",
-      "Studios, clinics & founder-led businesses",
+      "Fashion, jewellery, lifestyle & retail brands",
     ],
     timeline: "Monthly retainer",
-    processFocus: "Brand Audit → Monthly Calendar → Creative Production → Publish",
+    processFocus: "Account Setup → On-Site Shoot → Reel Editing → Scheduled Publishing",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Instagram Account Setup & Management",
+        description:
+          "If your business does not already have an Instagram business account, we create and configure it cleanly for your shop or showroom.",
+      },
+      {
+        number: "02",
+        title: "On-Site Professional Reel Shooting",
+        description:
+          "Our reel creator personally visits your shop or showroom to capture crisp footage of interiors, products, collections, and customer atmosphere.",
+      },
+      {
+        number: "03",
+        title: "Editing & Planned Publishing",
+        description:
+          "Raw footage is edited into engaging, scroll-stopping Instagram Reels and published consistently on a planned monthly calendar.",
+      },
+    ],
+    scheduleNotes: [
+      {
+        week: "Week 01",
+        output: "2 Reels",
+        detail: "Kickoff launch momentum featuring showroom tour & hero collection.",
+      },
+      {
+        week: "Week 02",
+        output: "1 Reel",
+        detail: "Product highlight or craftsmanship spotlight reel.",
+      },
+      {
+        week: "Week 03",
+        output: "1 Reel",
+        detail: "New arrivals, featured stock, or customer experience clip.",
+      },
+      {
+        week: "Week 04",
+        output: "1–2 Reels",
+        detail: "Monthly wrap-up, offers, or seasonal showcase (~5–6 total/month).",
+      },
+    ],
+    premiumOfferNote: {
+      badge: "Special Premium Offer",
+      headline: "3 Months of Instagram Marketing for the Price of 1 Month",
+      description:
+        "Customers purchasing our Premium Subscription receive 3 full months of Instagram marketing for the price of just 1 month—including approximately 20 professionally shot, edited, and published reels across the 3-month campaign.",
+      metrics: ["3 Months for 1 Month Price", "~20 Pro Reels Included", "On-Site Shop Shoots"],
+    },
   },
   {
     id: "facebook-management",
@@ -148,24 +290,55 @@ export const SERVICES: ServiceItem[] = [
     category: "social",
     status: "active",
     tone: "orange",
-    tagline: "Dependable community presence and brand-consistent business page management on Facebook.",
+    tagline:
+      "Facebook business page setup, on-site showroom video production, and scheduled promotional reel distribution.",
     shortDescription:
-      "Structured page branding, regular visual updates, and clear business messaging for local & regional trust.",
+      "Facebook business page setup, on-site showroom shoots, promotional reel editing, and consistent product & new-arrival publishing.",
     overview:
-      "For many local, service, and B2C audiences, your Facebook Page serves as an active storefront and credibility check. We maintain clean visual consistency, informative posts, and aligned call-to-actions linking directly to your website or WhatsApp.",
+      "If you do not already have a Facebook business page, we create and configure one tailored for your shop or showroom. Our reel creator visits your location to capture authentic videos of your products, collections, and store atmosphere—editing them into engaging promotional reels and publishing regular updates to maintain steady local and regional visibility.",
     deliverables: [
       "Page layout, cover & brand positioning polish",
       "Scheduled brand & informational posts",
       "Cross-platform creative adaptation",
       "Clear website & enquiry CTA alignment",
+      "Facebook Business Page creation & setup (if needed)",
+      "On-site shop/showroom video shooting & promotional editing",
+      "Regular distribution of new arrivals & featured product videos",
     ],
     idealFor: [
+      "Retail shops, showrooms & local businesses",
       "Clinics, coaching centers & local services",
       "Real estate & hospitality businesses",
-      "Businesses building steady community trust",
     ],
     timeline: "Monthly retainer",
-    processFocus: "Page Setup → Editorial Planning → Asset Adaptation → Cadence",
+    processFocus: "Page Setup → On-Site Video Capture → Editing → Scheduled Distribution",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Facebook Business Page Setup & Management",
+        description:
+          "We create and configure a complete Facebook business page for your shop or showroom if one does not exist yet.",
+      },
+      {
+        number: "02",
+        title: "Professional On-Site Content Creation",
+        description:
+          "Our reel creator visits your shop or showroom, captures footage of products and collections, and edits engaging promotional reels and videos.",
+      },
+      {
+        number: "03",
+        title: "Consistent Content Distribution",
+        description:
+          "Regular scheduled publishing showcasing new arrivals, featured products, and shop updates to maintain an active presence.",
+      },
+    ],
+    premiumOfferNote: {
+      badge: "Premium Subscription Offer",
+      headline: "3 Months of Social Marketing for the Price of 1 Month",
+      description:
+        "With our Premium Subscription, receive 3 months of combined social media marketing for the price of 1 month—with approximately 20 promotional reels created and distributed across the 3-month campaign.",
+      metrics: ["3 Months for 1 Month Price", "~20 Promotional Reels", "Combined Social Package"],
+    },
   },
   {
     id: "social-media-creative-design",

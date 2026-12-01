@@ -80,7 +80,7 @@ export function PortfolioSection() {
                   alt={`${featuredProject.title} live website showcase`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45" />
 
@@ -193,15 +193,15 @@ export function PortfolioSection() {
             >
               <div>
                 {/* Visual Thumbnail + Overlay Caption */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#171717]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#171717]">
                   <Image
                     src={project.heroImage}
                     alt={`${project.title} — ${project.badgeLabel}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/25" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
 
                   {/* Build Type + Category Badges */}
                   <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">

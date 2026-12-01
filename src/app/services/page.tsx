@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
 import { siteConfig } from "@/config/site";
@@ -23,9 +23,9 @@ export default function ServicesPage() {
               <span className="text-[#ff633e]">earn trust and convert.</span>
             </h1>
             <p className="text-base leading-relaxed text-[#a69f96] lg:col-span-5">
-              We focus deeply on six core web and social disciplines so every engagement
-              receives dedicated design attention, crisp execution, and clear business
-              alignment.
+              We focus deeply on six core web and social disciplines—from payment &amp;
+              shipping-ready websites and mobile shop landing pages to on-site showroom
+              reel shoots and monthly schedules.
             </p>
           </div>
         </div>
@@ -56,6 +56,13 @@ export default function ServicesPage() {
                   <p className="mt-3 text-sm leading-relaxed text-[#59544e] sm:text-base">
                     {service.overview}
                   </p>
+
+                  {service.premiumOfferNote ? (
+                    <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#f24e1e]/30 bg-[#f24e1e]/10 px-3 py-1 text-xs font-semibold text-[#f24e1e]">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{service.premiumOfferNote.headline}</span>
+                    </div>
+                  ) : null}
 
                   <div className="mt-6 border-t border-[#171717]/10 pt-5">
                     <p className="font-mono text-[11px] tracking-[0.14em] text-[#171717]/60 uppercase">

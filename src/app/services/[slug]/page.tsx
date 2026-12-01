@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
+import { ServiceShowcaseModules } from "@/components/ServiceShowcaseModules";
 import { siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES, getServiceBySlug } from "@/data/services";
 
@@ -117,7 +118,7 @@ export default async function ServiceDetailPage({
                   {service.deliverables.map((item, idx) => (
                     <li key={item} className="flex items-baseline gap-4 py-4">
                       <span className="font-mono text-xs text-[#f24e1e]">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="text-base font-medium text-[#171717]">{item}</span>
                     </li>
@@ -126,6 +127,8 @@ export default async function ServiceDetailPage({
               </div>
             </div>
           </div>
+
+          <ServiceShowcaseModules service={service} />
 
           {/* Related Services */}
           <div className="mt-16 border-t border-[#171717]/12 pt-12">

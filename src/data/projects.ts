@@ -72,11 +72,11 @@ export const PROJECTS: ProjectItem[] = [
       "Shopping cart & checkout flow",
       "Online payment gateway integration",
     ],
-    heroImage: "/images/projects/maa-laxmi-store.webp",
+    heroImage: "/images/projects/maa-laxmi-store.png",
     galleryImages: [
       {
-        src: "/images/projects/maa-laxmi-store.webp",
-        caption: "Handcrafted saree hero showcase and flagship collection presentation.",
+        src: "/images/projects/maa-laxmi-store.png",
+        caption: "MAA LAXMI storefront front-page showcase with curated saree collections.",
       },
       {
         src: "/images/work-website-showcase.jpg",
@@ -121,11 +121,11 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive mobile-first visual layout",
       "Enquiry & private appointment calls-to-action",
     ],
-    heroImage: "/images/projects/kanak-fine-jewels.jpg",
+    heroImage: "/images/projects/kanak-fine-jewels.png",
     galleryImages: [
       {
-        src: "/images/projects/kanak-fine-jewels.jpg",
-        caption: "Fine solitaire and gemstone showcase photography treatment.",
+        src: "/images/projects/kanak-fine-jewels.png",
+        caption: "KANAK Fine Jewels front-page hero and curated bridal showcase.",
       },
       {
         src: "/images/showcase-amber-portrait.jpg",
@@ -219,11 +219,11 @@ export const PROJECTS: ProjectItem[] = [
       "Editorial campaign imagery choreography",
       "Responsive performance-tuned build",
     ],
-    heroImage: "/images/projects/vastraa-couture.jpg",
+    heroImage: "/images/projects/vastraa-couture.png",
     galleryImages: [
       {
-        src: "/images/projects/vastraa-couture.jpg",
-        caption: "Editorial womenswear lookbook specimen from the live showroom.",
+        src: "/images/projects/vastraa-couture.png",
+        caption: "VASTRAA 3D luxury fashion showroom front-page view.",
       },
       {
         src: "/images/work-social-showcase.jpg",
@@ -239,6 +239,55 @@ export const PROJECTS: ProjectItem[] = [
         "Contemporary menswear, artisanal womenswear, new arrivals, and royal couture.",
       ctaLabel: "Enter Showroom",
       tags: ["Fashion", "Landing Page", "Lookbook"],
+    },
+  },
+  {
+    slug: "nirman-architectural-residences",
+    title: "Nirman Architectural Residences",
+    category: "Full Websites",
+    industry: "Luxury Real Estate & Architecture",
+    servicesDelivered: ["Business Website Development", "Editorial Visual Direction"],
+    badgeLabel: "Architectural Website",
+    liveUrl: "https://hotel-lac-six.vercel.app/",
+    year: "2026",
+    tagline:
+      "Architectural luxury residences website where spatial excellence meets editorial digital storytelling.",
+    shortDescription:
+      "Multi-page architectural real estate showcase featuring residence monographs, lifestyle stories, and private buyer enquiry flows.",
+    overview:
+      "Nirman Architectural Residences is a flagship luxury real estate website crafted around high-contrast dark-slate editorial typography, full-bleed architectural photography, and dedicated sections for Residences, Projects, Lifestyle, and Journal.",
+    problemStatement:
+      "High-end real estate developments often feel generic when built on crowded listing templates that obscure architectural craftsmanship.",
+    ourApproach:
+      "Composed a serene architectural monograph aesthetic pairing sweeping structural photography, serif display headlines, coordinate metadata, and direct enquiry conversion paths.",
+    outcome:
+      "Presents flagship residential developments with luxury gallery poise and clear buyer enquiry journeys.",
+    deliverables: [
+      "Multi-page architectural website experience",
+      "Residences, Lifestyle & Journal showcase sections",
+      "High-contrast editorial typography & dark UI",
+      "Direct buyer enquiry & responsive build",
+    ],
+    heroImage: "/images/projects/nirman-residences-showcase.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/nirman-residences-showcase.jpg",
+        caption: "Nirman Architectural Residences front-page hero showcase.",
+      },
+      {
+        src: "/images/work-website-showcase.jpg",
+        caption: "Responsive architectural residence presentation layout.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "NIRMAN RESIDENCES",
+      domain: "hotel-lac-six.vercel.app",
+      headline: "Architecture That Moves Beyond Living.",
+      subline:
+        "Thoughtfully crafted luxury residences where architectural excellence meets exceptional living.",
+      ctaLabel: "Explore Residences",
+      tags: ["Real Estate", "Architecture", "Editorial UI"],
     },
   },
   {
@@ -268,11 +317,11 @@ export const PROJECTS: ProjectItem[] = [
       "Contractor bidding & PostGIS allocation views",
       "Responsive product landing & dashboard UI",
     ],
-    heroImage: "/images/projects/smartroad-ai.jpg",
+    heroImage: "/images/projects/smartroad-ai-showcase.jpg",
     galleryImages: [
       {
-        src: "/images/projects/smartroad-ai.jpg",
-        caption: "Civic road damage visual narrative and hero framing.",
+        src: "/images/projects/smartroad-ai-showcase.jpg",
+        caption: "SmartRoad AI live PostGIS surface grid and road defect reporting homepage.",
       },
       {
         src: "/images/work-website-showcase.jpg",
@@ -317,11 +366,11 @@ export const PROJECTS: ProjectItem[] = [
       "White-glove delivery & trust indicators",
       "Responsive desktop and mobile polish",
     ],
-    heroImage: "/images/projects/lakkadhaara-furniture.jpg",
+    heroImage: "/images/projects/lakkadhaara-furniture.png",
     galleryImages: [
       {
-        src: "/images/projects/lakkadhaara-furniture.jpg",
-        caption: "Handcrafted solid wood interior hero banner.",
+        src: "/images/projects/lakkadhaara-furniture.png",
+        caption: "Lakkadhaara handcrafted wooden furniture front-page showcase.",
       },
       {
         src: "/images/showcase-amber-portrait.jpg",
@@ -366,11 +415,11 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive layout across desktop and mobile",
       "Fast Next.js production deployment",
     ],
-    heroImage: "/images/projects/omegleplus.jpg",
+    heroImage: "/images/projects/omegleplus-showcase.jpg",
     galleryImages: [
       {
-        src: "/images/projects/omegleplus.jpg",
-        caption: "Real-time dual-stream video and text interface showcase.",
+        src: "/images/projects/omegleplus-showcase.jpg",
+        caption: "OmeglePlus instant live video and text discovery front-page view.",
       },
       {
         src: "/images/showcase-gradient-identity.jpg",
@@ -414,11 +463,11 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive dark-mode product experience",
       "Production Vercel deployment",
     ],
-    heroImage: "/images/projects/voice-interview-ai.jpg",
+    heroImage: "/images/projects/voice-interview-ai-showcase.jpg",
     galleryImages: [
       {
-        src: "/images/projects/voice-interview-ai.jpg",
-        caption: "VoiceInterview AI acoustic waveform and dark studio interface.",
+        src: "/images/projects/voice-interview-ai-showcase.jpg",
+        caption: "VoiceInterview AI practice studio front-page and audio waveform showcase.",
       },
       {
         src: "/images/work-website-showcase.jpg",
