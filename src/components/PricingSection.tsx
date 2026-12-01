@@ -30,12 +30,12 @@ export function PricingSection() {
               className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[3rem]"
             >
               Flexible packages starting{" "}
-              <span className="text-[#ff633e]">around ₹20,000.</span>
+              <span className="text-[#ff633e]">around ₹10,000.</span>
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#a69f96]">
-            Projects typically start near ₹20,000 for focused starter launches, with
+            Projects typically start near ₹10,000 for focused starter launches, with
             Business and Premium Packs layering complete websites, on-site showroom
             reels, payment &amp; shipping integrations, and 3-month growth campaigns.
           </p>

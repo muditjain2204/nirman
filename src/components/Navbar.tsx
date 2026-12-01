@@ -21,7 +21,6 @@ export function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -148,41 +147,17 @@ export function Navbar() {
                           damping: 28,
                           mass: 0.72,
                         }}
-                        onMouseMove={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          setPointerPos({
-                            x: e.clientX - rect.left,
-                            y: e.clientY - rect.top,
-                          });
-                        }}
-                        onMouseLeave={() => setPointerPos(null)}
-                        className="absolute top-full left-0 mt-2.5 w-[560px] overflow-hidden rounded-[30px] border border-white/20 bg-[#140e0b]/74 p-5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.82),0_0_38px_-12px_rgba(50,175,255,0.28),inset_0_1px_0_rgba(255,255,255,0.26),inset_0_-1px_0_rgba(50,175,255,0.16)] backdrop-blur-2xl backdrop-saturate-150"
+                        className="absolute top-full left-0 mt-2.5 w-[560px] overflow-hidden rounded-[30px] border border-[#171717]/12 bg-white/95 p-5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl"
                       >
-                        {/* Apple-style liquid glass fluid caustic backdrop */}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[30px]"
-                        >
-                          <div className="liquid-blob-a absolute -top-16 -left-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(50,175,255,0.22)_0%,rgba(101,200,255,0.08)_45%,transparent_72%)] blur-2xl" />
-                          <div className="liquid-blob-b absolute -right-14 -bottom-16 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(184,235,255,0.16)_0%,rgba(50,175,255,0.1)_45%,transparent_72%)] blur-2xl" />
-                          <div className="liquid-sheen-sweep absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-                          {pointerPos ? (
-                            <div
-                              className="absolute h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(101,200,255,0.18)_0%,rgba(50,175,255,0.06)_48%,transparent_72%)] transition-opacity duration-200"
-                              style={{ left: pointerPos.x, top: pointerPos.y }}
-                            />
-                          ) : null}
-                        </div>
-
                         <div className="relative z-10">
-                          <div className="mb-3 flex items-center justify-between border-b border-white/12 px-1 pb-2.5">
-                            <span className="font-mono text-[11px] tracking-[0.14em] text-[#a69f96] uppercase">
+                          <div className="mb-3 flex items-center justify-between border-b border-[#171717]/10 px-1 pb-2.5">
+                            <span className="font-mono text-[11px] tracking-[0.14em] text-[#59544e] uppercase">
                               Core Capabilities
                             </span>
                             <Link
                               href="/services"
                               onClick={() => setServicesOpen(false)}
-                              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[#ff633e] transition-colors hover:bg-[#32AFFF]/14 hover:text-[#65C8FF]"
+                              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[#f24e1e] transition-colors hover:bg-[#11100F] hover:text-[#65C8FF]"
                             >
                               All Services
                               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -198,19 +173,16 @@ export function Navbar() {
                                   setServicesOpen(false);
                                   trackEvent("service_view", { label: service.title });
                                 }}
-                                className="group relative rounded-2xl border border-transparent p-3.5 transition-all duration-250 hover:border-[#32AFFF]/60 hover:bg-[#32AFFF]/14 hover:shadow-[0_0_24px_-6px_rgba(50,175,255,0.55),inset_0_1px_0_rgba(184,235,255,0.28)]"
+                                className="group relative rounded-2xl border border-transparent p-3.5 transition-all duration-200 hover:border-[#32AFFF]/80 hover:bg-[#11100F] hover:shadow-[0_10px_24px_-6px_rgba(50,175,255,0.45),inset_0_1px_0_rgba(184,235,255,0.28)]"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="font-mono text-[10px] text-[#ff633e] transition-colors duration-200 group-hover:text-[#65C8FF]">
+                                  <span className="font-mono text-[10px] text-[#f24e1e] transition-colors duration-200 group-hover:text-[#65C8FF]">
                                     {service.index}
                                   </span>
-                                  <ArrowUpRight className="h-3.5 w-3.5 text-[#a69f96] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#32AFFF] group-hover:opacity-100" />
+                                  <ArrowUpRight className="h-3.5 w-3.5 text-[#59544e] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#32AFFF] group-hover:opacity-100" />
                                 </div>
-                                <p className="mt-1 text-sm font-medium text-[#f7f5f0] transition-colors duration-200 group-hover:text-[#B8EBFF]">
+                                <p className="mt-1.5 text-sm font-medium text-[#171717] transition-colors duration-200 group-hover:text-[#B8EBFF]">
                                   {service.title}
-                                </p>
-                                <p className="mt-0.5 line-clamp-1 text-xs text-[#a69f96] transition-colors duration-200 group-hover:text-[#65C8FF]/90">
-                                  {service.timeline}
                                 </p>
                               </Link>
                             ))}

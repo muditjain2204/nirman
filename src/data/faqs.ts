@@ -9,7 +9,7 @@ export const FAQS: FaqItem[] = [
     id: "cost",
     question: "How much does a website cost?",
     answer:
-      "Projects at Nirman Studio generally start around ₹20,000 for focused Starter Websites and landing pages. Multi-page Business Websites and custom redesigns are scoped based on page count, bespoke visuals, and required integrations—with a transparent fixed quote shared upfront before we begin.",
+      "Projects at Nirman Studio generally start around ₹10,000 for focused Starter Websites and landing pages. Multi-page Business Websites and custom redesigns are scoped based on page count, bespoke visuals, and required integrations—with a transparent fixed quote shared upfront before we begin.",
   },
   {
     id: "timeline",

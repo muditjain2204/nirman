@@ -16,8 +16,8 @@ import { ACTIVE_SERVICES } from "@/data/services";
 import { trackEvent } from "@/lib/analytics";
 
 const BUDGET_OPTIONS = [
-  "₹20,000 – ₹35,000 (Starter Scope)",
-  "₹35,000 – ₹65,000 (Business Website)",
+  "₹10,000 – ₹25,000 (Starter Scope)",
+  "₹25,000 – ₹65,000 (Business Website)",
   "₹65,000 – ₹1,20,000 (Custom Web + Creative)",
   "₹1,20,000+ / Retainer",
   "Not sure yet — Need recommendation",
