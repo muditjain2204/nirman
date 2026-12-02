@@ -9,14 +9,17 @@ import {
   ChevronDown,
   Menu,
   MessageCircle,
+  UserCheck,
   X,
 } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES } from "@/data/services";
 import { trackEvent } from "@/lib/analytics";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { data: session } = authClient.useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -214,7 +217,26 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <Link
+            href={session?.user ? "/portal" : "/sign-in"}
+            onClick={() =>
+              trackEvent("cta_click", {
+                label: session?.user ? "navbar_portal" : "navbar_sign_in",
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#f7f5f0]/90 transition-colors hover:border-[#ff633e] hover:text-[#f7f5f0]"
+          >
+            {session?.user ? (
+              <>
+                <UserCheck className="h-3.5 w-3.5 text-[#ff633e]" aria-hidden="true" />
+                <span>Portal</span>
+              </>
+            ) : (
+              <span>Client Login</span>
+            )}
+          </Link>
+
           <a
             href={getWhatsAppUrl()}
             target="_blank"
@@ -334,6 +356,20 @@ export function Navbar() {
               </div>
 
               <div className="mt-5 flex flex-col gap-3">
+                <Link
+                  href={session?.user ? "/portal" : "/sign-in"}
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-[#f7f5f0]"
+                >
+                  {session?.user ? (
+                    <>
+                      <UserCheck className="h-4 w-4 text-[#ff633e]" />
+                      <span>Open Client Portal</span>
+                    </>
+                  ) : (
+                    <span>Client Login / Sign Up</span>
+                  )}
+                </Link>
                 <Link
                   href="/#enquiry"
                   onClick={() => setMobileOpen(false)}

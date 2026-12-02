@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { insertEnquiry } from "@/lib/db";
 
 interface EnquiryPayload {
   fullName?: unknown;
@@ -111,6 +113,34 @@ export async function POST(request: NextRequest) {
     existingWebsite: existingWebsite || null,
   };
 
+  let sessionUserId: string | null = null;
+  try {
+    const session = await auth.api.getSession({ headers: request.headers });
+    sessionUserId = session?.user?.id ?? null;
+  } catch {
+    sessionUserId = null;
+  }
+
+  let savedInDatabase = false;
+  try {
+    await insertEnquiry({
+      referenceId,
+      userId: sessionUserId,
+      fullName,
+      businessName,
+      email,
+      whatsapp,
+      industry,
+      requiredService,
+      estimatedBudget,
+      projectDescription,
+      existingWebsite: existingWebsite || null,
+    });
+    savedInDatabase = true;
+  } catch (error) {
+    console.error("Failed to store enquiry in Neon Postgres:", error);
+  }
+
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
   const webhookSecret = process.env.ENQUIRY_WEBHOOK_SECRET;
 
@@ -130,7 +160,7 @@ export async function POST(request: NextRequest) {
         signal: AbortSignal.timeout(8000),
       });
 
-      if (!webhookResponse.ok) {
+      if (!webhookResponse.ok && !savedInDatabase) {
         return NextResponse.json(
           {
             ok: false,
@@ -144,33 +174,47 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           ok: true,
-          delivered: true,
+          delivered: webhookResponse.ok || savedInDatabase,
+          storedInDatabase: savedInDatabase,
           referenceId,
           message:
-            "Thank you! Your project enquiry has been sent to Nirman Studio. We typically reply within one business day.",
+            "Thank you! Your project enquiry has been saved to Nirman Studio. We typically reply within one business day.",
         },
         { status: 201 }
       );
     } catch {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Network issue delivering your enquiry. Please try again or reach us directly on WhatsApp.",
-        },
-        { status: 502 }
-      );
+      if (!savedInDatabase) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              "Network issue delivering your enquiry. Please try again or reach us directly on WhatsApp.",
+          },
+          { status: 502 }
+        );
+      }
     }
   }
 
-  // No external webhook configured in environment yet: accept validated submission cleanly
+  if (!savedInDatabase) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "We could not record your enquiry right now. Please try again or message us directly on WhatsApp.",
+      },
+      { status: 500 }
+    );
+  }
+
   return NextResponse.json(
     {
       ok: true,
-      delivered: false,
+      delivered: true,
+      storedInDatabase: true,
       referenceId,
       message:
-        "Thank you! Your project brief is validated and logged with your reference ID. For immediate response, send it directly via WhatsApp below.",
+        "Thank you! Your project enquiry has been saved to your Nirman Studio record. Track it anytime in the Client Portal or message us on WhatsApp.",
     },
     { status: 201 }
   );

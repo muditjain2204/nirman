@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { PortalWorkspace } from "@/components/PortalWorkspace";
+import { auth } from "@/lib/auth";
+import { listEnquiriesForPortal } from "@/lib/db";
+
+export const metadata: Metadata = {
+  title: "Client Portal",
+  description:
+    "View and track your Nirman Studio website briefs, enquiries, and project milestones.",
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function PortalPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) {
+    redirect("/sign-in?redirect=/portal");
+  }
+
+  const { isAdmin, enquiries } = await listEnquiriesForPortal({
+    id: session.user.id,
+    email: session.user.email,
+    role: session.user.role,
+  });
+
+  return (
+    <PortalWorkspace
+      user={{
+        id: session.user.id,
+        name: session.user.name,
+        email: session.user.email,
+        companyName: session.user.companyName,
+        role: session.user.role,
+      }}
+      isAdmin={isAdmin}
+      initialEnquiries={enquiries}
+    />
+  );
+}
