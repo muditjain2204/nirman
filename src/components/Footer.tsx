@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ScrollDriftBlock, ScrollReveal } from "@/components/ScrollMotion";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES } from "@/data/services";
 
@@ -10,26 +11,29 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-[#0a0a0a] text-[#f7f5f0]">
       <div className="mx-auto max-w-[1440px] px-4 pt-16 pb-10 sm:px-6 lg:px-10">
         {/* Giant Condensed Brand Mark */}
-        <div className="border-b border-white/10 pb-12">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <span className="font-mono text-xs tracking-[0.18em] text-[#ff633e] uppercase">
-                {siteConfig.tagline}
-              </span>
-              <p className="mt-3 font-display text-6xl leading-[0.88] tracking-tight text-[#f7f5f0] uppercase sm:text-8xl lg:text-[116px]">
-                {siteConfig.name}
+        <ScrollDriftBlock lift={24}>
+          <div className="border-b border-white/10 pb-12">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <span className="font-mono text-xs tracking-[0.18em] text-[#ff633e] uppercase">
+                  {siteConfig.tagline}
+                </span>
+                <p className="mt-3 font-display text-6xl leading-[0.88] tracking-tight text-[#f7f5f0] uppercase sm:text-8xl lg:text-[116px]">
+                  {siteConfig.name}
+                </p>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-[#a69f96]">
+                An independent digital creative studio helping small businesses, startups, and
+                established brands look credible, communicate clearly, and turn visits into
+                real enquiries.
               </p>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#a69f96]">
-              An independent digital creative studio helping small businesses, startups, and
-              established brands look credible, communicate clearly, and turn visits into
-              real enquiries.
-            </p>
           </div>
-        </div>
+        </ScrollDriftBlock>
 
         {/* Navigation Grid */}
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ScrollReveal yOffset={24}>
+          <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Services */}
           <div>
             <h2 className="font-mono text-xs tracking-[0.16em] text-[#a69f96] uppercase">
@@ -172,6 +176,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Bottom Copyright Strip */}
         <div className="flex flex-col justify-between gap-4 pt-8 text-xs text-[#a69f96] sm:flex-row sm:items-center">

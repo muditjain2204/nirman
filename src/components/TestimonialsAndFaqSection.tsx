@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, Quote } from "lucide-react";
+import {
+  BUTTERY_EASE,
+  ScrollReveal,
+  SPRING_UPLIFT,
+} from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { FAQS } from "@/data/faqs";
 import { TESTIMONIALS } from "@/data/testimonials";
@@ -18,27 +23,38 @@ export function TestimonialsAndFaqSection() {
         className="border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <SectionPill label="Client Feedback" tone="dark" />
-              <h2
-                id="testimonials-heading"
-                className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[2.85rem]"
-              >
-                Built for real client trust—
-                <span className="text-[#ff633e]">never fabricated quotes.</span>
-              </h2>
-            </div>
+          <ScrollReveal>
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <SectionPill label="Client Feedback" tone="dark" />
+                <h2
+                  id="testimonials-heading"
+                  className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[2.85rem]"
+                >
+                  Built for real client trust—
+                  <span className="text-[#ff633e]">never fabricated quotes.</span>
+                </h2>
+              </div>
 
-            <span className="inline-flex w-fit items-center rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase">
-              Development Placeholders · Live Reviews Added Post-Launch
-            </span>
-          </div>
+              <span className="inline-flex w-fit items-center rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase">
+                Development Placeholders · Live Reviews Added Post-Launch
+              </span>
+            </div>
+          </ScrollReveal>
 
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {TESTIMONIALS.map((item) => (
-              <article
+            {TESTIMONIALS.map((item, idx) => (
+              <motion.article
                 key={item.id}
+                initial={{ opacity: 0, y: 30, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: "some" }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.08,
+                  ease: BUTTERY_EASE,
+                }}
+                whileHover={{ y: -6, transition: SPRING_UPLIFT }}
                 className="flex flex-col justify-between rounded-2xl border border-dashed border-white/18 bg-[#1a110c]/85 p-7"
               >
                 <div>
@@ -67,7 +83,7 @@ export function TestimonialsAndFaqSection() {
                     </p>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -82,27 +98,30 @@ export function TestimonialsAndFaqSection() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <SectionPill label="Questions & Answers" tone="light" />
-              <h2
-                id="faq-heading"
-                className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[2.85rem]"
-              >
-                Clear answers before{" "}
-                <span className="text-[#f24e1e]">we start.</span>
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#59544e] sm:text-base">
-                Everything you might want to know about pricing, timelines, custom design,
-                and ongoing support.
-              </p>
+              <ScrollReveal yOffset={28}>
+                <SectionPill label="Questions & Answers" tone="light" />
+                <h2
+                  id="faq-heading"
+                  className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[2.85rem]"
+                >
+                  Clear answers before{" "}
+                  <span className="text-[#f24e1e]">we start.</span>
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-[#59544e] sm:text-base">
+                  Everything you might want to know about pricing, timelines, custom design,
+                  and ongoing support.
+                </p>
+              </ScrollReveal>
             </div>
 
             <div className="divide-y divide-[#171717]/14 border-y border-[#171717]/14 lg:col-span-8">
-              {FAQS.map((faq) => {
+              {FAQS.map((faq, idx) => {
                 const isOpen = openFaqId === faq.id;
                 const panelId = `faq-panel-${faq.id}`;
                 const buttonId = `faq-button-${faq.id}`;
                 return (
-                  <div key={faq.id}>
+                  <ScrollReveal key={faq.id} delay={idx * 0.04} yOffset={20}>
+                    <div>
                     <h3>
                       <button
                         id={buttonId}
@@ -149,7 +168,8 @@ export function TestimonialsAndFaqSection() {
                         </motion.div>
                       ) : null}
                     </AnimatePresence>
-                  </div>
+                    </div>
+                  </ScrollReveal>
                 );
               })}
             </div>

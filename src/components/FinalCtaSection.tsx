@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ScrollDriftBlock } from "@/components/ScrollMotion";
 import { getWhatsAppUrl } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 
@@ -18,7 +19,8 @@ export function FinalCtaSection() {
       />
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <ScrollDriftBlock lift={26}>
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[#130c08]/80 uppercase">
               Ready When You Are · We Build. You Grow.
@@ -59,6 +61,7 @@ export function FinalCtaSection() {
             </a>
           </div>
         </div>
+        </ScrollDriftBlock>
       </div>
     </section>
   );

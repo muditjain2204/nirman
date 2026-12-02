@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Globe, Layout, Layers, Palette, RefreshCw, Share2 } from "lucide-react";
+import { BUTTERY_EASE, ScrollReveal, SPRING_UPLIFT } from "@/components/ScrollMotion";
 import { ActionPillButton, SectionPill } from "@/components/SectionPill";
 import { ACTIVE_SERVICES, ServiceItem } from "@/data/services";
 import { trackEvent } from "@/lib/analytics";
@@ -22,11 +23,12 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
 
   return (
     <motion.article
-      initial={{ opacity: 1, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.4, delay: idx * 0.04, ease: "easeOut" }}
-      className={`group relative flex min-h-[340px] flex-col justify-between rounded-[22px] p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${
+      initial={{ opacity: 0, y: 32, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: "some" }}
+      transition={{ duration: 0.65, delay: idx * 0.05, ease: BUTTERY_EASE }}
+      whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+      className={`group relative flex min-h-[340px] flex-col justify-between rounded-[22px] p-6 transition-shadow duration-300 hover:shadow-[0_22px_45px_-16px_rgba(0,0,0,0.55)] sm:p-7 ${
         isOrange
           ? "bg-[#f24e1e] text-[#f7f5f0]"
           : "bg-[#f7f5f0] text-[#171717]"
@@ -149,7 +151,7 @@ export function ServicesBentoSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Top Row matching ref2 composition */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+        <ScrollReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div className="pt-1">
             <SectionPill label="Services" tone="dark" />
           </div>
@@ -161,7 +163,7 @@ export function ServicesBentoSection() {
             <span className="text-[#ff633e]">How we build</span>{" "}
             <span className="text-[#f7f5f0]">high-performing digital presence</span>
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Staggered Asymmetric Bento Grid (4-col desktop, inspired directly by ref2!) */}
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">

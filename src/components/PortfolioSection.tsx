@@ -5,6 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
+import {
+  BUTTERY_EASE,
+  ScrollDriftBlock,
+  ScrollReveal,
+  SPRING_UPLIFT,
+} from "@/components/ScrollMotion";
 import { ActionPillButton, SectionPill } from "@/components/SectionPill";
 import { PORTFOLIO_CATEGORIES, ProjectCategory, PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
@@ -30,7 +36,7 @@ export function PortfolioSection() {
       {/* Warm Ivory Rounded Editorial Container */}
       <div className="mx-auto max-w-[1440px] rounded-[28px] bg-[#f7f5f0] px-5 py-12 text-[#171717] sm:rounded-[36px] sm:px-8 sm:py-16 lg:px-12 lg:py-20">
         {/* Top Headline Row */}
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
+        <ScrollReveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div>
             <h2
               id="work-heading"
@@ -50,11 +56,11 @@ export function PortfolioSection() {
               <span>Live Portfolio Showcase</span>
             </span>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Signature 3-Panel Featured Work Triptych */}
         {featuredProject ? (
-          <div className="mt-10">
+          <ScrollDriftBlock className="mt-10" lift={32}>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               {/* Left Vertical Visual */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#130c08] lg:col-span-3 lg:aspect-auto lg:min-h-[340px]">
@@ -141,7 +147,7 @@ export function PortfolioSection() {
                 variant="orange"
               />
             </div>
-          </div>
+          </ScrollDriftBlock>
         ) : null}
 
         {/* Interactive Category Filter Bar */}
@@ -186,10 +192,16 @@ export function PortfolioSection() {
             <motion.article
               key={project.slug}
               layout
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: index * 0.04 }}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#171717]/12 bg-white/80 transition-colors hover:border-[#f24e1e]/60"
+              initial={{ opacity: 0, y: 30, scale: 0.985 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: "some" }}
+              transition={{
+                duration: 0.65,
+                delay: (index % 3) * 0.06,
+                ease: BUTTERY_EASE,
+              }}
+              whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#171717]/12 bg-white/80 transition-colors hover:border-[#f24e1e]/60 hover:shadow-[0_20px_40px_-18px_rgba(23,23,23,0.2)]"
             >
               <div>
                 {/* Visual Thumbnail + Overlay Caption */}

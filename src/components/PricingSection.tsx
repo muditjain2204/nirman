@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Calendar,
@@ -10,6 +11,12 @@ import {
   Shield,
   Sparkles,
 } from "lucide-react";
+import {
+  BUTTERY_EASE,
+  ScrollDriftBlock,
+  ScrollReveal,
+  SPRING_UPLIFT,
+} from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { PACK_COMPARISON_ROWS, PRICING_PACKAGES } from "@/data/agency";
 import { trackEvent } from "@/lib/analytics";
@@ -22,32 +29,43 @@ export function PricingSection() {
       className="border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <SectionPill label="Packages & Scope" tone="dark" />
-            <h2
-              id="pricing-heading"
-              className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[3rem]"
-            >
-              Flexible packages starting{" "}
-              <span className="text-[#ff633e]">around ₹10,000.</span>
-            </h2>
-          </div>
+        <ScrollReveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <SectionPill label="Packages & Scope" tone="dark" />
+              <h2
+                id="pricing-heading"
+                className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[3rem]"
+              >
+                Flexible packages starting{" "}
+                <span className="text-[#ff633e]">around ₹10,000.</span>
+              </h2>
+            </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#a69f96]">
-            Projects typically start near ₹10,000 for focused starter launches, with
-            Business and Premium Packs layering complete websites, on-site showroom
-            reels, payment &amp; shipping integrations, and 3-month growth campaigns.
-          </p>
-        </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#a69f96]">
+              Projects typically start near ₹10,000 for focused starter launches, with
+              Business and Premium Packs layering complete websites, on-site showroom
+              reels, payment &amp; shipping integrations, and 3-month growth campaigns.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Three Tier Cards: Starter Pack, Business Pack, Premium Pack */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {PRICING_PACKAGES.map((pkg) => {
+          {PRICING_PACKAGES.map((pkg, idx) => {
             const highlighted = Boolean(pkg.highlighted);
             return (
-              <article
+              <motion.article
                 key={pkg.id}
+                initial={{ opacity: 0, y: 34, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: "some" }}
+                transition={{
+                  duration: 0.68,
+                  delay: idx * 0.08,
+                  ease: BUTTERY_EASE,
+                }}
+                whileHover={{ y: -6, transition: SPRING_UPLIFT }}
                 className={`flex flex-col justify-between rounded-[24px] border p-7 sm:p-8 ${
                   highlighted
                     ? "border-[#ff633e] bg-[#f7f5f0] text-[#171717]"
@@ -238,13 +256,14 @@ export function PricingSection() {
                     />
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
 
         {/* Premium Pack 3-Month Marketing & Modification Timeline */}
-        <div className="mt-10 rounded-[24px] border border-[#ff633e]/35 bg-[#1b120d] p-7 sm:p-9">
+        <ScrollDriftBlock lift={28}>
+          <div className="mt-10 rounded-[24px] border border-[#ff633e]/35 bg-[#1b120d] p-7 sm:p-9">
           <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-[#ff633e] uppercase">
@@ -307,9 +326,11 @@ export function PricingSection() {
             ))}
           </div>
         </div>
+        </ScrollDriftBlock>
 
         {/* Starter Pack vs Business Pack vs Premium Pack Comparison */}
-        <div className="mt-10 overflow-hidden rounded-[24px] border border-white/12 bg-[#1a110c]">
+        <ScrollReveal yOffset={28}>
+          <div className="mt-10 overflow-hidden rounded-[24px] border border-white/12 bg-[#1a110c]">
           <div className="flex flex-col justify-between gap-2 border-b border-white/10 px-6 py-5 sm:flex-row sm:items-center">
             <div>
               <span className="font-mono text-[11px] tracking-[0.14em] text-[#ff633e] uppercase">
@@ -362,6 +383,7 @@ export function PricingSection() {
             ))}
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

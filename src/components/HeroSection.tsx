@@ -1,13 +1,31 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { BUTTERY_EASE } from "@/components/ScrollMotion";
 import { trackEvent } from "@/lib/analytics";
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    mass: 0.45,
+  });
+  const logoY = useTransform(smoothScroll, [0, 1], [0, -34]);
+  const heroOpacity = useTransform(smoothScroll, [0, 0.72, 1], [1, 0.85, 0.25]);
+  const copyY = useTransform(smoothScroll, [0, 1], [0, -24]);
+
   return (
-    <section
+    <motion.section
+      ref={sectionRef}
+      style={{ opacity: heroOpacity }}
       aria-label="Hero"
       className="relative flex min-h-[calc(100svh-72px)] flex-col justify-between text-[#F4F0E8]"
     >
@@ -31,9 +49,10 @@ export function HeroSection() {
       {/* Full-Canvas Translucent Light-Grey Strip Containing NIRMAN STUDIO */}
       <div className="relative z-10 flex w-full flex-1 items-center bg-white/[0.055] backdrop-blur-[3px]">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          style={{ y: logoY }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.05, ease: "easeOut" }}
+          transition={{ duration: 0.65, delay: 0.05, ease: BUTTERY_EASE }}
           className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
         >
           <p className="font-display text-[clamp(3.3rem,10.5vw,9.4rem)] leading-[0.86] tracking-[-0.01em] text-[#FF5738] uppercase drop-shadow-[0_10px_24px_rgba(0,0,0,0.75)] select-none [text-shadow:0_2px_8px_rgba(0,0,0,0.65),0_0_32px_rgba(255,87,56,0.24)]">
@@ -46,9 +65,10 @@ export function HeroSection() {
       <div className="relative z-10 w-full border-t border-white/12">
         <div className="mx-auto w-full max-w-[1440px] px-4 pt-7 pb-12 sm:px-6 lg:px-10 lg:pb-16">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            style={{ y: copyY }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
+            transition={{ duration: 0.7, delay: 0.1, ease: BUTTERY_EASE }}
             className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
           >
             <div className="hidden lg:col-span-4 lg:block" aria-hidden="true" />
@@ -103,6 +123,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

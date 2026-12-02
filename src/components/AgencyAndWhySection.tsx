@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import {
+  BUTTERY_EASE,
+  ScrollDriftBlock,
+  ScrollReveal,
+  SPRING_UPLIFT,
+} from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { WHITE_LABEL_POINTS, WHY_CHOOSE_POINTS } from "@/data/agency";
 import { trackEvent } from "@/lib/analytics";
@@ -15,7 +22,8 @@ export function AgencyAndWhySection() {
         className="border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="rounded-3xl border border-white/12 bg-[#1a110b] p-7 sm:p-10 lg:p-14">
+          <ScrollDriftBlock lift={30}>
+            <div className="rounded-3xl border border-white/12 bg-[#1a110b] p-7 sm:p-10 lg:p-14">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
                 <SectionPill label="Agency Partnerships" tone="dark" />
@@ -61,8 +69,17 @@ export function AgencyAndWhySection() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                 {WHITE_LABEL_POINTS.map((item, idx) => (
-                  <div
+                  <motion.div
                     key={item.title}
+                    initial={{ opacity: 0, y: 26, scale: 0.985 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: false, amount: "some" }}
+                    transition={{
+                      duration: 0.62,
+                      delay: idx * 0.06,
+                      ease: BUTTERY_EASE,
+                    }}
+                    whileHover={{ y: -6, transition: SPRING_UPLIFT }}
                     className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#130c08] p-6"
                   >
                     <div className="flex items-center justify-between">
@@ -82,11 +99,12 @@ export function AgencyAndWhySection() {
                         {item.description}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
           </div>
+          </ScrollDriftBlock>
         </div>
       </section>
 
@@ -118,21 +136,20 @@ export function AgencyAndWhySection() {
 
             {/* Right Hairline Editorial Numbered Rows */}
             <div className="border-t border-[#171717]/15 lg:col-span-8">
-              {WHY_CHOOSE_POINTS.map((point) => (
-                <div
-                  key={point.number}
-                  className="grid grid-cols-1 gap-3 border-b border-[#171717]/15 py-6 transition-colors hover:bg-[#f7f5f0]/50 sm:grid-cols-12 sm:items-baseline sm:px-4"
-                >
-                  <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#f24e1e] sm:col-span-2">
-                    ({point.number})
-                  </span>
-                  <h3 className="text-lg font-semibold tracking-tight text-[#171717] sm:col-span-4">
-                    {point.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#59544e] sm:col-span-6">
-                    {point.summary}
-                  </p>
-                </div>
+              {WHY_CHOOSE_POINTS.map((point, idx) => (
+                <ScrollReveal key={point.number} delay={idx * 0.04} yOffset={22}>
+                  <div className="grid grid-cols-1 gap-3 border-b border-[#171717]/15 py-6 transition-colors hover:bg-[#f7f5f0]/50 sm:grid-cols-12 sm:items-baseline sm:px-4">
+                    <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#f24e1e] sm:col-span-2">
+                      ({point.number})
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight text-[#171717] sm:col-span-4">
+                      {point.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#59544e] sm:col-span-6">
+                      {point.summary}
+                    </p>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>

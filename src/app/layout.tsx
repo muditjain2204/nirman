@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/Footer";
+import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -120,11 +121,13 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <Navbar />
+        <MotionProvider>
+          <Navbar />
 
-        <main id="main-content">{children}</main>
+          <main id="main-content">{children}</main>
 
-        <Footer />
+          <Footer />
+        </MotionProvider>
 
         <script
           type="application/ld+json"

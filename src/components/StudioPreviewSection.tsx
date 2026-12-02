@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Monitor, Smartphone } from "lucide-react";
+import { ScrollDriftBlock, ScrollReveal } from "@/components/ScrollMotion";
 
 export function StudioPreviewSection() {
   const [mockupView, setMockupView] = useState<"desktop" | "social">("desktop");
@@ -21,14 +21,10 @@ export function StudioPreviewSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <motion.div
-          initial={{ opacity: 1, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        >
+        <ScrollDriftBlock lift={38}>
           {/* Mode Switcher Bar */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <ScrollReveal yOffset={24}>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.03] p-1">
               <button
                 type="button"
@@ -60,6 +56,7 @@ export function StudioPreviewSection() {
               Interactive Studio Preview · Custom Design Architecture
             </span>
           </div>
+          </ScrollReveal>
 
           {/* Matte Studio Laptop Bezel with luminous electric-blue rim glow */}
           <div className="relative mx-auto max-w-5xl">
@@ -195,7 +192,7 @@ export function StudioPreviewSection() {
             <div className="mx-auto h-3.5 w-[96%] rounded-b-xl border-x border-b border-white/10 bg-gradient-to-b from-[#292524] to-[#120f0d]" />
             <div className="mx-auto h-4 w-32 rounded-b-md bg-[#201c1a]" />
           </div>
-        </motion.div>
+        </ScrollDriftBlock>
       </div>
     </section>
   );

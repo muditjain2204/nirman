@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Send,
 } from "lucide-react";
+import { ScrollDriftBlock, ScrollReveal } from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { INDUSTRIES } from "@/data/agency";
@@ -223,56 +224,59 @@ export function EnquiryForm({
           {/* Left Context & Direct Channels */}
           {!compact ? (
             <div className="lg:col-span-5">
-              <SectionPill label="Start a Project" tone="light" />
-              <h2
-                id="enquiry-heading"
-                className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[2.9rem]"
-              >
-                Tell us what you&apos;re building.{" "}
-                <span className="text-[#f24e1e]">Get a clear scope &amp; quote.</span>
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#59544e]">
-                Share a few essentials about your business, goals, and preferred service.
-                We review every enquiry personally and respond with clear next steps.
-              </p>
+              <ScrollReveal yOffset={28}>
+                <SectionPill label="Start a Project" tone="light" />
+                <h2
+                  id="enquiry-heading"
+                  className="mt-5 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[2.9rem]"
+                >
+                  Tell us what you&apos;re building.{" "}
+                  <span className="text-[#f24e1e]">Get a clear scope &amp; quote.</span>
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-[#59544e]">
+                  Share a few essentials about your business, goals, and preferred service.
+                  We review every enquiry personally and respond with clear next steps.
+                </p>
 
-              <div className="mt-8 space-y-4 rounded-2xl border border-[#171717]/12 bg-[#e8e6e1]/75 p-6">
-                <p className="font-mono text-xs tracking-[0.14em] text-[#f24e1e] uppercase">
-                  Prefer direct conversation?
-                </p>
-                <p className="text-sm leading-relaxed text-[#171717]/85">
-                  Message us directly on WhatsApp or email with your existing site link or
-                  project notes.
-                </p>
-                <div className="flex flex-col gap-3 pt-2 sm:flex-row lg:flex-col">
-                  <a
-                    href={buildWhatsAppSummary()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("whatsapp_click", { label: "enquiry_box" })}
-                    className="inline-flex items-center justify-between rounded-full bg-[#171717] px-5 py-3 text-sm font-medium text-[#f7f5f0] transition-colors hover:bg-[#f24e1e]"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <MessageCircle className="h-4 w-4 text-[#ff633e]" />
-                      <span>Chat on WhatsApp</span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="inline-flex items-center justify-between rounded-full border border-[#171717]/20 bg-white px-5 py-3 text-sm font-medium text-[#171717] transition-colors hover:border-[#f24e1e]"
-                  >
-                    <span>{siteConfig.contact.email}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#f24e1e]" />
-                  </a>
+                <div className="mt-8 space-y-4 rounded-2xl border border-[#171717]/12 bg-[#e8e6e1]/75 p-6">
+                  <p className="font-mono text-xs tracking-[0.14em] text-[#f24e1e] uppercase">
+                    Prefer direct conversation?
+                  </p>
+                  <p className="text-sm leading-relaxed text-[#171717]/85">
+                    Message us directly on WhatsApp or email with your existing site link or
+                    project notes.
+                  </p>
+                  <div className="flex flex-col gap-3 pt-2 sm:flex-row lg:flex-col">
+                    <a
+                      href={buildWhatsAppSummary()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("whatsapp_click", { label: "enquiry_box" })}
+                      className="inline-flex items-center justify-between rounded-full bg-[#171717] px-5 py-3 text-sm font-medium text-[#f7f5f0] transition-colors hover:bg-[#f24e1e]"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4 text-[#ff633e]" />
+                        <span>Chat on WhatsApp</span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="inline-flex items-center justify-between rounded-full border border-[#171717]/20 bg-white px-5 py-3 text-sm font-medium text-[#171717] transition-colors hover:border-[#f24e1e]"
+                    >
+                      <span>{siteConfig.contact.email}</span>
+                      <ArrowUpRight className="h-4 w-4 text-[#f24e1e]" />
+                    </a>
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
           ) : null}
 
           {/* Form Card */}
           <div className={compact ? "lg:col-span-12" : "lg:col-span-7"}>
-            <div className="rounded-[24px] border border-[#171717]/12 bg-[#e8e6e1]/55 p-6 sm:p-8 lg:p-10">
+            <ScrollDriftBlock lift={28}>
+              <div className="rounded-[24px] border border-[#171717]/12 bg-[#e8e6e1]/55 p-6 sm:p-8 lg:p-10">
               {status === "success" ? (
                 <div
                   role="status"
@@ -667,7 +671,8 @@ export function EnquiryForm({
                   </div>
                 </form>
               )}
-            </div>
+              </div>
+            </ScrollDriftBlock>
           </div>
         </div>
       </div>
