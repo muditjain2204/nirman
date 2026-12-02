@@ -225,11 +225,11 @@ export function Navbar() {
                 label: session?.user ? "navbar_portal" : "navbar_sign_in",
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#f7f5f0]/90 transition-colors hover:border-[#ff633e] hover:text-[#f7f5f0]"
+            className="btn-orange-electric inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-tight"
           >
             {session?.user ? (
               <>
-                <UserCheck className="h-3.5 w-3.5 text-[#ff633e]" aria-hidden="true" />
+                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Portal</span>
               </>
             ) : (
@@ -243,7 +243,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             onClick={() => trackEvent("whatsapp_click", { label: "navbar" })}
             aria-label="Chat with Nirman Studio on WhatsApp"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#f7f5f0]/90 transition-colors hover:border-[#4ADE80] hover:text-[#f7f5f0]"
+            className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#f7f5f0]/90"
           >
             <MessageCircle className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
             <span>WhatsApp</span>
@@ -252,10 +252,10 @@ export function Navbar() {
           <Link
             href="/#enquiry"
             onClick={() => trackEvent("cta_click", { label: "navbar_start_project" })}
-            className="group inline-flex items-center gap-2.5 rounded-full bg-[#f24e1e] py-1.5 pr-1.5 pl-4 text-sm font-medium tracking-tight text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
+            className="btn-orange-electric group inline-flex items-center gap-2.5 rounded-full py-1.5 pr-1.5 pl-4 text-sm font-semibold tracking-tight"
           >
-            <span>Start a Project</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f7f5f0] text-[#f24e1e] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <span>Get Started</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f7f5f0] text-[#f24e1e] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#32AFFF] group-hover:text-[#08131B]">
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </Link>
@@ -359,11 +359,11 @@ export function Navbar() {
                 <Link
                   href={session?.user ? "/portal" : "/sign-in"}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-[#f7f5f0]"
+                  className="btn-orange-electric inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
                 >
                   {session?.user ? (
                     <>
-                      <UserCheck className="h-4 w-4 text-[#ff633e]" />
+                      <UserCheck className="h-4 w-4" />
                       <span>Open Client Portal</span>
                     </>
                   ) : (
@@ -373,18 +373,18 @@ export function Navbar() {
                 <Link
                   href="/#enquiry"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f24e1e] px-5 py-3 text-sm font-semibold text-[#f7f5f0]"
+                  className="btn-orange-electric inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
                 >
-                  <span>Start a Project</span>
+                  <span>Get Started</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-[#f7f5f0]"
+                  className="btn-electric-hover inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-[#f7f5f0]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#ff633e]" />
+                  <MessageCircle className="h-4 w-4 text-[#4ADE80]" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>

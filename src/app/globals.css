@@ -131,7 +131,110 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .liquid-blob-a,
   .liquid-blob-b,
-  .liquid-sheen-sweep {
-    animation: none;
+  .liquid-sheen-sweep,
+  .btn-electric-hover::before,
+  .btn-orange-electric::before,
+  .btn-electric-hover:hover,
+  .btn-orange-electric:hover {
+    animation: none !important;
+    transform: none !important;
   }
+}
+
+/* Electric blue glow hover effect for studio buttons */
+@keyframes electric-arc-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes electric-pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 14px rgba(50, 175, 255, 0.55),
+      0 0 32px rgba(50, 175, 255, 0.28),
+      inset 0 1px 0 rgba(184, 235, 255, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(101, 200, 255, 0.82),
+      0 0 46px rgba(50, 175, 255, 0.42),
+      inset 0 1px 0 rgba(224, 246, 255, 0.72);
+  }
+}
+
+.btn-electric-hover,
+.btn-orange-electric {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.btn-electric-hover > *,
+.btn-orange-electric > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-electric-hover::before,
+.btn-orange-electric::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(101, 200, 255, 0.25) 35%,
+    rgba(210, 244, 255, 0.72) 50%,
+    rgba(50, 175, 255, 0.25) 65%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-orange-electric {
+  background-color: #f24e1e;
+  border: 1px solid rgba(255, 130, 96, 0.65);
+  color: #f7f5f0;
+  box-shadow: 0 8px 20px -8px rgba(242, 78, 30, 0.65);
+}
+
+.btn-electric-hover:hover,
+.btn-orange-electric:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: #32afff;
+  background-color: #0e1824;
+  color: #e6f7ff;
+  animation: electric-pulse-glow 1.45s ease-in-out infinite;
+}
+
+.btn-electric-hover:hover::before,
+.btn-orange-electric:hover::before {
+  animation: electric-arc-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn-electric-hover:active,
+.btn-orange-electric:active {
+  transform: translateY(0) scale(0.99);
 }

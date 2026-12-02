@@ -268,7 +268,7 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f24e1e] px-6 py-3.5 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e] disabled:cursor-not-allowed disabled:opacity-65"
+                  className="btn-orange-electric mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {submitting ? (
                     <>

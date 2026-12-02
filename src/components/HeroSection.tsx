@@ -89,10 +89,10 @@ export function HeroSection() {
                   onClick={() =>
                     trackEvent("cta_click", { label: "hero_start_project" })
                   }
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#FF5738] py-2.5 pr-2.5 pl-6 text-sm font-semibold tracking-tight text-[#F4F0E8] transition-colors hover:bg-[#ff6d52]"
+                  className="btn-orange-electric group inline-flex items-center gap-3 rounded-full py-2.5 pr-2.5 pl-6 text-sm font-semibold tracking-tight"
                 >
-                  <span>Start a Project</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F0E8] text-[#FF5738] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span>Get Started</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F0E8] text-[#FF5738] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#32AFFF] group-hover:text-[#08131B]">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -102,7 +102,7 @@ export function HeroSection() {
                   onClick={() =>
                     trackEvent("cta_click", { label: "hero_explore_work" })
                   }
-                  className="inline-flex items-center gap-2 rounded-full border border-[#32AFFF]/55 bg-[#11100F]/80 px-6 py-3.5 text-sm font-medium tracking-tight text-[#F4F0E8] transition-colors hover:border-[#32AFFF] hover:bg-[#32AFFF]/10"
+                  className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-[#32AFFF]/55 bg-[#11100F]/80 px-6 py-3.5 text-sm font-medium tracking-tight text-[#F4F0E8]"
                 >
                   <span>Explore Our Work</span>
                   <ArrowDownRight

@@ -151,7 +151,7 @@ export function PortalWorkspace({
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/#enquiry"
-                className="inline-flex items-center gap-2 rounded-full bg-[#f24e1e] px-5 py-2.5 text-xs font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
+                className="btn-orange-electric inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
               >
                 <span>New Project Brief</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -160,7 +160,7 @@ export function PortalWorkspace({
                 href={getWhatsAppUrl(`Hi Nirman Studio, checking in from Portal (${user.email}).`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-[#f7f5f0] transition-colors hover:border-[#4ADE80]"
+                className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-[#f7f5f0]"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
                 <span>WhatsApp Support</span>
@@ -169,7 +169,7 @@ export function PortalWorkspace({
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-[#a69f96] transition-colors hover:border-[#ff633e] hover:text-[#f7f5f0] disabled:opacity-60"
+                className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-[#a69f96] disabled:opacity-60"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{signingOut ? "Signing out..." : "Sign Out"}</span>
