@@ -7,13 +7,13 @@ export interface NavItem {
 export const siteConfig = {
   name: "NIRMAN STUDIO",
   shortName: "NIRMAN",
-  domain: "nirmanstudio.com",
+  domain: "nirmanstudio.app",
   tagline: "We Build. You Grow.",
   description:
     "Nirman Studio is an independent digital creative agency designing and developing high-converting business websites, landing pages, website redesigns, and social media brand systems.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nirmanstudio.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nirmanstudio.app",
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@nirmanstudio.com",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "agency@nirmanstudio.app",
     whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919000000000").replace(/\D/g, ""),
     whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+91 90000 00000",
     location: process.env.NEXT_PUBLIC_STUDIO_LOCATION || "India · Serving Global Clients",
