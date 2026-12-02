@@ -54,6 +54,8 @@ export const auth = betterAuth({
   trustedOrigins: [
     "http://localhost:3000",
     "https://nirmanstudio.vercel.app",
+    "https://nirmanstudio.app",
+    "https://www.nirmanstudio.app",
     "https://*.vercel.app",
     ...(process.env.NEXT_PUBLIC_SITE_URL
       ? [process.env.NEXT_PUBLIC_SITE_URL]
