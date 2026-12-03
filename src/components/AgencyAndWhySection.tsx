@@ -42,16 +42,9 @@ export function AgencyAndWhySection() {
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <Link
-                    href="/#enquiry"
+                    href={`/contact?service=${encodeURIComponent("Agency White-Label Partnership")}`}
                     onClick={() => {
                       trackEvent("cta_click", { label: "agency_partner_enquiry" });
-                      if (typeof window !== "undefined") {
-                        window.dispatchEvent(
-                          new CustomEvent("nirman:prefill-enquiry", {
-                            detail: { service: "Agency White-Label Partnership" },
-                          })
-                        );
-                      }
                     }}
                     className="group inline-flex items-center gap-3 rounded-full bg-[#f24e1e] py-2.5 pr-2.5 pl-6 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
                   >

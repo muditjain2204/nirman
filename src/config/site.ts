@@ -14,8 +14,8 @@ export const siteConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nirmanstudio.app",
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "agency@nirmanstudio.app",
-    whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919000000000").replace(/\D/g, ""),
-    whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+91 90000 00000",
+    whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919461168417").replace(/\D/g, ""),
+    whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+91 94611 68417",
     location: process.env.NEXT_PUBLIC_STUDIO_LOCATION || "India · Serving Global Clients",
   },
   socials: {

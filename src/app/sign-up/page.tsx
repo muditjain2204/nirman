@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthFormCard } from "@/components/AuthFormCard";
-import { auth } from "@/lib/auth";
+import { auth, getConfiguredAuthProviders } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Create Client Account",
+  title: "Get Started — Create Account",
   description:
-    "Create your Nirman Studio Client Portal account to track submitted briefs and project progress.",
+    "Get started with Nirman Studio — sign up to track your website briefs and project milestones.",
 };
 
 export default async function SignUpPage({
@@ -26,5 +26,11 @@ export default async function SignUpPage({
     redirect(redirectTo);
   }
 
-  return <AuthFormCard mode="sign-up" redirectTo={redirectTo} />;
+  return (
+    <AuthFormCard
+      mode="sign-up"
+      redirectTo={redirectTo}
+      configuredProviders={getConfiguredAuthProviders()}
+    />
+  );
 }

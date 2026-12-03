@@ -97,7 +97,7 @@ export function StudioPreviewSection() {
                       </p>
                       <div className="flex flex-wrap items-center gap-2.5">
                         <Link
-                          href="/#enquiry"
+                          href="/contact"
                           className="inline-flex items-center gap-1.5 rounded-sm bg-[#0b0a09] px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-[#f7f5f0] uppercase transition-colors hover:bg-[#1f1a17]"
                         >
                           <span>↳ Free Discovery Call</span>

@@ -105,7 +105,7 @@ export function ProcessAndIndustriesSection() {
               </div>
 
               <Link
-                href="/#enquiry"
+                href="/contact"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#171717] transition-colors hover:text-[#f24e1e]"
               >
                 <span>See how we approach your industry</span>

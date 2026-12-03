@@ -85,13 +85,13 @@ export function HeroSection() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
-                  href="/#enquiry"
+                  href="/contact"
                   onClick={() =>
                     trackEvent("cta_click", { label: "hero_start_project" })
                   }
                   className="btn-orange-electric group inline-flex items-center gap-3 rounded-full py-2.5 pr-2.5 pl-6 text-sm font-semibold tracking-tight"
                 >
-                  <span>Get Started</span>
+                  <span>Start a Project</span>
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F0E8] text-[#FF5738] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#32AFFF] group-hover:text-[#08131B]">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>

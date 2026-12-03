@@ -233,7 +233,7 @@ export function Navbar() {
                 <span>Portal</span>
               </>
             ) : (
-              <span>Client Login</span>
+              <span>Login</span>
             )}
           </Link>
 
@@ -250,11 +250,15 @@ export function Navbar() {
           </a>
 
           <Link
-            href="/#enquiry"
-            onClick={() => trackEvent("cta_click", { label: "navbar_start_project" })}
+            href={session?.user ? "/portal" : "/sign-up"}
+            onClick={() =>
+              trackEvent("cta_click", {
+                label: session?.user ? "navbar_portal_cta" : "navbar_get_started",
+              })
+            }
             className="btn-orange-electric group inline-flex items-center gap-2.5 rounded-full py-1.5 pr-1.5 pl-4 text-sm font-semibold tracking-tight"
           >
-            <span>Get Started</span>
+            <span>{session?.user ? "Open Portal" : "Get Started"}</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f7f5f0] text-[#f24e1e] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#32AFFF] group-hover:text-[#08131B]">
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
@@ -367,15 +371,15 @@ export function Navbar() {
                       <span>Open Client Portal</span>
                     </>
                   ) : (
-                    <span>Client Login / Sign Up</span>
+                    <span>Login</span>
                   )}
                 </Link>
                 <Link
-                  href="/#enquiry"
+                  href={session?.user ? "/portal" : "/sign-up"}
                   onClick={() => setMobileOpen(false)}
                   className="btn-orange-electric inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
                 >
-                  <span>Get Started</span>
+                  <span>{session?.user ? "Open Portal" : "Get Started"}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a

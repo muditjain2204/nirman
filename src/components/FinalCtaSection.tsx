@@ -39,7 +39,7 @@ export function FinalCtaSection() {
 
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href="/#enquiry"
+              href="/contact"
               onClick={() => trackEvent("cta_click", { label: "final_cta_start" })}
               className="group inline-flex items-center gap-3 rounded-full bg-[#130c08] py-3 pr-3 pl-6 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#2a1d16]"
             >

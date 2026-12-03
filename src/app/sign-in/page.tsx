@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthFormCard } from "@/components/AuthFormCard";
-import { auth } from "@/lib/auth";
+import { auth, getConfiguredAuthProviders } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Client Sign In",
@@ -26,5 +26,11 @@ export default async function SignInPage({
     redirect(redirectTo);
   }
 
-  return <AuthFormCard mode="sign-in" redirectTo={redirectTo} />;
+  return (
+    <AuthFormCard
+      mode="sign-in"
+      redirectTo={redirectTo}
+      configuredProviders={getConfiguredAuthProviders()}
+    />
+  );
 }

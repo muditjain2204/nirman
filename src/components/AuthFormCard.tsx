@@ -18,9 +18,17 @@ import { SectionPill } from "@/components/SectionPill";
 interface AuthFormCardProps {
   mode: "sign-in" | "sign-up";
   redirectTo?: string;
+  configuredProviders?: {
+    google: boolean;
+    instagram: boolean;
+  };
 }
 
-export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps) {
+export function AuthFormCard({
+  mode,
+  redirectTo = "/portal",
+  configuredProviders = { google: false, instagram: false },
+}: AuthFormCardProps) {
   const router = useRouter();
   const isSignUp = mode === "sign-up";
 
@@ -30,9 +38,49 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [oauthPending, setOauthPending] = useState<"google" | "instagram" | null>(
+    null
+  );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const safeRedirect = redirectTo.startsWith("/") ? redirectTo : "/portal";
+
+  const handleSocialAuth = async (provider: "google" | "instagram") => {
+    setErrorMessage(null);
+    const isEnabled =
+      provider === "google"
+        ? configuredProviders.google
+        : configuredProviders.instagram;
+
+    if (!isEnabled) {
+      setErrorMessage(
+        provider === "google"
+          ? "Google sign-in needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET added to your environment variables on Vercel."
+          : "Instagram sign-in needs INSTAGRAM_CLIENT_ID and INSTAGRAM_CLIENT_SECRET added to your environment variables on Vercel."
+      );
+      return;
+    }
+
+    setOauthPending(provider);
+    try {
+      const result = await authClient.signIn.social({
+        provider,
+        callbackURL: safeRedirect,
+      });
+      if (result?.error) {
+        setErrorMessage(
+          result.error.message ||
+            `Could not authenticate with ${provider === "google" ? "Google" : "Instagram"}.`
+        );
+      }
+    } catch {
+      setErrorMessage(
+        `Network error connecting to ${provider === "google" ? "Google" : "Instagram"}.`
+      );
+    } finally {
+      setOauthPending(null);
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -51,7 +99,8 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
 
         if (result.error) {
           setErrorMessage(
-            result.error.message || "Could not create your account. Please check your details."
+            result.error.message ||
+              "Could not create your account. Please check your details."
           );
           return;
         }
@@ -94,12 +143,15 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
         {/* Left Brand Context */}
         <div className="lg:col-span-6">
           <ScrollReveal yOffset={24}>
-            <SectionPill label="Client & Studio Access" tone="dark" />
+            <SectionPill
+              label={isSignUp ? "Get Started" : "Portal Login"}
+              tone="dark"
+            />
             <h1 className="mt-5 text-4xl leading-[1.02] font-semibold tracking-[-0.035em] sm:text-5xl">
               {isSignUp ? (
                 <>
-                  Create your Nirman{" "}
-                  <span className="text-[#ff633e]">Client Portal</span> account.
+                  Get started with{" "}
+                  <span className="text-[#ff633e]">Nirman Studio.</span>
                 </>
               ) : (
                 <>
@@ -148,12 +200,12 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
               <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <h2 className="text-xl font-semibold tracking-tight text-[#f7f5f0]">
-                    {isSignUp ? "Create Account" : "Welcome Back"}
+                    {isSignUp ? "Create Your Account" : "Welcome Back"}
                   </h2>
                   <p className="mt-0.5 text-xs text-[#a69f96]">
                     {isSignUp
-                      ? "Use the email you use for project enquiries."
-                      : "Enter your email and password to continue."}
+                      ? "Continue with Google, Instagram, or email below."
+                      : "Sign in with Google, Instagram, or your password."}
                   </p>
                 </div>
                 <ShieldCheck className="h-5 w-5 text-[#ff633e]" aria-hidden="true" />
@@ -168,6 +220,63 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
                   <span>{errorMessage}</span>
                 </div>
               ) : null}
+
+              {/* Social Auth Buttons */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  disabled={oauthPending !== null || submitting}
+                  onClick={() => handleSocialAuth("google")}
+                  className="btn-electric-hover inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-[#130c08] px-4 py-3 text-xs font-semibold text-[#f7f5f0] disabled:opacity-60"
+                >
+                  {oauthPending === "google" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="#EA4335"
+                        d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"
+                      />
+                    </svg>
+                  )}
+                  <span>Continue with Google</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={oauthPending !== null || submitting}
+                  onClick={() => handleSocialAuth("instagram")}
+                  className="btn-electric-hover inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-[#130c08] px-4 py-3 text-xs font-semibold text-[#f7f5f0] disabled:opacity-60"
+                >
+                  {oauthPending === "instagram" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <svg
+                      className="h-4 w-4 text-[#ff633e]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  )}
+                  <span>Continue with Instagram</span>
+                </button>
+              </div>
+
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 bg-white/10" />
+                <span className="font-mono text-[10px] tracking-[0.14em] text-[#a69f96] uppercase">
+                  Or continue with email
+                </span>
+                <div className="h-px flex-1 bg-white/10" />
+              </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 {isSignUp ? (
@@ -267,7 +376,7 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
 
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || oauthPending !== null}
                   className="btn-orange-electric mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {submitting ? (
@@ -277,7 +386,7 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
                     </>
                   ) : (
                     <>
-                      <span>{isSignUp ? "Create Account & Enter Portal" : "Sign In"}</span>
+                      <span>{isSignUp ? "Get Started & Enter Portal" : "Login"}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}
@@ -296,12 +405,12 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
                       }`}
                       className="font-semibold text-[#ff633e] hover:underline"
                     >
-                      Sign in
+                      Login
                     </Link>
                   </>
                 ) : (
                   <>
-                    New client with Nirman Studio?{" "}
+                    New to Nirman Studio?{" "}
                     <Link
                       href={`/sign-up${
                         safeRedirect !== "/portal"
@@ -310,7 +419,7 @@ export function AuthFormCard({ mode, redirectTo = "/portal" }: AuthFormCardProps
                       }`}
                       className="font-semibold text-[#ff633e] hover:underline"
                     >
-                      Create an account
+                      Get Started
                     </Link>
                   </>
                 )}

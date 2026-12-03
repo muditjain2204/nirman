@@ -1,6 +1,5 @@
 import { AgencyAndWhySection } from "@/components/AgencyAndWhySection";
 import { ElectricHeroWaves } from "@/components/ElectricHeroWaves";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { HeroSection } from "@/components/HeroSection";
 import { PortfolioSection } from "@/components/PortfolioSection";
@@ -31,7 +30,6 @@ export default function HomePage() {
       <AgencyAndWhySection />
       <ProcessAndIndustriesSection />
       <PricingSection />
-      <EnquiryForm />
       <TestimonialsAndFaqSection />
       <FinalCtaSection />
     </>
