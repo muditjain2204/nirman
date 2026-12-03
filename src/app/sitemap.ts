@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { PRICING_PACKAGES } from "@/data/agency";
 import { PROJECTS } from "@/data/projects";
 import { ACTIVE_SERVICES } from "@/data/services";
 
@@ -61,5 +62,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+  const pricingRoutes: MetadataRoute.Sitemap = PRICING_PACKAGES.map((pkg) => ({
+    url: `${baseUrl}/pricing/${pkg.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...pricingRoutes, ...projectRoutes];
 }

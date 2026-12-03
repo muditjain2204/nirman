@@ -30,11 +30,20 @@ export interface PackageFeatureGroup {
   items: string[];
 }
 
+export interface ThreeMonthPhase {
+  month: string;
+  modLimit: string;
+  marketing: string;
+  note: string;
+}
+
 export interface PackageTier {
   id: string;
+  slug: string;
   name: string;
   packTitle: string;
   badge: string;
+  shortAmount: string;
   startingPrice: string;
   priceNote: string;
   pagesScope: string;
@@ -56,7 +65,8 @@ export interface PackComparisonRow {
   feature: string;
   starter: string;
   business: string;
-  premium: string;
+  custom: string;
+  extension: string;
 }
 
 export const TRUST_POINTS: TrustPoint[] = [
@@ -264,12 +274,35 @@ export const INDUSTRIES: IndustryItem[] = [
   },
 ];
 
+export const PREMIUM_THREE_MONTH_PHASES: ThreeMonthPhase[] = [
+  {
+    month: "Month 01",
+    modLimit: "Unlimited Website Modifications",
+    marketing: "On-site showroom shoots & ~7 pro reels published across IG, FB & X",
+    note: "Full launch refinements + zero extra maintenance fees",
+  },
+  {
+    month: "Month 02",
+    modLimit: "Up to 5 Website Modifications",
+    marketing: "New arrival & featured product reels (~6–7 reels published)",
+    note: "Content updates & agreed edits included free",
+  },
+  {
+    month: "Month 03",
+    modLimit: "Up to 5 Website Modifications",
+    marketing: "Sustained promotional reels (~6–7 reels · ~20 total across 3 months)",
+    note: "Completes 3 full months of free updates & marketing",
+  },
+];
+
 export const PRICING_PACKAGES: PackageTier[] = [
   {
     id: "starter-website",
+    slug: "starter-website",
     name: "Starter Website",
     packTitle: "Starter Pack – Build Your Digital Presence",
-    badge: "Starter Pack · Essential Launch",
+    badge: "01 · Starter Pack",
+    shortAmount: "₹10,000",
     startingPrice: "From ₹10,000",
     priceNote: "Final pricing determined by exact scope & content volume.",
     pagesScope: "1 – 3 custom pages or high-focus landing page",
@@ -311,16 +344,18 @@ export const PRICING_PACKAGES: PackageTier[] = [
       },
     ],
     offerCallout: {
-      badge: "Premium Upgrade Opportunity",
-      text: "Upgrade to Premium Pack for 3 months of marketing at the price of 1 month (~20 reels over 3 months).",
+      badge: "3-Month Upgrade Option",
+      text: "Extend with our 3-Month Growth Offer to get 3 months of marketing (~20 reels) for the price of 1 month plus 3 months of free website updates.",
     },
     ctaLabel: "Request Starter Quote",
   },
   {
     id: "business-website",
+    slug: "business-website",
     name: "Business Website",
     packTitle: "Business Pack – Complete Digital Business Presence",
-    badge: "Business Pack · Most Versatile",
+    badge: "02 · Most Popular",
+    shortAmount: "₹25,000+",
     startingPrice: "Custom Scope · ₹25,000+",
     priceNote: "Tailored to page count, custom mockups, and integrations.",
     pagesScope: "5 – 8 custom pages (Home, Services, Work, About, Contact)",
@@ -353,30 +388,66 @@ export const PRICING_PACKAGES: PackageTier[] = [
   },
   {
     id: "custom-digital-experience",
-    name: "Custom Digital Experience",
-    packTitle: "Premium Pack – Complete Digital Growth & Marketing",
-    badge: "Premium Pack · Full Growth Suite",
+    slug: "custom-digital-experience",
+    name: "Custom Build",
+    packTitle: "Custom Pack – Bespoke Web & Architecture",
+    badge: "03 · Tailored Scope",
+    shortAmount: "Custom",
     startingPrice: "Scoped by Proposal",
-    priceNote: "For bespoke multi-page builds, agency partnerships, or combined social launches.",
-    pagesScope: "Flexible multi-route architecture + 3-month campaign",
+    priceNote: "For bespoke multi-page builds, agency partnerships, or full brand redesigns.",
+    pagesScope: "Custom multi-route architecture & portals",
     timeline: "Defined in milestone plan",
-    support: "3 months free website updates + dedicated milestone check-ins",
+    support: "Dedicated technical lead & milestone check-ins",
     description:
-      "Our most comprehensive subscription—combining every Business Pack & Starter Pack feature with a 3-month ~20-reel campaign and 3 months of free website updates.",
-    extendsFrom: "Includes All Business Pack & Starter Pack Features +",
+      "Tailored architecture for brands, funded startups, and white-label agency partners needing custom web apps, authentication/databases, or complete redesigns.",
+    extendsFrom: "Built to Exact Technical & Brand Specifications",
     deliverables: [
       "Bespoke website or full brand website redesign",
-      "Coordinated Instagram & Facebook creative system",
-      "Custom interactive components & editorial motion",
-      "Scalable content architecture ready for future blog/services",
+      "Custom interactive components & scroll choreography",
+      "Authentication, databases, portals & custom API integrations",
+      "Scalable content architecture ready for growth",
       "Dedicated project communication & asset handoff",
+    ],
+    featureGroups: [
+      {
+        heading: "Bespoke Engineering & Design Scope",
+        items: [
+          "Full custom architecture scoped around your workflow",
+          "White-label friendly delivery for partner agencies",
+          "Performance optimization, SEO metadata & Vercel deployment",
+        ],
+      },
+    ],
+    ctaLabel: "Discuss Custom Scope",
+  },
+  {
+    id: "growth-3-month-extension",
+    slug: "growth-3-month-extension",
+    name: "3-Month Growth Offer",
+    packTitle: "Extension Pack – Complete Website + 3-Month Campaign",
+    badge: "04 · 3-Month Offer",
+    shortAmount: "3-Month Offer",
+    startingPrice: "3 Months for 1-Month Price",
+    priceNote: "Extend any website pack with 3 months of shoots, reels & free website updates.",
+    pagesScope: "Complete Business Website + 3-month social & update plan",
+    timeline: "3-month active growth campaign",
+    support: "3 months free website updates (M1 unlimited, M2–M3 up to 5/mo)",
+    description:
+      "Extend your website package with our 3-for-1 marketing offer: ~20 promotional reels across Instagram, Facebook & Twitter/X plus 3 full months of free website modifications.",
+    extendsFrom: "Includes Complete Website + 3-Month Offer +",
+    deliverables: [
+      "Everything in Business Pack & Starter Pack included",
+      "~20 pro promotional reels shot on-site across 3 months",
+      "Cross-publishing on Instagram, Facebook & Twitter/X",
+      "Month 1: Unlimited website updates & refinements included",
+      "Months 2 & 3: Up to 5 website updates/month with zero care fee",
     ],
     featureGroups: [
       {
         heading: "1. Complete Custom Business Website",
         items: [
           "Everything in Business Pack & Starter Pack included",
-          "Any type of business website tailored to your exact needs",
+          "Payment gateway, shipping, and SEO optimization ready",
         ],
       },
       {
@@ -399,57 +470,69 @@ export const PRICING_PACKAGES: PackageTier[] = [
       badge: "3-for-1 Marketing Offer",
       text: "3 months of marketing across Instagram, Facebook & Twitter/X for the price of 1 month (~20 reels + 3 months free site updates).",
     },
-    ctaLabel: "Discuss Custom Scope",
+    ctaLabel: "Claim 3-Month Offer",
   },
 ];
+
+export function getPackageBySlug(slug: string): PackageTier | undefined {
+  return PRICING_PACKAGES.find((pkg) => pkg.slug === slug);
+}
 
 export const PACK_COMPARISON_ROWS: PackComparisonRow[] = [
   {
     feature: "Instagram Account Setup & Reels",
     starter: "Account setup + on-site shoots (~5–6 reels/mo: Wk 1: 2, Wk 2–4: 1/wk)",
     business: "Included (All Starter Pack Instagram features)",
-    premium: "3-Month Campaign (~20 reels across 3 months for 1-month price)",
+    custom: "Optional custom social creative kit",
+    extension: "3-Month Campaign (~20 reels across 3 months for 1-month price)",
   },
   {
     feature: "Facebook Business Page & Videos",
     starter: "Page setup + on-site promotional shoots & scheduled posts",
     business: "Included (All Starter Pack Facebook features)",
-    premium: "Included + Cross-distributed across 3-month campaign",
+    custom: "Optional page & campaign branding",
+    extension: "Included + Cross-distributed across 3-month campaign",
   },
   {
     feature: "Twitter / X Campaign Distribution",
     starter: "—",
     business: "—",
-    premium: "Included (~20 reels distributed on Instagram, Facebook & Twitter/X)",
+    custom: "Optional",
+    extension: "Included (~20 reels distributed on Instagram, Facebook & Twitter/X)",
   },
   {
     feature: "Website Scope",
     starter: "Mobile-responsive Business Landing Page (address, media, products, contact)",
-    business: "Complete Business Website Development",
-    premium: "Any Custom Business Website built to exact business requirements",
+    business: "Complete Business Website Development (5–8 custom pages)",
+    custom: "Any bespoke website, redesign, portal or white-label system",
+    extension: "Complete Business Website + 3-month active marketing & updates",
   },
   {
     feature: "Payment Gateway Integration",
     starter: "Optional add-on (additional charge)",
     business: "Included on website",
-    premium: "Included on website",
+    custom: "Included per architecture scope",
+    extension: "Included on website",
   },
   {
     feature: "Shipping & Delivery Integration",
     starter: "—",
     business: "Included for dispatch & deliveries",
-    premium: "Included for dispatch & deliveries",
+    custom: "Included per architecture scope",
+    extension: "Included for dispatch & deliveries",
   },
   {
     feature: "SEO Optimization",
     starter: "On-page SEO essentials",
     business: "1 type of dedicated SEO optimization included",
-    premium: "Included + ongoing optimization support",
+    custom: "Full technical & schema SEO setup",
+    extension: "Included + ongoing optimization support",
   },
   {
     feature: "Website Maintenance & Updates",
-    starter: "Monthly maintenance & bug fixes (separate monthly charge)",
+    starter: "Monthly maintenance & bug fixes (optional monthly care)",
     business: "30 days post-launch support + optional monthly care",
-    premium: "3 Months Free Updates (M1: Unlimited, M2: up to 5, M3: up to 5)",
+    custom: "Dedicated milestone handover & support plan",
+    extension: "3 Months Free Updates (M1: Unlimited, M2: up to 5, M3: up to 5)",
   },
 ];

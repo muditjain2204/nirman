@@ -28,32 +28,27 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
       viewport={{ once: false, amount: "some" }}
       transition={{ duration: 0.65, delay: idx * 0.05, ease: BUTTERY_EASE }}
       whileHover={{ y: -6, transition: SPRING_UPLIFT }}
-      className={`group relative flex min-h-[340px] flex-col justify-between rounded-[22px] p-6 transition-shadow duration-300 hover:shadow-[0_22px_45px_-16px_rgba(0,0,0,0.55)] sm:p-7 ${
+      className={`group relative flex min-h-[190px] flex-col justify-between rounded-[22px] p-6 transition-all duration-300 hover:shadow-[0_22px_45px_-16px_rgba(50,175,255,0.28)] sm:min-h-[215px] sm:p-7 ${
         isOrange
           ? "bg-[#f24e1e] text-[#f7f5f0]"
           : "bg-[#f7f5f0] text-[#171717]"
       }`}
     >
-      {/* Top Title + Circular Action Arrow (ref2 signature) */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <span
-            className={`font-mono text-[11px] tracking-[0.14em] uppercase ${
-              isOrange ? "text-[#f7f5f0]/80" : "text-[#f24e1e]"
-            }`}
-          >
-            {service.index} · {service.category === "web" ? "Web Build" : "Social Brand"}
-          </span>
-          <h3 className="mt-2 text-2xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[1.7rem]">
-            {service.title}
-          </h3>
-        </div>
+      {/* Top Index + Circular Arrow Action Button */}
+      <div className="flex items-center justify-between gap-4">
+        <span
+          className={`font-mono text-[11px] tracking-[0.14em] uppercase ${
+            isOrange ? "text-[#f7f5f0]/85" : "text-[#f24e1e]"
+          }`}
+        >
+          {service.index} · {service.category === "web" ? "Web Build" : "Social Brand"}
+        </span>
 
         <Link
           href={`/services/${service.slug}`}
           onClick={() => trackEvent("service_view", { label: service.title })}
-          aria-label={`Learn more about ${service.title}`}
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-105 group-hover:rotate-6 ${
+          aria-label={`View ${service.title} details`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 after:absolute after:inset-0 group-hover:scale-105 group-hover:rotate-6 group-hover:bg-[#32AFFF] group-hover:text-[#08131B] group-hover:shadow-[0_0_20px_rgba(50,175,255,0.65)] ${
             isOrange
               ? "bg-[#f7f5f0] text-[#f24e1e]"
               : "bg-[#171717] text-[#f7f5f0]"
@@ -63,78 +58,20 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
         </Link>
       </div>
 
-      {/* Minimalist Architectural Visual / Icon Motif */}
-      <div
-        className={`my-5 flex items-center justify-between border-y py-3.5 ${
-          isOrange ? "border-white/20" : "border-[#171717]/10"
-        }`}
-      >
-        <div className="flex items-center gap-2.5">
-          <span
-            className={`flex h-9 w-9 items-center justify-center rounded-lg ${
-              isOrange ? "bg-black/15 text-[#f7f5f0]" : "bg-[#e8e6e1] text-[#171717]"
-            }`}
-          >
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span
-            className={`font-mono text-[11px] uppercase ${
-              isOrange ? "text-[#f7f5f0]/90" : "text-[#59544e]"
-            }`}
-          >
-            {service.timeline}
-          </span>
-        </div>
+      {/* Bottom Title + Subtle Service Icon */}
+      <div className="mt-8 flex items-end justify-between gap-4">
+        <h3 className="text-2xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[1.65rem]">
+          {service.title}
+        </h3>
+
         <span
-          className={`font-mono text-[10px] tracking-[0.12em] uppercase ${
-            isOrange ? "text-[#f7f5f0]/80" : "text-[#59544e]"
+          aria-hidden="true"
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+            isOrange ? "bg-black/15 text-[#f7f5f0]" : "bg-[#e8e6e1] text-[#171717]"
           }`}
         >
-          Custom Scope
+          <Icon className="h-4 w-4" />
         </span>
-      </div>
-
-      {/* Description + Deliverables + Learn More */}
-      <div>
-        <p
-          className={`text-sm leading-relaxed ${
-            isOrange ? "text-[#f7f5f0]/92" : "text-[#59544e]"
-          }`}
-        >
-          {service.shortDescription}
-        </p>
-
-        <ul className="mt-4 space-y-1.5">
-          {service.deliverables.slice(0, 3).map((item) => (
-            <li
-              key={item}
-              className={`flex items-center gap-2 text-xs ${
-                isOrange ? "text-[#f7f5f0]/90" : "text-[#171717]/80"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`h-1 w-1 rounded-full ${
-                  isOrange ? "bg-[#f7f5f0]" : "bg-[#f24e1e]"
-                }`}
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5 pt-2">
-          <Link
-            href={`/services/${service.slug}`}
-            onClick={() => trackEvent("service_view", { label: service.title })}
-            className={`inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-opacity hover:opacity-80 ${
-              isOrange ? "text-[#f7f5f0]" : "text-[#171717]"
-            }`}
-          >
-            <span>Learn More</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </motion.article>
   );

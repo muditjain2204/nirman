@@ -87,7 +87,10 @@ export default async function ServiceDetailPage({
               <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                 Overview &amp; Approach
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#59544e]">
+              <p className="mt-4 text-base font-medium leading-relaxed text-[#171717]">
+                {service.shortDescription}
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-[#59544e]">
                 {service.overview}
               </p>
 
