@@ -7,6 +7,7 @@ import {
   Calendar,
   Check,
   Clock,
+  CreditCard,
   Layers,
   Shield,
   Sparkles,
@@ -103,13 +104,22 @@ export default async function PricingDetailPage({
                 <span>{pkg.support}</span>
               </p>
 
-              <Link
-                href={`/contact?service=${encodeURIComponent(pkg.name)}`}
-                className="btn-orange-electric mt-2 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
-              >
-                <span>{pkg.ctaLabel}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
+                <Link
+                  href={`/checkout?package=${encodeURIComponent(pkg.slug)}`}
+                  className="btn-orange-electric inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                >
+                  <CreditCard className="h-4 w-4" aria-hidden="true" />
+                  <span>Pay Online (Razorpay)</span>
+                </Link>
+                <Link
+                  href={`/contact?service=${encodeURIComponent(pkg.name)}`}
+                  className="btn-electric-hover inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#130c08] px-5 py-3 text-sm font-semibold text-[#f7f5f0]"
+                >
+                  <span>{pkg.ctaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

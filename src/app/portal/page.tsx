@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { PortalWorkspace } from "@/components/PortalWorkspace";
 import { auth } from "@/lib/auth";
-import { listEnquiriesForPortal } from "@/lib/db";
+import { listEnquiriesForPortal, listPaymentsForPortal } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Client Portal",
@@ -19,11 +19,17 @@ export default async function PortalPage() {
     redirect("/sign-in?redirect=/portal");
   }
 
-  const { isAdmin, enquiries } = await listEnquiriesForPortal({
-    id: session.user.id,
-    email: session.user.email,
-    role: session.user.role,
-  });
+  const [{ isAdmin, enquiries }, payments] = await Promise.all([
+    listEnquiriesForPortal({
+      id: session.user.id,
+      email: session.user.email,
+      role: session.user.role,
+    }),
+    listPaymentsForPortal({
+      email: session.user.email,
+      role: session.user.role,
+    }),
+  ]);
 
   return (
     <PortalWorkspace
@@ -36,6 +42,7 @@ export default async function PortalPage() {
       }}
       isAdmin={isAdmin}
       initialEnquiries={enquiries}
+      initialPayments={payments}
     />
   );
 }

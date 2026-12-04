@@ -238,3 +238,41 @@ textarea:focus-visible {
 .btn-orange-electric:active {
   transform: translateY(0) scale(0.99);
 }
+
+/* 15-degree tapered 3D racing-track portfolio conveyor */
+@keyframes nirman-track-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.taper-track-stage {
+  perspective: 1100px;
+}
+
+.taper-track-plane {
+  transform: rotateX(15deg);
+  transform-style: preserve-3d;
+  transform-origin: center 60%;
+}
+
+.taper-track-lane {
+  display: flex;
+  width: max-content;
+  animation: nirman-track-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+.taper-track-lane:hover,
+.taper-track-lane[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taper-track-lane {
+    animation: none;
+  }
+}

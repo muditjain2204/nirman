@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Building2,
   Clock,
+  CreditCard,
   ExternalLink,
   FolderKanban,
   Loader2,
@@ -19,7 +20,7 @@ import {
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { getWhatsAppUrl } from "@/config/site";
-import type { EnquiryRecord, EnquiryStatus } from "@/lib/db";
+import type { EnquiryRecord, EnquiryStatus, PaymentRecord } from "@/lib/db";
 import { EnquiryStatusTracker } from "@/components/EnquiryStatusTracker";
 import { SectionPill } from "@/components/SectionPill";
 import { ScrollReveal, SPRING_UPLIFT } from "@/components/ScrollMotion";
@@ -35,6 +36,7 @@ interface PortalWorkspaceProps {
   };
   isAdmin: boolean;
   initialEnquiries: EnquiryRecord[];
+  initialPayments: PaymentRecord[];
 }
 
 const STATUS_META: Record<
@@ -67,6 +69,7 @@ export function PortalWorkspace({
   user,
   isAdmin,
   initialEnquiries,
+  initialPayments,
 }: PortalWorkspaceProps) {
   const router = useRouter();
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>(initialEnquiries);
@@ -188,6 +191,13 @@ export function PortalWorkspace({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/checkout"
+                className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-[#f7f5f0]"
+              >
+                <CreditCard className="h-3.5 w-3.5 text-[#ff633e]" aria-hidden="true" />
+                <span>Pay Online</span>
+              </Link>
               <Link
                 href="/contact"
                 className="btn-orange-electric inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
@@ -413,6 +423,69 @@ export function PortalWorkspace({
                   </motion.article>
                 );
               })}
+            </div>
+          )}
+        </div>
+
+        {/* Razorpay Payments Section */}
+        <div className="mt-14 border-t border-white/10 pt-10">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <CreditCard className="h-4 w-4 text-[#ff633e]" aria-hidden="true" />
+              <h2 className="text-lg font-semibold tracking-tight text-[#f7f5f0]">
+                {isAdmin
+                  ? `Razorpay Payments (${initialPayments.length})`
+                  : `Your Payments (${initialPayments.length})`}
+              </h2>
+            </div>
+            <Link
+              href="/checkout"
+              className="font-mono text-[11px] text-[#ff633e] uppercase hover:underline"
+            >
+              Book Package / Pay Online →
+            </Link>
+          </div>
+
+          {initialPayments.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-white/15 bg-[#1a110c] p-7 text-center text-sm text-[#a69f96]">
+              No Razorpay payment records recorded yet.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {initialPayments.map((payment) => (
+                <div
+                  key={payment.id}
+                  className="rounded-2xl border border-white/12 bg-[#1a110c] p-5 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[#ff633e]">{payment.receipt}</span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase ${
+                        payment.status === "paid"
+                          ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-300"
+                          : payment.status === "failed"
+                            ? "border-[#ff633e]/40 bg-[#ff633e]/15 text-[#ff633e]"
+                            : "border-white/20 bg-white/10 text-[#a69f96]"
+                      }`}
+                    >
+                      {payment.status}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-base font-semibold text-[#f7f5f0]">
+                    ₹{Math.round(payment.amountPaise / 100).toLocaleString("en-IN")} ·{" "}
+                    {payment.packageName}
+                  </p>
+                  <p className="mt-1 text-[#a69f96]">{payment.paymentType}</p>
+                  <p className="mt-2 truncate text-[#f7f5f0]/80">
+                    {payment.customerName} ({payment.customerEmail})
+                  </p>
+                  {payment.razorpayPaymentId ? (
+                    <p className="mt-2 font-mono text-[11px] text-[#a69f96]">
+                      Payment ID: {payment.razorpayPaymentId}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
             </div>
           )}
         </div>

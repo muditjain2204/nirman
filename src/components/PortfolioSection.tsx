@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
 import {
   BUTTERY_EASE,
   ScrollDriftBlock,
@@ -12,6 +12,7 @@ import {
   SPRING_UPLIFT,
 } from "@/components/ScrollMotion";
 import { ActionPillButton, SectionPill } from "@/components/SectionPill";
+import { TaperedProjectTrack } from "@/components/TaperedProjectTrack";
 import { PORTFOLIO_CATEGORIES, ProjectCategory, PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
 
@@ -58,84 +59,12 @@ export function PortfolioSection() {
           </div>
         </ScrollReveal>
 
-        {/* Signature 3-Panel Featured Work Triptych */}
+        {/* Full-Width Borderless 15-Degree Tapered Racing Track Project Showcase */}
         {featuredProject ? (
-          <ScrollDriftBlock className="mt-10" lift={32}>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              {/* Left Vertical Visual */}
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#130c08] lg:col-span-3 lg:aspect-auto lg:min-h-[340px]">
-                <Image
-                  src="/images/showcase-amber-portrait.jpg"
-                  alt="Nirman Studio visual direction specimen"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 25vw"
-                  className="object-cover"
-                />
-              </div>
+          <ScrollDriftBlock className="mt-8" lift={32}>
+            <TaperedProjectTrack />
 
-              {/* Center Wide Feature Identity Card */}
-              <Link
-                href={`/work/${featuredProject.slug}`}
-                onClick={() =>
-                  trackEvent("project_view", { label: featuredProject.title })
-                }
-                className="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl bg-[#130c08] p-6 text-[#f7f5f0] sm:p-8 lg:col-span-6 lg:min-h-[340px]"
-              >
-                <Image
-                  src={featuredProject.heroImage}
-                  alt={`${featuredProject.title} live website showcase`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45" />
-
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs tracking-[0.14em] text-[#f7f5f0] uppercase">
-                    ◆ {featuredProject.mockupPreview.brandMark}
-                  </span>
-                  <span className="rounded-full border border-white/25 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-[#f7f5f0] uppercase backdrop-blur-sm">
-                    {featuredProject.badgeLabel}
-                  </span>
-                </div>
-
-                <div className="relative z-10 mt-auto flex items-end justify-between gap-4 pt-12">
-                  <div>
-                    <h3 className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
-                      {featuredProject.title} —<br />
-                      {featuredProject.category}
-                    </h3>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {featuredProject.mockupPreview.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-white/35 bg-black/25 px-3 py-1 text-[11px] font-medium text-[#f7f5f0] backdrop-blur-xs"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f7f5f0] text-[#171717] transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-
-              {/* Right Studio Social/Print Visual */}
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#e8e6e1] lg:col-span-3 lg:aspect-auto lg:min-h-[340px]">
-                <Image
-                  src="/images/work-social-showcase.jpg"
-                  alt="Editorial grid and social creative direction showcase"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 25vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-col justify-between gap-4 border-b border-[#171717]/12 pb-10 sm:flex-row sm:items-center">
+            <div className="mt-4 flex flex-col justify-between gap-4 border-b border-[#171717]/12 pb-10 sm:flex-row sm:items-center">
               <p className="max-w-lg text-sm leading-relaxed text-[#59544e]">
                 Explore real shipped work across full e-commerce websites with payment
                 integration, high-craft brand landing pages, real-time software, and

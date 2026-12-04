@@ -22,6 +22,18 @@ export interface OwnerReplyEmailPayload {
   replyText: string;
 }
 
+export interface PaymentReceiptEmailPayload {
+  receipt: string;
+  razorpayOrderId: string;
+  razorpayPaymentId: string;
+  packageName: string;
+  paymentType: string;
+  amountInr: number;
+  customerName: string;
+  customerEmail: string;
+  customerWhatsapp: string | null;
+}
+
 function escapeHtml(input: string): string {
   return input
     .replaceAll("&", "&amp;")
@@ -204,6 +216,84 @@ export async function sendOwnerReplyEmail(
     return { sent: true };
   } catch (err) {
     console.error("Failed to send owner reply email via SMTP:", err);
+    return { sent: false, reason: "SMTP send failed" };
+  }
+}
+
+/**
+ * Emails both the client and Nirman Studio when a Razorpay payment verifies cleanly.
+ */
+export async function sendPaymentConfirmationEmail(
+  payload: PaymentReceiptEmailPayload
+): Promise<{ sent: boolean; reason?: string }> {
+  const smtp = getSmtpTransport();
+  if (!smtp) {
+    return { sent: false, reason: "SMTP credentials not configured" };
+  }
+
+  const adminRecipients = (
+    process.env.ENQUIRY_TO_EMAIL ||
+    process.env.ADMIN_EMAILS ||
+    smtp.user
+  )
+    .split(",")
+    .map((addr) => addr.trim())
+    .filter(Boolean);
+
+  const formattedAmount = `₹${payload.amountInr.toLocaleString("en-IN")}`;
+  const subject = `[Nirman Studio] Payment Confirmed (${formattedAmount}) — ${payload.packageName}`;
+
+  const text = [
+    `Payment Confirmed — Nirman Studio`,
+    `Receipt: ${payload.receipt}`,
+    `Package: ${payload.packageName} (${payload.paymentType})`,
+    `Amount Paid: ${formattedAmount} INR`,
+    `Razorpay Payment ID: ${payload.razorpayPaymentId}`,
+    `Razorpay Order ID: ${payload.razorpayOrderId}`,
+    `Customer: ${payload.customerName} (${payload.customerEmail})`,
+    payload.customerWhatsapp ? `WhatsApp: ${payload.customerWhatsapp}` : "",
+    ``,
+    `View payment history in Portal: https://nirmanstudio.app/portal`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #130c08; color: #f7f5f0; padding: 28px; border-radius: 16px;">
+      <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; color: #4ADE80; text-transform: uppercase;">
+        Payment Confirmed · Razorpay Verified
+      </p>
+      <h2 style="margin: 10px 0 6px; font-size: 22px; color: #f7f5f0;">
+        Thank you, ${escapeHtml(payload.customerName)} — ${escapeHtml(formattedAmount)} received.
+      </h2>
+      <p style="margin: 0 0 18px; font-size: 13px; color: #a69f96;">
+        ${escapeHtml(payload.packageName)} · ${escapeHtml(payload.paymentType)}
+      </p>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; background: #1a110c; border-radius: 12px;">
+        <tr><td style="padding: 10px 14px; color: #a69f96;">Receipt</td><td style="padding: 10px 14px; font-family: monospace;">${escapeHtml(payload.receipt)}</td></tr>
+        <tr><td style="padding: 10px 14px; color: #a69f96;">Payment ID</td><td style="padding: 10px 14px; font-family: monospace;">${escapeHtml(payload.razorpayPaymentId)}</td></tr>
+        <tr><td style="padding: 10px 14px; color: #a69f96;">Order ID</td><td style="padding: 10px 14px; font-family: monospace;">${escapeHtml(payload.razorpayOrderId)}</td></tr>
+        <tr><td style="padding: 10px 14px; color: #a69f96;">Amount</td><td style="padding: 10px 14px; color: #ff633e; font-weight: 600;">${escapeHtml(formattedAmount)} INR</td></tr>
+      </table>
+      <p style="margin: 20px 0 0; font-size: 12px; color: #a69f96;">
+        Track your project anytime in your <a href="https://nirmanstudio.app/portal" style="color: #65C8FF;">Client Portal</a>.
+      </p>
+    </div>
+  `;
+
+  try {
+    await smtp.transporter.sendMail({
+      from: `Nirman Studio Billing <${smtp.user}>`,
+      to: payload.customerEmail,
+      bcc: adminRecipients.join(", "),
+      replyTo: smtp.user,
+      subject,
+      text,
+      html,
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error("Failed to send payment confirmation email:", err);
     return { sent: false, reason: "SMTP send failed" };
   }
 }
