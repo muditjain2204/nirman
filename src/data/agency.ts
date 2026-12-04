@@ -345,7 +345,7 @@ export const PRICING_PACKAGES: PackageTier[] = [
     ],
     offerCallout: {
       badge: "3-Month Upgrade Option",
-      text: "Extend with our 3-Month Growth Offer to get 3 months of marketing (~20 reels) for the price of 1 month plus 3 months of free website updates.",
+      text: "Extend with our 3-Month Growth Offer to get 3 months of marketing (~20 reels) for the price of 2 months plus 3 months of free website updates.",
     },
     ctaLabel: "Request Starter Quote",
   },
@@ -427,13 +427,13 @@ export const PRICING_PACKAGES: PackageTier[] = [
     packTitle: "Extension Pack – Complete Website + 3-Month Campaign",
     badge: "04 · 3-Month Offer",
     shortAmount: "3-Month Offer",
-    startingPrice: "3 Months for 1-Month Price",
+    startingPrice: "3 Months for 2-Month Price",
     priceNote: "Extend any website pack with 3 months of shoots, reels & free website updates.",
     pagesScope: "Complete Business Website + 3-month social & update plan",
     timeline: "3-month active growth campaign",
     support: "3 months free website updates (M1 unlimited, M2–M3 up to 5/mo)",
     description:
-      "Extend your website package with our 3-for-1 marketing offer: ~20 promotional reels across Instagram, Facebook & Twitter/X plus 3 full months of free website modifications.",
+      "Extend your website package with our 3-for-2 marketing offer: ~20 promotional reels across Instagram, Facebook & Twitter/X plus 3 full months of free website modifications.",
     extendsFrom: "Includes Complete Website + 3-Month Offer +",
     deliverables: [
       "Everything in Business Pack & Starter Pack included",
@@ -467,8 +467,8 @@ export const PRICING_PACKAGES: PackageTier[] = [
       },
     ],
     offerCallout: {
-      badge: "3-for-1 Marketing Offer",
-      text: "3 months of marketing across Instagram, Facebook & Twitter/X for the price of 1 month (~20 reels + 3 months free site updates).",
+      badge: "3-for-2 Marketing Offer",
+      text: "3 months of marketing across Instagram, Facebook & Twitter/X for the price of 2 months (~20 reels + 3 months free site updates).",
     },
     ctaLabel: "Claim 3-Month Offer",
   },
@@ -484,7 +484,7 @@ export const PACK_COMPARISON_ROWS: PackComparisonRow[] = [
     starter: "Account setup + on-site shoots (~5–6 reels/mo: Wk 1: 2, Wk 2–4: 1/wk)",
     business: "Included (All Starter Pack Instagram features)",
     custom: "Optional custom social creative kit",
-    extension: "3-Month Campaign (~20 reels across 3 months for 1-month price)",
+    extension: "3-Month Campaign (~20 reels across 3 months for 2-month price)",
   },
   {
     feature: "Facebook Business Page & Videos",

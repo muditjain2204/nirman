@@ -275,10 +275,10 @@ export const SERVICES: ServiceItem[] = [
     ],
     premiumOfferNote: {
       badge: "Special Premium Offer",
-      headline: "3 Months of Instagram Marketing for the Price of 1 Month",
+      headline: "3 Months of Instagram Marketing for the Price of 2 Months",
       description:
-        "Customers purchasing our Premium Subscription receive 3 full months of Instagram marketing for the price of just 1 month—including approximately 20 professionally shot, edited, and published reels across the 3-month campaign.",
-      metrics: ["3 Months for 1 Month Price", "~20 Pro Reels Included", "On-Site Shop Shoots"],
+        "Customers purchasing our Premium Subscription receive 3 full months of Instagram marketing for the price of just 2 months—including approximately 20 professionally shot, edited, and published reels across the 3-month campaign.",
+      metrics: ["3 Months for 2-Month Price", "~20 Pro Reels Included", "On-Site Shop Shoots"],
     },
   },
   {
@@ -334,10 +334,10 @@ export const SERVICES: ServiceItem[] = [
     ],
     premiumOfferNote: {
       badge: "Premium Subscription Offer",
-      headline: "3 Months of Social Marketing for the Price of 1 Month",
+      headline: "3 Months of Social Marketing for the Price of 2 Months",
       description:
-        "With our Premium Subscription, receive 3 months of combined social media marketing for the price of 1 month—with approximately 20 promotional reels created and distributed across the 3-month campaign.",
-      metrics: ["3 Months for 1 Month Price", "~20 Promotional Reels", "Combined Social Package"],
+        "With our Premium Subscription, receive 3 months of combined social media marketing for the price of 2 months—with approximately 20 promotional reels created and distributed across the 3-month campaign.",
+      metrics: ["3 Months for 2-Month Price", "~20 Promotional Reels", "Combined Social Package"],
     },
   },
   {

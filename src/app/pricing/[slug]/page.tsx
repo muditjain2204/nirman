@@ -197,7 +197,7 @@ export default async function PricingDetailPage({
                     <span>3-Month Campaign &amp; Free Update Timeline</span>
                   </span>
                   <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-                    3 Months of Marketing for the Price of 1 Month —{" "}
+                    3 Months of Marketing for the Price of 2 Months —{" "}
                     <span className="text-[#ff633e]">~20 Reels + 3 Months Free Updates</span>
                   </h2>
                 </div>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { insertEnquiry } from "@/lib/db";
+import { sendEnquiryNotification } from "@/lib/mailer";
 
 interface EnquiryPayload {
   fullName?: unknown;
@@ -141,6 +142,8 @@ export async function POST(request: NextRequest) {
     console.error("Failed to store enquiry in Neon Postgres:", error);
   }
 
+  const emailResult = await sendEnquiryNotification(submission);
+
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
   const webhookSecret = process.env.ENQUIRY_WEBHOOK_SECRET;
 
@@ -160,7 +163,7 @@ export async function POST(request: NextRequest) {
         signal: AbortSignal.timeout(8000),
       });
 
-      if (!webhookResponse.ok && !savedInDatabase) {
+      if (!webhookResponse.ok && !savedInDatabase && !emailResult.sent) {
         return NextResponse.json(
           {
             ok: false,
@@ -174,8 +177,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           ok: true,
-          delivered: webhookResponse.ok || savedInDatabase,
+          delivered: webhookResponse.ok || savedInDatabase || emailResult.sent,
           storedInDatabase: savedInDatabase,
+          emailed: emailResult.sent,
           referenceId,
           message:
             "Thank you! Your project enquiry has been saved to Nirman Studio. We typically reply within one business day.",
@@ -183,7 +187,7 @@ export async function POST(request: NextRequest) {
         { status: 201 }
       );
     } catch {
-      if (!savedInDatabase) {
+      if (!savedInDatabase && !emailResult.sent) {
         return NextResponse.json(
           {
             ok: false,
@@ -196,7 +200,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  if (!savedInDatabase) {
+  if (!savedInDatabase && !emailResult.sent) {
     return NextResponse.json(
       {
         ok: false,
@@ -210,8 +214,9 @@ export async function POST(request: NextRequest) {
   return NextResponse.json(
     {
       ok: true,
-      delivered: true,
-      storedInDatabase: true,
+      delivered: savedInDatabase || emailResult.sent,
+      storedInDatabase: savedInDatabase,
+      emailed: emailResult.sent,
       referenceId,
       message:
         "Thank you! Your project enquiry has been saved to your Nirman Studio record. Track it anytime in the Client Portal or message us on WhatsApp.",
