@@ -50,7 +50,7 @@ export function TrustSection() {
                 y: -4,
                 transition: { type: "spring", stiffness: 300, damping: 24 },
               }}
-              className="group border-r border-b border-[#171717]/12 bg-[#f7f5f0]/70 p-7 transition-colors duration-200 hover:bg-[#e8e6e1]/75 sm:p-8"
+              className="group border-r border-b border-[#171717]/12 bg-[#f7f5f0]/70 p-7 transition-all duration-200 hover:border-[#32AFFF]/45 hover:bg-[#E3F5FF]/85 hover:shadow-[0_14px_30px_-14px_rgba(50,175,255,0.42),inset_0_1px_0_rgba(255,255,255,0.85)] sm:p-8"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#f24e1e]">
@@ -58,7 +58,7 @@ export function TrustSection() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[#171717]/25 transition-colors group-hover:bg-[#f24e1e]"
+                  className="h-1.5 w-1.5 rounded-full bg-[#171717]/25 transition-all duration-200 group-hover:bg-[#32AFFF] group-hover:shadow-[0_0_8px_#32AFFF]"
                 />
               </div>
               <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#171717]">
