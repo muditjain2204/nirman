@@ -9,15 +9,18 @@ import {
   Clock,
   ExternalLink,
   FolderKanban,
+  Loader2,
   LogOut,
   Mail,
   MessageCircle,
+  Send,
   Shield,
   User as UserIcon,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { getWhatsAppUrl } from "@/config/site";
 import type { EnquiryRecord, EnquiryStatus } from "@/lib/db";
+import { EnquiryStatusTracker } from "@/components/EnquiryStatusTracker";
 import { SectionPill } from "@/components/SectionPill";
 import { ScrollReveal, SPRING_UPLIFT } from "@/components/ScrollMotion";
 import { motion } from "framer-motion";
@@ -39,11 +42,11 @@ const STATUS_META: Record<
   { label: string; className: string }
 > = {
   new: {
-    label: "Received",
+    label: "Delivered",
     className: "border-[#ff633e]/40 bg-[#ff633e]/15 text-[#ff633e]",
   },
   in_review: {
-    label: "In Review",
+    label: "Seen by Owner",
     className: "border-[#32AFFF]/40 bg-[#32AFFF]/15 text-[#65C8FF]",
   },
   quoted: {
@@ -68,6 +71,8 @@ export function PortalWorkspace({
   const router = useRouter();
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>(initialEnquiries);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  const [replyStatusNote, setReplyStatusNote] = useState<Record<string, string>>({});
   const [signingOut, setSigningOut] = useState(false);
 
   const handleSignOut = async () => {
@@ -97,6 +102,40 @@ export function PortalWorkspace({
         setEnquiries((prev) =>
           prev.map((item) => (item.id === id ? data.enquiry! : item))
         );
+      }
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const handleSendReply = async (id: string) => {
+    const replyText = (replyDrafts[id] ?? "").trim();
+    if (!replyText) return;
+
+    setUpdatingId(id);
+    setReplyStatusNote((prev) => ({ ...prev, [id]: "" }));
+    try {
+      const response = await fetch(`/api/portal/enquiries/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ replyText }),
+      });
+      const data = (await response.json()) as {
+        ok?: boolean;
+        enquiry?: EnquiryRecord;
+        emailed?: boolean;
+      };
+      if (response.ok && data.ok && data.enquiry) {
+        setEnquiries((prev) =>
+          prev.map((item) => (item.id === id ? data.enquiry! : item))
+        );
+        setReplyDrafts((prev) => ({ ...prev, [id]: "" }));
+        setReplyStatusNote((prev) => ({
+          ...prev,
+          [id]: data.emailed
+            ? "Marked as Seen by Owner & reply emailed to client."
+            : "Marked as Seen by Owner & saved to tracker.",
+        }));
       }
     } finally {
       setUpdatingId(null);
@@ -215,6 +254,9 @@ export function PortalWorkspace({
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {enquiries.map((item) => {
                 const statusInfo = STATUS_META[item.status] ?? STATUS_META.new;
+                const seen = Boolean(
+                  item.ownerSeenAt || item.status !== "new" || item.ownerReply
+                );
                 return (
                   <motion.article
                     key={item.id}
@@ -243,6 +285,74 @@ export function PortalWorkspace({
                       <p className="mt-4 rounded-xl border border-white/10 bg-[#130c08] p-4 text-sm leading-relaxed text-[#f7f5f0]/85">
                         {item.projectDescription}
                       </p>
+
+                      {/* Two-Stage Live Scroller Indicator */}
+                      <div className="mt-4">
+                        <EnquiryStatusTracker
+                          tone="dark"
+                          initialState={{
+                            referenceId: item.referenceId,
+                            delivered: true,
+                            seen,
+                            ownerReply: item.ownerReply,
+                            ownerSeenAt: item.ownerSeenAt,
+                            createdAt: item.createdAt,
+                          }}
+                        />
+                      </div>
+
+                      {/* Admin Reply Box: Replying automatically marks enquiry Seen & emails client */}
+                      {isAdmin ? (
+                        <div className="mt-4 rounded-xl border border-white/10 bg-[#130c08] p-4">
+                          <label
+                            htmlFor={`reply-${item.id}`}
+                            className="block font-mono text-[10px] tracking-[0.12em] text-[#ff633e] uppercase"
+                          >
+                            Reply to Client (Marks as Seen &amp; Emails Client)
+                          </label>
+                          <textarea
+                            id={`reply-${item.id}`}
+                            rows={2}
+                            value={replyDrafts[item.id] ?? ""}
+                            onChange={(e) =>
+                              setReplyDrafts((prev) => ({
+                                ...prev,
+                                [item.id]: e.target.value,
+                              }))
+                            }
+                            placeholder={
+                              item.ownerReply
+                                ? "Send an updated reply..."
+                                : "Thanks for reaching out! We reviewed your brief and..."
+                            }
+                            className="mt-2 w-full rounded-lg border border-white/15 bg-[#1a110c] px-3 py-2 text-xs text-[#f7f5f0] placeholder:text-[#a69f96]/55 focus:border-[#ff633e] focus:outline-none"
+                          />
+                          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[11px] text-emerald-300">
+                              {replyStatusNote[item.id] || ""}
+                            </span>
+                            <button
+                              type="button"
+                              disabled={
+                                updatingId === item.id ||
+                                !(replyDrafts[item.id] ?? "").trim()
+                              }
+                              onClick={() => void handleSendReply(item.id)}
+                              className="btn-orange-electric inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              {updatingId === item.id ? (
+                                <Loader2
+                                  className="h-3.5 w-3.5 animate-spin"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                              )}
+                              <span>Send Reply &amp; Mark Seen</span>
+                            </button>
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-[#a69f96]">
@@ -291,8 +401,8 @@ export function PortalWorkspace({
                             }
                             className="rounded-full border border-white/15 bg-[#130c08] px-3 py-1 font-mono text-[11px] text-[#f7f5f0] focus:border-[#ff633e] focus:outline-none disabled:opacity-50"
                           >
-                            <option value="new">Received</option>
-                            <option value="in_review">In Review</option>
+                            <option value="new">Delivered</option>
+                            <option value="in_review">Seen by Owner</option>
                             <option value="quoted">Quoted</option>
                             <option value="active">In Production</option>
                             <option value="completed">Completed</option>

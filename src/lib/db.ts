@@ -17,6 +17,18 @@ export interface EnquiryRecord {
   projectDescription: string;
   existingWebsite: string | null;
   status: EnquiryStatus;
+  ownerReply: string | null;
+  ownerSeenAt: string | null;
+  createdAt: string;
+}
+
+export interface EnquiryTrackingSnapshot {
+  referenceId: string;
+  delivered: boolean;
+  seen: boolean;
+  status: EnquiryStatus;
+  ownerReply: string | null;
+  ownerSeenAt: string | null;
   createdAt: string;
 }
 
@@ -44,7 +56,7 @@ export function getPool(): Pool {
 }
 
 /**
- * Ensures application tables exist in Neon Postgres without needing a separate migration step.
+ * Ensures application tables and seen/reply columns exist in Neon Postgres.
  */
 export async function ensureAgencySchema(): Promise<void> {
   if (!schemaReadyPromise) {
@@ -65,9 +77,17 @@ export async function ensureAgencySchema(): Promise<void> {
           project_description TEXT NOT NULL,
           existing_website TEXT,
           status TEXT NOT NULL DEFAULT 'new',
+          owner_reply TEXT,
+          owner_seen_at TIMESTAMPTZ,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
       `);
+      await pool.query(
+        `ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS owner_reply TEXT;`
+      );
+      await pool.query(
+        `ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS owner_seen_at TIMESTAMPTZ;`
+      );
       await pool.query(
         `CREATE INDEX IF NOT EXISTS enquiries_email_idx ON enquiries (LOWER(email));`
       );
@@ -82,21 +102,17 @@ export async function ensureAgencySchema(): Promise<void> {
   return schemaReadyPromise;
 }
 
+const AUTHORIZED_ADMIN_EMAILS: ReadonlySet<string> = new Set([
+  "agency@nirmanstudio.app",
+  "muditjain2204@gmail.com",
+]);
+
 export function isAdminAccount(user: {
   email?: string | null;
   role?: string | null;
 }): boolean {
-  if (user.role === "admin") return true;
-
-  const rawAdmins = process.env.ADMIN_EMAILS ?? "";
-  if (!rawAdmins || !user.email) return false;
-
-  const normalizedEmail = user.email.trim().toLowerCase();
-  return rawAdmins
-    .split(",")
-    .map((entry) => entry.trim().toLowerCase())
-    .filter(Boolean)
-    .includes(normalizedEmail);
+  if (!user.email) return false;
+  return AUTHORIZED_ADMIN_EMAILS.has(user.email.trim().toLowerCase());
 }
 
 interface RawEnquiryRow {
@@ -113,7 +129,14 @@ interface RawEnquiryRow {
   project_description: string;
   existing_website: string | null;
   status: string;
+  owner_reply: string | null;
+  owner_seen_at: Date | string | null;
   created_at: Date | string;
+}
+
+function toIsoOrNull(value: Date | string | null | undefined): string | null {
+  if (!value) return null;
+  return value instanceof Date ? value.toISOString() : String(value);
 }
 
 function mapEnquiryRow(row: RawEnquiryRow): EnquiryRecord {
@@ -145,6 +168,8 @@ function mapEnquiryRow(row: RawEnquiryRow): EnquiryRecord {
     projectDescription: row.project_description,
     existingWebsite: row.existing_website,
     status,
+    ownerReply: row.owner_reply ?? null,
+    ownerSeenAt: toIsoOrNull(row.owner_seen_at),
     createdAt,
   };
 }
@@ -242,11 +267,85 @@ export async function updateEnquiryStatus(
   const { rows } = await pool.query<RawEnquiryRow>(
     `
       UPDATE enquiries
-      SET status = $2
+      SET
+        status = $2,
+        owner_seen_at = CASE
+          WHEN $2 <> 'new' THEN COALESCE(owner_seen_at, NOW())
+          ELSE NULL
+        END
       WHERE id = $1
       RETURNING *
     `,
     [enquiryId, status]
   );
   return rows[0] ? mapEnquiryRow(rows[0]) : null;
+}
+
+export async function replyToEnquiry(
+  enquiryId: string,
+  replyText: string
+): Promise<EnquiryRecord | null> {
+  await ensureAgencySchema();
+  const pool = getPool();
+  const { rows } = await pool.query<RawEnquiryRow>(
+    `
+      UPDATE enquiries
+      SET
+        owner_reply = $2,
+        owner_seen_at = COALESCE(owner_seen_at, NOW()),
+        status = CASE WHEN status = 'new' THEN 'in_review' ELSE status END
+      WHERE id = $1
+      RETURNING *
+    `,
+    [enquiryId, replyText]
+  );
+  return rows[0] ? mapEnquiryRow(rows[0]) : null;
+}
+
+export async function getEnquiryTrackingByReference(
+  referenceId: string
+): Promise<EnquiryTrackingSnapshot | null> {
+  await ensureAgencySchema();
+  const pool = getPool();
+  const { rows } = await pool.query<
+    Pick<
+      RawEnquiryRow,
+      "reference_id" | "status" | "owner_reply" | "owner_seen_at" | "created_at"
+    >
+  >(
+    `
+      SELECT reference_id, status, owner_reply, owner_seen_at, created_at
+      FROM enquiries
+      WHERE UPPER(reference_id) = UPPER($1)
+      LIMIT 1
+    `,
+    [referenceId.trim()]
+  );
+
+  const row = rows[0];
+  if (!row) return null;
+
+  const validStatuses: EnquiryStatus[] = [
+    "new",
+    "in_review",
+    "quoted",
+    "active",
+    "completed",
+  ];
+  const status = validStatuses.includes(row.status as EnquiryStatus)
+    ? (row.status as EnquiryStatus)
+    : "new";
+
+  const seen = Boolean(row.owner_seen_at || status !== "new" || row.owner_reply);
+
+  return {
+    referenceId: row.reference_id,
+    delivered: true,
+    seen,
+    status,
+    ownerReply: row.owner_reply ?? null,
+    ownerSeenAt: toIsoOrNull(row.owner_seen_at),
+    createdAt:
+      row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
+  };
 }

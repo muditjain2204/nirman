@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string; package?: string }>;
+  searchParams: Promise<{ service?: string; package?: string; ref?: string }>;
 }) {
-  const { service, package: pkg } = await searchParams;
+  const { service, package: pkg, ref } = await searchParams;
 
   return (
     <>
@@ -63,7 +63,7 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <EnquiryForm initialService={service} initialPackage={pkg} />
+      <EnquiryForm initialService={service} initialPackage={pkg} initialRef={ref} />
     </>
   );
 }

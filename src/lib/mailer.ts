@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 
 export interface EnquiryEmailPayload {
   referenceId: string;
@@ -14,6 +14,14 @@ export interface EnquiryEmailPayload {
   existingWebsite: string | null;
 }
 
+export interface OwnerReplyEmailPayload {
+  referenceId: string;
+  clientEmail: string;
+  clientName: string;
+  businessName: string;
+  replyText: string;
+}
+
 function escapeHtml(input: string): string {
   return input
     .replaceAll("&", "&amp;")
@@ -23,6 +31,27 @@ function escapeHtml(input: string): string {
     .replaceAll("'", "&#39;");
 }
 
+function getSmtpTransport(): {
+  transporter: Transporter;
+  user: string;
+} | null {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!user || !pass) return null;
+
+  const host = process.env.SMTP_HOST || "smtp.zoho.in";
+  const port = Number(process.env.SMTP_PORT || "465");
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
+
+  return { transporter, user };
+}
+
 /**
  * Sends an instant notification email via Zoho (or configured SMTP) when a visitor submits an enquiry.
  * Fails gracefully if SMTP credentials are not configured yet so DB persistence is never blocked.
@@ -30,19 +59,15 @@ function escapeHtml(input: string): string {
 export async function sendEnquiryNotification(
   payload: EnquiryEmailPayload
 ): Promise<{ sent: boolean; reason?: string }> {
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-
-  if (!user || !pass) {
+  const smtp = getSmtpTransport();
+  if (!smtp) {
     return { sent: false, reason: "SMTP credentials not configured" };
   }
 
-  const host = process.env.SMTP_HOST || "smtp.zoho.in";
-  const port = Number(process.env.SMTP_PORT || "465");
   const recipients = (
     process.env.ENQUIRY_TO_EMAIL ||
     process.env.ADMIN_EMAILS ||
-    user
+    smtp.user
   )
     .split(",")
     .map((addr) => addr.trim())
@@ -51,13 +76,6 @@ export async function sendEnquiryNotification(
   if (recipients.length === 0) {
     return { sent: false, reason: "No recipient addresses configured" };
   }
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  });
 
   const cleanPhone = payload.whatsapp.replace(/\D/g, "");
   const whatsappLink = cleanPhone ? `https://wa.me/${cleanPhone}` : "";
@@ -79,6 +97,8 @@ export async function sendEnquiryNotification(
     ``,
     `Project Description:`,
     payload.projectDescription,
+    ``,
+    `Reply & mark as Seen by Owner in Studio Portal: https://nirmanstudio.app/portal`,
   ].join("\n");
 
   const html = `
@@ -108,14 +128,14 @@ export async function sendEnquiryNotification(
       </div>
 
       <p style="margin: 20px 0 0; font-size: 12px; color: #a69f96;">
-        View &amp; manage all enquiries inside your Studio Portal: https://nirmanstudio.app/portal
+        Reply &amp; mark this brief as Seen by Owner: <a href="https://nirmanstudio.app/portal" style="color: #ff633e;">Open Studio Portal</a>
       </p>
     </div>
   `;
 
   try {
-    await transporter.sendMail({
-      from: `Nirman Studio Enquiries <${user}>`,
+    await smtp.transporter.sendMail({
+      from: `Nirman Studio Enquiries <${smtp.user}>`,
       to: recipients.join(", "),
       replyTo: payload.email,
       subject,
@@ -125,6 +145,65 @@ export async function sendEnquiryNotification(
     return { sent: true };
   } catch (err) {
     console.error("Failed to send enquiry email via SMTP:", err);
+    return { sent: false, reason: "SMTP send failed" };
+  }
+}
+
+/**
+ * Emails the client directly when the studio owner replies in the portal and marks their enquiry as seen.
+ */
+export async function sendOwnerReplyEmail(
+  payload: OwnerReplyEmailPayload
+): Promise<{ sent: boolean; reason?: string }> {
+  const smtp = getSmtpTransport();
+  if (!smtp) {
+    return { sent: false, reason: "SMTP credentials not configured" };
+  }
+
+  const subject = `Re: Your Nirman Studio Enquiry (${payload.referenceId}) — ${payload.businessName}`;
+  const text = [
+    `Hi ${payload.clientName},`,
+    ``,
+    `Your enquiry (${payload.referenceId}) has been reviewed by Nirman Studio:`,
+    ``,
+    payload.replyText,
+    ``,
+    `Track your enquiry status live: https://nirmanstudio.app/contact?ref=${encodeURIComponent(payload.referenceId)}`,
+    ``,
+    `— Nirman Studio`,
+    `agency@nirmanstudio.app`,
+  ].join("\n");
+
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #130c08; color: #f7f5f0; padding: 28px; border-radius: 16px;">
+      <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; color: #ff633e; text-transform: uppercase;">
+        Nirman Studio · Owner Update (${escapeHtml(payload.referenceId)})
+      </p>
+      <h2 style="margin: 10px 0 6px; font-size: 20px; color: #f7f5f0;">
+        Hi ${escapeHtml(payload.clientName)}, we&apos;ve reviewed your enquiry.
+      </h2>
+      <div style="margin-top: 16px; padding: 16px; background: #1a110c; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;">
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #f7f5f0; white-space: pre-wrap;">${escapeHtml(payload.replyText)}</p>
+      </div>
+      <p style="margin: 20px 0 0; font-size: 12px; color: #a69f96;">
+        Just reply to this email to continue the conversation, or check your status anytime at
+        <a href="https://nirmanstudio.app/contact?ref=${encodeURIComponent(payload.referenceId)}" style="color: #65C8FF;">nirmanstudio.app</a>.
+      </p>
+    </div>
+  `;
+
+  try {
+    await smtp.transporter.sendMail({
+      from: `Nirman Studio <${smtp.user}>`,
+      to: payload.clientEmail,
+      replyTo: smtp.user,
+      subject,
+      text,
+      html,
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error("Failed to send owner reply email via SMTP:", err);
     return { sent: false, reason: "SMTP send failed" };
   }
 }

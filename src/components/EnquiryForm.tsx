@@ -1,14 +1,19 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
   CheckCircle2,
   Loader2,
   MessageCircle,
+  Search,
   Send,
 } from "lucide-react";
+import {
+  EnquiryStatusTracker,
+  type TrackingViewState,
+} from "@/components/EnquiryStatusTracker";
 import { ScrollDriftBlock, ScrollReveal } from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
@@ -60,12 +65,16 @@ interface EnquiryFormProps {
   compact?: boolean;
   initialService?: string;
   initialPackage?: string;
+  initialRef?: string;
 }
+
+const LAST_REF_STORAGE_KEY = "nirman_last_enquiry_ref";
 
 export function EnquiryForm({
   compact = false,
   initialService,
   initialPackage,
+  initialRef,
 }: EnquiryFormProps) {
   const [values, setValues] = useState<FormValues>(() => ({
     ...INITIAL_VALUES,
@@ -84,6 +93,68 @@ export function EnquiryForm({
   const [serverMessage, setServerMessage] = useState("");
   const [referenceId, setReferenceId] = useState("");
   const [formLoadedAt] = useState<number>(() => Date.now());
+  const [lookupInput, setLookupInput] = useState(initialRef ?? "");
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [lookupTracking, setLookupTracking] = useState<TrackingViewState | null>(
+    null
+  );
+
+  const runTrackingLookup = useCallback(async (rawRef: string) => {
+    const cleaned = rawRef.trim().toUpperCase();
+    if (!cleaned) return;
+    setLookupLoading(true);
+    setLookupError(null);
+    try {
+      const response = await fetch(
+        `/api/enquiry/status?ref=${encodeURIComponent(cleaned)}`,
+        { cache: "no-store" }
+      );
+      const data = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        tracking?: TrackingViewState;
+      };
+      if (!response.ok || !data.ok || !data.tracking) {
+        setLookupTracking(null);
+        setLookupError(data.error || "Enquiry reference not found.");
+        return;
+      }
+      setLookupTracking(data.tracking);
+    } catch {
+      setLookupError("Could not look up enquiry status right now.");
+    } finally {
+      setLookupLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const refToLoad =
+      initialRef?.trim() ||
+      (typeof window !== "undefined"
+        ? window.localStorage.getItem(LAST_REF_STORAGE_KEY) ?? ""
+        : "");
+    if (!refToLoad) return;
+
+    let cancelled = false;
+    fetch(`/api/enquiry/status?ref=${encodeURIComponent(refToLoad)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ok?: boolean; tracking?: TrackingViewState } | null) => {
+        if (!cancelled && data?.ok && data.tracking) {
+          setLookupInput(data.tracking.referenceId);
+          setLookupTracking(data.tracking);
+        }
+      })
+      .catch(() => {
+        // Ignore silent initial lookup failure
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialRef]);
 
   // Listen for in-page prefill requests from Pricing or Agency Partner CTAs
   useEffect(() => {
@@ -179,11 +250,23 @@ export function EnquiryForm({
         return;
       }
 
+      const newRef = data.referenceId || "";
       setStatus("success");
-      setReferenceId(data.referenceId || "");
+      setReferenceId(newRef);
+      if (newRef && typeof window !== "undefined") {
+        window.localStorage.setItem(LAST_REF_STORAGE_KEY, newRef);
+        setLookupInput(newRef);
+        setLookupTracking({
+          referenceId: newRef,
+          delivered: true,
+          seen: false,
+          ownerReply: null,
+          ownerSeenAt: null,
+        });
+      }
       setServerMessage(
         data.message ||
-          "Thank you! We received your enquiry and will respond shortly."
+          "Thank you! Your enquiry has been delivered and is queued for owner review."
       );
       trackEvent("enquiry_submit", {
         category: "conversion",
@@ -269,6 +352,59 @@ export function EnquiryForm({
                     </a>
                   </div>
                 </div>
+
+                {/* Live Reference ID Enquiry Status Lookup (works without signup!) */}
+                <div className="mt-6 rounded-2xl border border-[#171717]/12 bg-white p-6">
+                  <p className="font-mono text-xs tracking-[0.14em] text-[#f24e1e] uppercase">
+                    Track Existing Enquiry
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#59544e]">
+                    Already submitted an enquiry? Enter your Reference ID to check whether
+                    it is Delivered or Seen by Owner.
+                  </p>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void runTrackingLookup(lookupInput);
+                    }}
+                    className="mt-3 flex gap-2"
+                  >
+                    <input
+                      type="text"
+                      value={lookupInput}
+                      onChange={(e) => setLookupInput(e.target.value)}
+                      placeholder="NS-XXXXXX"
+                      aria-label="Enquiry Reference ID"
+                      className="w-full rounded-full border border-[#171717]/18 bg-[#f7f5f0] px-4 py-2 font-mono text-xs text-[#171717] uppercase placeholder:text-[#59544e]/60 focus:border-[#f24e1e] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={lookupLoading || !lookupInput.trim()}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#171717] px-4 py-2 text-xs font-semibold text-[#f7f5f0] transition-colors hover:bg-[#f24e1e] disabled:opacity-50"
+                    >
+                      {lookupLoading ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Search className="h-3.5 w-3.5" />
+                      )}
+                      <span>Track</span>
+                    </button>
+                  </form>
+
+                  {lookupError ? (
+                    <p className="mt-2.5 text-xs text-[#f24e1e]">{lookupError}</p>
+                  ) : null}
+
+                  {lookupTracking ? (
+                    <div className="mt-4">
+                      <EnquiryStatusTracker
+                        tone="light"
+                        initialState={lookupTracking}
+                        autoPoll
+                      />
+                    </div>
+                  ) : null}
+                </div>
               </ScrollReveal>
             </div>
           ) : null}
@@ -287,7 +423,7 @@ export function EnquiryForm({
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-5 text-2xl font-semibold tracking-tight">
-                    Project Enquiry Received
+                    Enquiry Delivered — Live Tracker
                   </h3>
                   {referenceId ? (
                     <p className="mt-2 font-mono text-xs text-[#f24e1e]">
@@ -297,6 +433,22 @@ export function EnquiryForm({
                   <p className="mt-3 text-sm leading-relaxed text-[#59544e]">
                     {serverMessage}
                   </p>
+
+                  {referenceId ? (
+                    <div className="mt-5">
+                      <EnquiryStatusTracker
+                        tone="light"
+                        autoPoll
+                        initialState={{
+                          referenceId,
+                          delivered: true,
+                          seen: false,
+                          ownerReply: null,
+                          ownerSeenAt: null,
+                        }}
+                      />
+                    </div>
+                  ) : null}
 
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
