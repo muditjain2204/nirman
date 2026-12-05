@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { RazorpayCheckoutCard } from "@/components/RazorpayCheckoutCard";
 import { SectionPill } from "@/components/SectionPill";
 import { siteConfig } from "@/config/site";
@@ -13,6 +13,12 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
+
+const CHECKOUT_PAYMENT_METHODS = [
+  "Pay via UPI",
+  "Debit / Credit Card",
+  "NetBanking",
+];
 
 export default async function CheckoutPage({
   searchParams,
@@ -33,39 +39,44 @@ export default async function CheckoutPage({
   }
 
   return (
-    <section className="editorial-grid-lines min-h-[80vh] bg-[#130c08] py-14 text-[#f7f5f0] lg:py-24">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+    <section className="editorial-grid-lines relative overflow-hidden bg-[#130c08] pt-5 pb-10 text-[#f7f5f0] lg:pt-7 lg:pb-12">
+      {/* Subtle electric-blue atmospheric accent matching hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-[360px] w-[520px] rounded-full bg-[#32AFFF]/14 blur-[120px]"
+      />
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <Link
           href="/#pricing"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#a69f96] uppercase transition-colors hover:text-[#ff633e]"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[#a69f96] uppercase transition-colors hover:text-[#32AFFF]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Packages</span>
         </Link>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+        <div className="mt-4 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div className="lg:col-span-5 lg:pt-2">
             <SectionPill label="Razorpay Checkout" tone="dark" />
-            <h1 className="mt-5 text-4xl leading-[1.02] font-semibold tracking-[-0.035em] sm:text-5xl">
+            <h1 className="mt-4 text-3xl leading-[1.03] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[3.1rem]">
               Lock in your{" "}
-              <span className="text-[#ff633e]">project slot online.</span>
+              <span className="text-[#ff633e]">project slot</span>{" "}
+              <span className="text-[#32AFFF]">online.</span>
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#a69f96]">
-              Pay via UPI, debit/credit card, or NetBanking powered by Razorpay. Every
-              payment is cryptographically verified server-side, stored in Neon Postgres,
-              and synced directly with your Nirman Studio Portal.
-            </p>
 
-            <div className="mt-8 space-y-3 rounded-2xl border border-white/10 bg-[#1a110c] p-5 text-xs text-[#a69f96]">
-              <p className="flex items-center gap-2 font-semibold text-[#f7f5f0]">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                <span>256-Bit Verified Razorpay Checkout</span>
-              </p>
-              <p>
-                After payment confirmation, an email receipt is dispatched to your inbox
-                and your project moves straight into onboarding.
-              </p>
-            </div>
+            <ul className="mt-6 space-y-3">
+              {CHECKOUT_PAYMENT_METHODS.map((method) => (
+                <li
+                  key={method}
+                  className="flex items-center gap-3 text-base font-medium text-[#32AFFF]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 rounded-full bg-[#32AFFF] shadow-[0_0_10px_#32AFFF]"
+                  />
+                  <span>{method}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="lg:col-span-7">

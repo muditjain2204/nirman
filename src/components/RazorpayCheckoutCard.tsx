@@ -5,10 +5,9 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowUpRight,
+  Check,
   CheckCircle2,
-  CreditCard,
   Loader2,
-  Lock,
   ShieldCheck,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -219,38 +218,38 @@ export function RazorpayCheckoutCard({
 
   if (verifiedPayment) {
     return (
-      <div className="rounded-[24px] border border-emerald-500/35 bg-[#1a110c] p-7 text-[#f7f5f0] sm:p-9">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+      <div className="rounded-[24px] border border-[#32AFFF]/45 bg-white p-6 text-[#111111] shadow-[0_24px_60px_-16px_rgba(50,175,255,0.28)] sm:p-8">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-600">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <p className="mt-4 font-mono text-xs tracking-[0.14em] text-emerald-400 uppercase">
+        <p className="mt-4 font-mono text-xs tracking-[0.14em] text-emerald-600 uppercase">
           Payment Confirmed · Razorpay Verified
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
           ₹{Math.round(verifiedPayment.amountPaise / 100).toLocaleString("en-IN")}{" "}
           Received for {verifiedPayment.packageName}
         </h2>
-        <p className="mt-2 text-sm text-[#a69f96]">
+        <p className="mt-2 text-sm text-[#57534e]">
           A confirmation receipt has been emailed to{" "}
-          <span className="text-[#f7f5f0]">{verifiedPayment.customerEmail}</span>.
+          <span className="font-medium text-[#111111]">{verifiedPayment.customerEmail}</span>.
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#130c08] p-5 font-mono text-xs sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#171717]/10 bg-[#f7f6f2] p-5 font-mono text-xs sm:grid-cols-2">
           <div>
-            <span className="text-[#a69f96]">Receipt ID</span>
-            <p className="mt-1 text-[#f7f5f0]">{verifiedPayment.receipt}</p>
+            <span className="text-[#6b655e]">Receipt ID</span>
+            <p className="mt-1 font-medium text-[#111111]">{verifiedPayment.receipt}</p>
           </div>
           <div>
-            <span className="text-[#a69f96]">Razorpay Payment ID</span>
-            <p className="mt-1 text-[#ff633e]">{verifiedPayment.razorpayPaymentId}</p>
+            <span className="text-[#6b655e]">Razorpay Payment ID</span>
+            <p className="mt-1 font-medium text-[#f24e1e]">{verifiedPayment.razorpayPaymentId}</p>
           </div>
           <div>
-            <span className="text-[#a69f96]">Razorpay Order ID</span>
-            <p className="mt-1 text-[#f7f5f0]">{verifiedPayment.razorpayOrderId}</p>
+            <span className="text-[#6b655e]">Razorpay Order ID</span>
+            <p className="mt-1 font-medium text-[#111111]">{verifiedPayment.razorpayOrderId}</p>
           </div>
           <div>
-            <span className="text-[#a69f96]">Plan Selection</span>
-            <p className="mt-1 text-[#f7f5f0]">{verifiedPayment.paymentType}</p>
+            <span className="text-[#6b655e]">Plan Selection</span>
+            <p className="mt-1 font-medium text-[#111111]">{verifiedPayment.paymentType}</p>
           </div>
         </div>
 
@@ -265,7 +264,7 @@ export function RazorpayCheckoutCard({
           <button
             type="button"
             onClick={() => setVerifiedPayment(null)}
-            className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-medium text-[#f7f5f0] hover:border-[#ff633e]"
+            className="rounded-full border border-[#171717]/15 px-5 py-2.5 text-xs font-medium text-[#111111] transition-colors hover:border-[#32AFFF]"
           >
             Make Another Payment
           </button>
@@ -275,38 +274,28 @@ export function RazorpayCheckoutCard({
   }
 
   return (
-    <div className="rounded-[24px] border border-white/12 bg-[#1a110c] p-7 text-[#f7f5f0] sm:p-9">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
-        <div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-[#ff633e] uppercase">
-            <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Razorpay Secure Checkout</span>
-          </span>
-          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight">
-            Book &amp; Pay Online (INR)
-          </h2>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#130c08] px-3 py-1 font-mono text-[11px] text-[#a69f96]">
-          <Lock className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-          <span>UPI · Cards · NetBanking</span>
-        </span>
+    <div className="rounded-[24px] border border-[#32AFFF]/40 bg-white p-5 text-[#111111] shadow-[0_24px_60px_-16px_rgba(50,175,255,0.28),0_10px_28px_-12px_rgba(0,0,0,0.45)] sm:p-7">
+      <div className="border-b border-[#171717]/10 pb-3.5">
+        <h2 className="text-xl font-semibold tracking-tight text-[#111111] sm:text-2xl">
+          Book &amp; Pay Online (INR)
+        </h2>
       </div>
 
       {errorMessage ? (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#ff633e]/40 bg-[#ff633e]/12 px-4 py-3 text-xs leading-relaxed text-[#f7f5f0]"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#f24e1e]/35 bg-[#f24e1e]/8 px-4 py-2.5 text-xs leading-relaxed text-[#111111]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff633e]" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#f24e1e]" />
           <span>{errorMessage}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleCheckout} className="mt-6 space-y-5">
+      <form onSubmit={handleCheckout} className="mt-4 space-y-3.5">
         <div>
           <label
             htmlFor="rzp-package"
-            className="block font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase"
+            className="block font-mono text-[11px] tracking-[0.12em] text-[#57534e] uppercase"
           >
             Select Package *
           </label>
@@ -321,7 +310,7 @@ export function RazorpayCheckoutCard({
                 setPaymentMode("booking");
               }
             }}
-            className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] focus:border-[#ff633e] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm font-medium text-[#111111] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
           >
             {RAZORPAY_CHECKOUT_PLANS.map((plan) => (
               <option key={plan.slug} value={plan.slug}>
@@ -333,26 +322,33 @@ export function RazorpayCheckoutCard({
 
         {/* Payment Type Selector */}
         <div>
-          <span className="block font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase">
+          <span className="block font-mono text-[11px] tracking-[0.12em] text-[#57534e] uppercase">
             Payment Option
           </span>
-          <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-1.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setPaymentMode("booking")}
-              className={`rounded-xl border p-4 text-left transition-colors ${
+              className={`relative rounded-xl border p-3.5 text-left transition-all ${
                 paymentMode === "booking"
-                  ? "border-[#ff633e] bg-[#f24e1e]/15"
-                  : "border-white/12 bg-[#130c08] hover:border-white/25"
+                  ? "border-[#f24e1e] bg-[#fff5f2] shadow-[0_6px_16px_-10px_rgba(242,78,30,0.45)]"
+                  : "border-[#171717]/12 bg-[#faf9f6] hover:border-[#32AFFF]/60"
               }`}
             >
-              <span className="font-mono text-[10px] tracking-[0.12em] text-[#ff633e] uppercase">
-                Booking Advance
-              </span>
-              <p className="mt-1 text-base font-semibold text-[#f7f5f0]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] tracking-[0.12em] text-[#f24e1e] uppercase">
+                  Booking Advance
+                </span>
+                {paymentMode === "booking" ? (
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#f24e1e] text-white">
+                    <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-0.5 text-base font-bold text-[#111111]">
                 ₹{selectedResolution.plan.bookingAmountInr.toLocaleString("en-IN")}
               </p>
-              <p className="mt-0.5 text-xs text-[#a69f96]">
+              <p className="mt-0.5 text-xs text-[#57534e]">
                 {selectedResolution.plan.bookingLabel}
               </p>
             </button>
@@ -362,25 +358,32 @@ export function RazorpayCheckoutCard({
               <button
                 type="button"
                 onClick={() => setPaymentMode("full")}
-                className={`rounded-xl border p-4 text-left transition-colors ${
+                className={`relative rounded-xl border p-3.5 text-left transition-all ${
                   paymentMode === "full"
-                    ? "border-[#ff633e] bg-[#f24e1e]/15"
-                    : "border-white/12 bg-[#130c08] hover:border-white/25"
+                    ? "border-[#f24e1e] bg-[#fff5f2] shadow-[0_6px_16px_-10px_rgba(242,78,30,0.45)]"
+                    : "border-[#171717]/12 bg-[#faf9f6] hover:border-[#32AFFF]/60"
                 }`}
               >
-                <span className="font-mono text-[10px] tracking-[0.12em] text-[#ff633e] uppercase">
-                  Full Package
-                </span>
-                <p className="mt-1 text-base font-semibold text-[#f7f5f0]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] tracking-[0.12em] text-[#f24e1e] uppercase">
+                    Full Package
+                  </span>
+                  {paymentMode === "full" ? (
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#f24e1e] text-white">
+                      <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-0.5 text-base font-bold text-[#111111]">
                   ₹{selectedResolution.plan.fullAmountInr.toLocaleString("en-IN")}
                 </p>
-                <p className="mt-0.5 text-xs text-[#a69f96]">
+                <p className="mt-0.5 text-xs text-[#57534e]">
                   {selectedResolution.plan.fullLabel}
                 </p>
               </button>
             ) : (
-              <div className="flex flex-col justify-center rounded-xl border border-dashed border-white/12 bg-[#130c08]/60 p-4 text-xs text-[#a69f96]">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-[#ff633e] uppercase">
+              <div className="flex flex-col justify-center rounded-xl border border-dashed border-[#171717]/15 bg-[#faf9f6] p-3.5 text-xs text-[#57534e]">
+                <span className="font-mono text-[10px] tracking-[0.12em] text-[#f24e1e] uppercase">
                   Custom Milestone
                 </span>
                 <p className="mt-1">
@@ -391,11 +394,11 @@ export function RazorpayCheckoutCard({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="rzp-name"
-              className="block font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase"
+              className="block font-mono text-[11px] tracking-[0.12em] text-[#57534e] uppercase"
             >
               Full Name *
             </label>
@@ -407,14 +410,14 @@ export function RazorpayCheckoutCard({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Aarav Sharma"
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="rzp-email"
-              className="block font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase"
+              className="block font-mono text-[11px] tracking-[0.12em] text-[#57534e] uppercase"
             >
               Receipt Email *
             </label>
@@ -425,7 +428,7 @@ export function RazorpayCheckoutCard({
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="you@company.com"
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -433,7 +436,7 @@ export function RazorpayCheckoutCard({
         <div>
           <label
             htmlFor="rzp-whatsapp"
-            className="block font-mono text-[11px] tracking-[0.12em] text-[#a69f96] uppercase"
+            className="block font-mono text-[11px] tracking-[0.12em] text-[#57534e] uppercase"
           >
             WhatsApp / Phone (Optional)
           </label>
@@ -443,14 +446,14 @@ export function RazorpayCheckoutCard({
             value={customerWhatsapp}
             onChange={(e) => setCustomerWhatsapp(e.target.value)}
             placeholder="+91 98XXX XXXXX"
-            className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={processing}
-          className="btn-orange-electric inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-orange-electric inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
         >
           {processing ? (
             <>
