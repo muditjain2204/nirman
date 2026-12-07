@@ -25,7 +25,7 @@
 - **Recommended Fix:**
   1. Remove `/checkout` from `src/app/sitemap.ts`.
   2. Add `robots: { index: false, follow: false }` to `metadata` in `/checkout`, `/sign-in`, `/sign-up`, and `/portal`.
-  3. Add `/portal/`, `/checkout`, `/sign-in`, `/sign-up` to `disallow` in `src/app/robots.ts` (if `noindex` is also desired on `/checkout`/`/sign-in`/`/sign-up`, note Google needs crawl permission or HTTP `X-Robots-Tag: noindex` to drop already-crawled URLs before disallowing in `robots.txt` — keep `noindex` meta first and verify de-indexing before adding `Disallow`, or serve `X-Robots-Tag: noindex` via middleware/headers).
+  3. **Do NOT block `/checkout`, `/sign-in`, or `/sign-up` in `src/app/robots.ts`** before search engines crawl and process their `noindex` directives; if `robots.txt` blocks crawling prematurely, search engines cannot read `<meta name="robots" content="noindex, follow">` and may retain URLs in the index. Only `/api/` (and authenticated `/portal/`) belong in `robots.ts` `disallow`.
 
 ---
 
@@ -48,7 +48,7 @@
   - Page titles on `/services` (`Services | NIRMAN STUDIO`), `/work` (`Our Work | NIRMAN STUDIO`), `/about` (`About | NIRMAN STUDIO`), and `/contact` (`Contact | NIRMAN STUDIO`) are generic single-word labels without search modifiers.
   - `siteConfig.contact.location` defaults to `"India · Serving Global Clients"` because `NEXT_PUBLIC_STUDIO_LOCATION` is unset; `"Kota"` does not appear anywhere in the rendered website.
 - **Affected Pages:** `/`, `/services`, `/work`, `/about`, `/contact`, `/services/[slug]`, `/pricing/[slug]`.
-- **Recommended Fix:** Implement Phase 1 keyword-to-page mapping with natural, intent-matched titles, meta descriptions (140–158 chars), H1s, and authentic geographic copy mentioning Kota, Rajasthan and Indian businesses naturally without stuffing.
+- **Recommended Fix:** Implement Phase 1 keyword-to-page mapping with natural, intent-matched titles, meta descriptions (140–158 chars), and H1s. Only reference geographic markets (e.g., Kota, Rajasthan, India) truthfully after owner confirms whether Nirman Studio serves Kota as a target market/service area or has an official business presence — never invent an office address.
 
 ---
 
@@ -70,7 +70,7 @@
   - Inspected `src/components/TestimonialsAndFaqSection.tsx:154`.
   - Inspected live rendered HTML of `https://nirmanstudio.app/`: FAQ #1 answer text is present, while answers for `"How long does website development take?"` through `"Do you work with international clients?"` are absent from HTML.
 - **Affected Pages:** `/` (Homepage `#faq`).
-- **Recommended Fix:** Keep all FAQ answers in the SSR DOM (e.g., CSS grid-row collapse / `hidden` or animated height without unmounting text) and add valid `FAQPage` JSON-LD matching visible FAQ questions and answers.
+- **Recommended Fix:** Keep all FAQ answers accessible and present in the SSR-rendered DOM (e.g., CSS visibility/grid collapse or accessible disclosure without unmounting text) so crawlers and users without JS can read all Q&A content. **Do NOT add `FAQPage` JSON-LD** — Google discontinued FAQ rich results in May 2026.
 
 ---
 
@@ -85,10 +85,10 @@
 
 ### Issue SEO-08: Incomplete Structured Data (JSON-LD)
 - **Severity:** Medium
-- **Description:** Only a minimal `ProfessionalService` schema block exists in `src/app/layout.tsx` (lines 91–104). It lacks `@id`, `image`, `telephone`, `address` / `areaServed`, and `openingHoursSpecification`. Additionally, dedicated schemas (`WebSite`, `Service`, `BreadcrumbList`, `FAQPage`) are missing across the site.
+- **Description:** Only a minimal `ProfessionalService` schema block exists in `src/app/layout.tsx` (lines 91–104). It lacks `@id`, `image`, `telephone`, and verified `areaServed`. Additionally, `WebSite`, `Service`, and `BreadcrumbList` schemas are missing across the site.
 - **Evidence:** Live JSON-LD extracted from `https://nirmanstudio.app/` contains only `name`, `url`, `description`, `slogan`, `email`, `sameAs`. No `@graph` or route-level JSON-LD exists on `/services/[slug]`, `/work/[slug]`, `/pricing/[slug]`, `/about`, or `/contact`.
 - **Affected Pages:** Sitewide.
-- **Recommended Fix:** In Phase 1/2, upgrade root `Organization` + `ProfessionalService` JSON-LD (using only verified real contact details, `areaServed` for Kota/Rajasthan/India, `image`, `telephone`), plus `WebSite`, `BreadcrumbList` on subpages, `Service` on `/services/[slug]`, and `FAQPage` matching visible FAQs on `/`. Never invent an unverified street address or ratings.
+- **Recommended Fix:** In a clean schema pass, upgrade root `Organization` + `ProfessionalService` JSON-LD (using only owner-confirmed contact details, `image`, `telephone`, and confirmed `areaServed`), plus `WebSite`, `BreadcrumbList` on subpages, and `Service` on `/services/[slug]`. **Do not add `FAQPage` JSON-LD** (FAQ rich results were discontinued in May 2026), and **never assume a physical office address in Kota** or emit `LocalBusiness` address properties unless explicitly confirmed by the owner.
 
 ---
 
@@ -109,4 +109,4 @@
   3. `NEXT_PUBLIC_GA_MEASUREMENT_ID` is unset in Vercel and `.env.local`; no Search Console / Bing verification exists yet.
 - **Evidence:** Verified via `grep '"use client"' src/`, live metadata length checks, `.env.local` key check, and `vercel env ls`.
 - **Affected Pages:** Sitewide.
-- **Recommended Fix:** Address description lengths in Phase 1, migrate static sections to Server Components with thin client animation islands / `LazyMotion`, and complete GSC/GA4/Bing/GBP owner setup.
+- **Recommended Fix:** Address meta description lengths during Phase 1 on-page SEO, and complete GSC/GA4/Bing/GBP owner setup. Keep JavaScript/animation performance refactoring (`LazyMotion`, `ElectricHeroWaves`, Server/Client splits) strictly separate in a dedicated later Performance Phase so visual animations are never altered without explicit owner approval.

@@ -50,10 +50,12 @@ Even though `next/image` generates AVIF/WebP variants via Vercel Image Optimizat
 
 ---
 
-## 4. Prioritized Performance Plan (For Future Performance Phase — Not Yet Applied)
+## 4. Prioritized Performance Plan (Separate Future Phase — Deferred & Requires Approval)
 
-1. **Swap `MotionConfig` to `<LazyMotion features={domAnimation}>`** + move static marketing sections (`TrustSection`, `ServicesBentoSection`, `AgencyAndWhySection`, `ProcessAndIndustriesSection`, `PricingSection`, `Footer`) back to Server Components wrapping only lightweight reveal wrappers. Expected to cut unused JS and hydration long tasks significantly.
-2. **Optimize `ElectricHeroWaves.tsx`:** Defer `rAF` startup until after first paint / `requestIdleCallback`, pause automatically when scrolled below the fold (`IntersectionObserver`), cap mobile DPR to `1`–`1.25` and target 30fps on low-power devices, and replace multi-read `clientHeight` inside `useEffect` with cached `ResizeObserver` `contentRect` entries to eliminate forced reflow.
+> **Scope Separation Notice:** Performance optimization is kept strictly separate from **Phase 1 (Keyword Research & On-Page SEO)**. Do **not** modify, remove, or redesign existing animations (`ElectricHeroWaves`, `ScrollMotion`, `MotionProvider`, `TaperedProjectTrack`) during Phase 1 without explicit owner approval.
+
+1. **Swap `MotionConfig` to `<LazyMotion features={domAnimation}>`** + move static marketing sections (`TrustSection`, `ServicesBentoSection`, `AgencyAndWhySection`, `ProcessAndIndustriesSection`, `PricingSection`, `Footer`) back to Server Components wrapping lightweight reveal wrappers without changing visual animation timing.
+2. **Optimize `ElectricHeroWaves.tsx`:** Defer `rAF` startup until after first paint / `requestIdleCallback`, pause automatically when scrolled below the fold (`IntersectionObserver`), cap mobile DPR, and read cached `ResizeObserver` `contentRect` entries to eliminate forced reflow — preserving identical visual wave choreography.
 3. **Compress raw PNGs in `public/images/projects/`** (convert screenshots to optimized WebP/JPG sources under 250 KB) and ensure below-the-fold project cards / duplicated marquee cards use appropriate lazy loading & responsive `sizes`.
-4. **Keep `Navbar` session lookup non-blocking** and verify whether `/` truly needs a client session call on initial load (only fetch if session cookie indicator exists or defer slightly).
-5. **Re-run PageSpeed Insights (Mobile & Desktop) after Phase 1 + Performance optimization** to record post-fix `LCP`, `INP`, `CLS`, and Lighthouse scores.
+4. **Keep `Navbar` session lookup non-blocking** on public marketing routes.
+5. **Re-run PageSpeed Insights (Mobile & Desktop) in the dedicated Performance Phase** to record post-fix `LCP`, `INP`, `CLS`, and Lighthouse scores.
