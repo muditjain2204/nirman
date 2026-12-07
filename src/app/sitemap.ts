@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const legalUpdated = new Date("2026-11-26T00:00:00.000Z");
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: coreUpdated, changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, lastModified: coreUpdated, changeFrequency: "weekly", priority: 1 },
     {
       url: `${baseUrl}/services`,
       lastModified: coreUpdated,

@@ -33,3 +33,14 @@
 - Authored completion docs:
   - `docs/seo/ON-PAGE-SEO-REPORT.md`
   - `docs/seo/IMPLEMENTATION-LOG.md`
+
+## Phase 2 — Verification & Remediation (Completed 2026-12-07)
+- Ran full 32-route HTML, heading, metadata, JSON-LD, internal-link, SSR, and indexing verification in `docs/seo/PHASE-2-VERIFICATION.md`.
+- Implemented all approved fixes without redesigning UI or altering animations:
+  - **Created** `src/app/favicon.ico` (32x32 ICO) & `public/images/nirman-logo.png` (256x256 PNG).
+  - **Modified** `src/lib/seo.ts` & `src/app/sitemap.ts` — unified root canonical/sitemap/breadcrumb URLs to `https://nirmanstudio.app`, switched root entity schema to `Organization` with `ContactPoint` and raster `ImageObject` logo.
+  - **Modified** `src/config/site.ts`, `src/lib/seo-pages.ts`, `src/app/pricing/[slug]/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/app/work/[slug]/page.tsx`, `src/components/AgencyAndWhySection.tsx` — removed `/#pricing` fragment from `BreadcrumbList`, aligned remote Kota/Rajasthan/India service-area copy (zero fake office), fixed 69-char residences title to 55 chars, upgraded anchor text & contextual cross-links.
+  - **Modified** `src/proxy.ts` & `next.config.ts` — added `X-Robots-Tag: noindex, nofollow` HTTP headers on `/checkout`, `/sign-in`, `/sign-up`, `/portal`.
+- **Re-Verification Results:**
+  - `npm run typecheck && npm run lint && npm run build`: exited `0` (`38/38` static routes).
+  - Live `next start` checks passed for `/favicon.ico` (`200`), `/images/nirman-logo.png` (`200`), `Organization` schema, 2-level pricing breadcrumbs, 55-char residences title, `/about` body link, descriptive anchors, and `X-Robots-Tag: noindex, nofollow`.

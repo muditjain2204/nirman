@@ -41,6 +41,7 @@ export default async function ProjectDetailPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const seo = WORK_SEO_MAP[project.slug];
   const related = getRelatedProjects(project.slug, 2);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -283,6 +284,15 @@ export default async function ProjectDetailPage({
                     <span>Start a Similar Project</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
+                  {seo?.relatedServiceSlug && seo?.relatedServiceLabel ? (
+                    <Link
+                      href={`/services/${seo.relatedServiceSlug}`}
+                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 font-mono text-xs text-[#171717]/80 underline decoration-[#f24e1e]/60 underline-offset-4 hover:text-[#f24e1e]"
+                    >
+                      <span>Explore {seo.relatedServiceLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </div>

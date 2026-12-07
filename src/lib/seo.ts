@@ -9,7 +9,7 @@ export const WEBSITE_SCHEMA_ID = `${siteConfig.siteUrl.replace(/\/$/, "")}/#webs
 const BASE_URL = siteConfig.siteUrl.replace(/\/$/, "");
 
 export function getCanonicalUrl(path: string): string {
-  if (path === "/" || path === "") return `${BASE_URL}/`;
+  if (path === "/" || path === "") return BASE_URL;
   return `${BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
@@ -134,16 +134,28 @@ export function buildRootJsonLdGraph() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": ORG_SCHEMA_ID,
         name: siteConfig.name,
         url: BASE_URL,
         image: `${BASE_URL}${DEFAULT_OG_IMAGE}`,
-        logo: `${BASE_URL}/icon.svg`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${BASE_URL}/images/nirman-logo.png`,
+          width: 256,
+          height: 256,
+        },
         description: siteConfig.description,
         slogan: siteConfig.tagline,
         email: siteConfig.contact.email,
-        telephone: "+91-94611-68417",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: "+91-94611-68417",
+          email: siteConfig.contact.email,
+          url: `${BASE_URL}/contact`,
+          availableLanguage: ["English", "Hindi"],
+        },
         areaServed: [
           { "@type": "City", name: "Kota" },
           { "@type": "State", name: "Rajasthan" },

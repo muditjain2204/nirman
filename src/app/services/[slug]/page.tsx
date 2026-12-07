@@ -92,21 +92,24 @@ export default async function ServiceDetailPage({
               <p className="text-xs leading-relaxed text-[#a69f96]">
                 Workflow: {service.processFocus}
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
-                {seo?.relatedPricingSlug ? (
+              <p className="font-mono text-[11px] text-[#f7f5f0]/75">
+                Delivered remotely for Kota, Rajasthan, pan-India &amp; global brands.
+              </p>
+              <div className="flex flex-col gap-1.5 pt-1">
+                {seo?.relatedPricingSlug && seo?.relatedPricingLabel ? (
                   <Link
                     href={`/pricing/${seo.relatedPricingSlug}`}
                     className="font-mono text-[11px] text-[#f7f5f0]/85 underline decoration-[#ff633e]/70 underline-offset-4 hover:text-[#ff633e]"
                   >
-                    View Recommended Package
+                    {seo.relatedPricingLabel}
                   </Link>
                 ) : null}
-                {seo?.relatedWorkSlug ? (
+                {seo?.relatedWorkSlug && seo?.relatedWorkLabel ? (
                   <Link
                     href={`/work/${seo.relatedWorkSlug}`}
                     className="font-mono text-[11px] text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
                   >
-                    Inspect Live Case Study
+                    {seo.relatedWorkLabel}
                   </Link>
                 ) : null}
               </div>

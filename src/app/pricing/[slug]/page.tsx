@@ -57,10 +57,9 @@ export default async function PricingDetailPage({
 
   const otherPackages = PRICING_PACKAGES.filter((item) => item.slug !== pkg.slug);
   const showTimeline = pkg.slug === "growth-3-month-extension";
-  const relatedServiceSlug = PRICING_SEO_MAP[pkg.slug]?.relatedServiceSlug;
+  const seo = PRICING_SEO_MAP[pkg.slug];
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Packages", path: "/#pricing" },
     { name: pkg.name, path: `/pricing/${pkg.slug}` },
   ]);
 
@@ -95,15 +94,26 @@ export default async function PricingDetailPage({
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#f7f5f0]/80 sm:text-lg">
                 {pkg.description}
               </p>
-              {relatedServiceSlug ? (
-                <div className="mt-4">
-                  <Link
-                    href={`/services/${relatedServiceSlug}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
-                  >
-                    <span>Explore Service Deliverables</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+              {seo?.relatedServiceSlug || seo?.relatedWorkSlug ? (
+                <div className="mt-4 flex flex-wrap items-center gap-5">
+                  {seo.relatedServiceSlug && seo.relatedServiceLabel ? (
+                    <Link
+                      href={`/services/${seo.relatedServiceSlug}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
+                    >
+                      <span>{seo.relatedServiceLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                  {seo.relatedWorkSlug && seo.relatedWorkLabel ? (
+                    <Link
+                      href={`/work/${seo.relatedWorkSlug}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ff633e] underline decoration-[#ff633e]/60 underline-offset-4 hover:text-[#f7f5f0]"
+                    >
+                      <span>{seo.relatedWorkLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
                 </div>
               ) : null}
             </div>

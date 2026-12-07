@@ -8,10 +8,14 @@ export function proxy(request: NextRequest) {
     const signInUrl = new URL("/sign-in", request.url);
     const nextPath = `${request.nextUrl.pathname}${request.nextUrl.search}`;
     signInUrl.searchParams.set("redirect", nextPath);
-    return NextResponse.redirect(signInUrl);
+    const redirectRes = NextResponse.redirect(signInUrl);
+    redirectRes.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return redirectRes;
   }
 
-  return NextResponse.next();
+  const nextRes = NextResponse.next();
+  nextRes.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return nextRes;
 }
 
 export const config = {
