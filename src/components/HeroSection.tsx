@@ -76,11 +76,12 @@ export function HeroSection() {
             <div className="lg:col-span-8">
               <h1 className="text-3xl leading-[1.06] font-semibold tracking-[-0.035em] text-[#F4F0E8] sm:text-5xl lg:text-[3.4rem]">
                 Your Business Deserves a{" "}
-                <span className="text-[#32AFFF]">Better Digital Presence.</span>
+                <span className="text-[#32AFFF]">High-Converting Digital Presence.</span>
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#F4F0E8]/75 sm:text-lg">
-                We design and build digital experiences that help businesses look
-                professional, connect with customers and grow online.
+                We design and build custom business websites, bespoke landing pages,
+                e-commerce stores, and cohesive social media systems for growing brands
+                in Kota, across India, and beyond.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">

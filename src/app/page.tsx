@@ -10,6 +10,16 @@ import { StudioPreviewSection } from "@/components/StudioPreviewSection";
 import { TestimonialsAndFaqSection } from "@/components/TestimonialsAndFaqSection";
 import { TrustSection } from "@/components/TrustSection";
 
+import { siteConfig } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Nirman Studio | Business Website Development & Creative Agency",
+  absoluteTitle: true,
+  description: siteConfig.description,
+  path: "/",
+});
+
 export default function HomePage() {
   return (
     <>

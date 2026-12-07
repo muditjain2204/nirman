@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { PortalWorkspace } from "@/components/PortalWorkspace";
 import { auth } from "@/lib/auth";
 import { listEnquiriesForPortal, listPaymentsForPortal } from "@/lib/db";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Client Portal",
   description:
     "View and track your Nirman Studio website briefs, enquiries, and project milestones.",
-};
+  path: "/portal",
+  noIndex: true,
+});
 
 export const dynamic = "force-dynamic";
 

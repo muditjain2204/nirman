@@ -1,15 +1,27 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Terms & Conditions",
-  description: `Project scope, deliverables, and engagement terms for ${siteConfig.name}.`,
-};
+  description:
+    "Review Nirman Studio project scope guidelines, milestone ownership terms, portfolio showcase disclosures, and client engagement policies.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Terms & Conditions", path: "/terms" },
+  ]);
+
   return (
-    <section className="bg-[#f7f5f0] py-16 text-[#171717] lg:py-24">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <section className="bg-[#f7f5f0] py-16 text-[#171717] lg:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <span className="font-mono text-xs tracking-[0.14em] text-[#f24e1e] uppercase">
           Legal · {siteConfig.name}
@@ -76,5 +88,6 @@ export default function TermsPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

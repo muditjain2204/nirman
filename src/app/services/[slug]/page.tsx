@@ -7,6 +7,12 @@ import { SectionPill } from "@/components/SectionPill";
 import { ServiceShowcaseModules } from "@/components/ServiceShowcaseModules";
 import { siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES, getServiceBySlug } from "@/data/services";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
+import { SERVICE_SEO_MAP } from "@/lib/seo-pages";
 
 export function generateStaticParams() {
   return ACTIVE_SERVICES.map((service) => ({ slug: service.slug }));
@@ -20,10 +26,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service Not Found" };
-  return {
-    title: service.title,
-    description: `${service.tagline} Delivered by ${siteConfig.name}.`,
-  };
+  const seo = SERVICE_SEO_MAP[slug];
+
+  return buildPageMetadata({
+    title: seo?.title || service.title,
+    description: seo?.description || `${service.tagline} Delivered by ${siteConfig.name}.`,
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -35,10 +44,25 @@ export default async function ServiceDetailPage({
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
+  const seo = SERVICE_SEO_MAP[service.slug];
   const otherServices = ACTIVE_SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: service.title, path: `/services/${service.slug}` },
+  ]);
+  const serviceJsonLd = buildServiceJsonLd(service);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <section className="editorial-grid-lines border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Link
@@ -68,6 +92,24 @@ export default async function ServiceDetailPage({
               <p className="text-xs leading-relaxed text-[#a69f96]">
                 Workflow: {service.processFocus}
               </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                {seo?.relatedPricingSlug ? (
+                  <Link
+                    href={`/pricing/${seo.relatedPricingSlug}`}
+                    className="font-mono text-[11px] text-[#f7f5f0]/85 underline decoration-[#ff633e]/70 underline-offset-4 hover:text-[#ff633e]"
+                  >
+                    View Recommended Package
+                  </Link>
+                ) : null}
+                {seo?.relatedWorkSlug ? (
+                  <Link
+                    href={`/work/${seo.relatedWorkSlug}`}
+                    className="font-mono text-[11px] text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
+                  >
+                    Inspect Live Case Study
+                  </Link>
+                ) : null}
+              </div>
               <Link
                 href={`/contact?service=${encodeURIComponent(service.title)}`}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#f24e1e] px-5 py-3 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"

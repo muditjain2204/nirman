@@ -1,31 +1,48 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
-import { siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES } from "@/data/services";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: `Explore ${siteConfig.name} capabilities across business website development, landing pages, website redesigns, and Instagram & Facebook brand systems.`,
-};
+export const metadata = buildPageMetadata({
+  title: "Website Development & Social Media Services",
+  description:
+    "Explore Nirman Studio services: business websites with payment & shipping, showroom landing pages, website redesigns, Instagram reels & Facebook management.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="editorial-grid-lines border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <SectionPill label="Capabilities" tone="dark" />
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <h1 className="text-4xl leading-[0.98] font-semibold tracking-[-0.04em] sm:text-5xl lg:col-span-7 lg:text-[4rem]">
-              Focused digital services built to{" "}
-              <span className="text-[#ff633e]">earn trust and convert.</span>
+              Website development &amp; social services{" "}
+              <span className="text-[#ff633e]">built to convert.</span>
             </h1>
             <p className="text-base leading-relaxed text-[#a69f96] lg:col-span-5">
               We focus deeply on six core web and social disciplines—from payment &amp;
               shipping-ready websites and mobile shop landing pages to on-site showroom
-              reel shoots and monthly schedules.
+              reel shoots and monthly schedules.{" "}
+              <Link
+                href="/pricing/business-website"
+                className="font-medium text-[#f7f5f0] underline decoration-[#ff633e]/70 underline-offset-4 hover:text-[#ff633e]"
+              >
+                Explore INR pricing tiers
+              </Link>
+              .
             </p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Minus, Plus, Quote } from "lucide-react";
 import {
   BUTTERY_EASE,
@@ -150,24 +150,23 @@ export function TestimonialsAndFaqSection() {
                       </button>
                     </h3>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen ? (
-                        <motion.div
-                          id={panelId}
-                          role="region"
-                          aria-labelledby={buttonId}
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pb-6 pr-12 text-sm leading-relaxed text-[#59544e] sm:text-base">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      ) : null}
-                    </AnimatePresence>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pb-6 pr-12 text-sm leading-relaxed text-[#59544e] sm:text-base">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
                     </div>
                   </ScrollReveal>
                 );

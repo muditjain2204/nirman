@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthFormCard } from "@/components/AuthFormCard";
 import { auth, getConfiguredAuthProviders } from "@/lib/auth";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Client Sign In",
   description:
     "Sign in to the Nirman Studio Client Portal to track project briefs, enquiry status, and deliverables.",
-};
+  path: "/sign-in",
+  noIndex: true,
+});
 
 export default async function SignInPage({
   searchParams,

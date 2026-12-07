@@ -10,7 +10,7 @@ export const siteConfig = {
   domain: "nirmanstudio.app",
   tagline: "We Build. You Grow.",
   description:
-    "Nirman Studio is an independent digital creative agency designing and developing high-converting business websites, landing pages, website redesigns, and social media brand systems.",
+    "Nirman Studio builds high-converting business websites, bespoke landing pages, e-commerce stores & social brand systems for growing brands in India.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nirmanstudio.app",
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "agency@nirmanstudio.app",

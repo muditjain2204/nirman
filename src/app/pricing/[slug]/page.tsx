@@ -21,6 +21,8 @@ import {
   PREMIUM_THREE_MONTH_PHASES,
   PRICING_PACKAGES,
 } from "@/data/agency";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { PRICING_SEO_MAP } from "@/lib/seo-pages";
 
 export function generateStaticParams() {
   return PRICING_PACKAGES.map((pkg) => ({ slug: pkg.slug }));
@@ -34,10 +36,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const pkg = getPackageBySlug(slug);
   if (!pkg) return { title: "Package Not Found" };
-  return {
-    title: `${pkg.name} (${pkg.shortAmount})`,
-    description: `${pkg.packTitle} — ${pkg.description} By ${siteConfig.name}.`,
-  };
+  const seo = PRICING_SEO_MAP[slug];
+
+  return buildPageMetadata({
+    title: seo?.title || `${pkg.name} (${pkg.shortAmount})`,
+    description:
+      seo?.description || `${pkg.packTitle} — ${pkg.description} By ${siteConfig.name}.`,
+    path: `/pricing/${pkg.slug}`,
+  });
 }
 
 export default async function PricingDetailPage({
@@ -51,9 +57,19 @@ export default async function PricingDetailPage({
 
   const otherPackages = PRICING_PACKAGES.filter((item) => item.slug !== pkg.slug);
   const showTimeline = pkg.slug === "growth-3-month-extension";
+  const relatedServiceSlug = PRICING_SEO_MAP[pkg.slug]?.relatedServiceSlug;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Packages", path: "/#pricing" },
+    { name: pkg.name, path: `/pricing/${pkg.slug}` },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="editorial-grid-lines border-b border-white/10 bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Link
@@ -79,6 +95,17 @@ export default async function PricingDetailPage({
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#f7f5f0]/80 sm:text-lg">
                 {pkg.description}
               </p>
+              {relatedServiceSlug ? (
+                <div className="mt-4">
+                  <Link
+                    href={`/services/${relatedServiceSlug}`}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
+                  >
+                    <span>Explore Service Deliverables</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              ) : null}
             </div>
 
             <div className="flex flex-col gap-3 rounded-2xl border border-white/12 bg-[#1a110c] p-6 lg:col-span-5">

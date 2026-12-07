@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { siteConfig } from "@/config/site";
+import { buildRootJsonLdGraph, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -34,52 +35,63 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const gscVerificationToken = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline} | Digital Creative Agency`,
-    template: `%s | ${siteConfig.name}`,
+    default: "Nirman Studio | Business Website Development & Creative Agency",
+    template: "%s | Nirman Studio",
   },
   description: siteConfig.description,
   keywords: [
     "Nirman Studio",
-    "Digital Creative Agency",
     "Business Website Development",
-    "Landing Page Design",
-    "Website Redesign",
-    "Instagram Management",
-    "Facebook Management",
-    "Social Media Creative Design",
-    "White-Label Web Development",
+    "Landing Page Design Services",
+    "Ecommerce Website Development",
+    "Website Redesign Services",
+    "Instagram Management for Businesses",
+    "Facebook Marketing Services",
+    "Website Development India",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.siteUrl }],
   creator: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: "Nirman Studio | Business Website Development & Creative Agency",
     description: siteConfig.description,
     images: [
       {
-        url: "/images/work-website-showcase.jpg",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
-        height: 900,
-        alt: "Nirman Studio Digital Creative Agency",
+        height: 630,
+        alt: "Nirman Studio — Business Website Development & Social Creative Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: "Nirman Studio | Business Website Development & Creative Agency",
     description: siteConfig.description,
-    images: ["/images/work-website-showcase.jpg"],
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
     follow: true,
   },
+  ...(gscVerificationToken
+    ? {
+        verification: {
+          google: gscVerificationToken,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -88,20 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  const organizationLdJson = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.name,
-    url: siteConfig.siteUrl,
-    description: siteConfig.description,
-    slogan: siteConfig.tagline,
-    email: siteConfig.contact.email,
-    sameAs: [
-      siteConfig.socials.instagram,
-      siteConfig.socials.facebook,
-      siteConfig.socials.linkedin,
-    ],
-  };
+  const rootJsonLd = buildRootJsonLdGraph();
 
   return (
     <html
@@ -131,7 +130,7 @@ export default function RootLayout({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLdJson) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
 
         {gaId ? (
