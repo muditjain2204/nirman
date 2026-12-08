@@ -95,11 +95,11 @@ export default async function ServiceDetailPage({
               <p className="font-mono text-[11px] text-[#f7f5f0]/75">
                 Delivered remotely for growing brands across India &amp; globally.
               </p>
-              <div className="flex flex-col gap-1.5 pt-1">
+              <div className="flex flex-col gap-0 pt-1">
                 {seo?.relatedPricingSlug && seo?.relatedPricingLabel ? (
                   <Link
                     href={`/pricing/${seo.relatedPricingSlug}`}
-                    className="font-mono text-[11px] text-[#f7f5f0]/85 underline decoration-[#ff633e]/70 underline-offset-4 hover:text-[#ff633e]"
+                    className="inline-flex min-h-[44px] items-center py-1.5 font-mono text-xs text-[#f7f5f0]/85 underline decoration-[#ff633e]/70 underline-offset-4 hover:text-[#ff633e] sm:min-h-0"
                   >
                     {seo.relatedPricingLabel}
                   </Link>
@@ -107,7 +107,7 @@ export default async function ServiceDetailPage({
                 {seo?.relatedWorkSlug && seo?.relatedWorkLabel ? (
                   <Link
                     href={`/work/${seo.relatedWorkSlug}`}
-                    className="font-mono text-[11px] text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
+                    className="inline-flex min-h-[44px] items-center py-1.5 font-mono text-xs text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF] sm:min-h-0"
                   >
                     {seo.relatedWorkLabel}
                   </Link>

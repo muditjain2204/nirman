@@ -24,6 +24,13 @@ import {
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { PRICING_SEO_MAP } from "@/lib/seo-pages";
 
+const PACKAGE_CONTACT_SERVICE_MAP: Record<string, string> = {
+  "starter-website": "Landing Page Design & Development",
+  "business-website": "Business Website Development",
+  "custom-digital-experience": "Business Website Development",
+  "growth-3-month-extension": "Multiple Services (Web + Social)",
+};
+
 export function generateStaticParams() {
   return PRICING_PACKAGES.map((pkg) => ({ slug: pkg.slug }));
 }
@@ -99,7 +106,7 @@ export default async function PricingDetailPage({
                   {seo.relatedServiceSlug && seo.relatedServiceLabel ? (
                     <Link
                       href={`/services/${seo.relatedServiceSlug}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 py-1.5 font-mono text-xs text-[#32AFFF] underline decoration-[#32AFFF]/60 underline-offset-4 hover:text-[#65C8FF] sm:min-h-0"
                     >
                       <span>{seo.relatedServiceLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -108,7 +115,7 @@ export default async function PricingDetailPage({
                   {seo.relatedWorkSlug && seo.relatedWorkLabel ? (
                     <Link
                       href={`/work/${seo.relatedWorkSlug}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ff633e] underline decoration-[#ff633e]/60 underline-offset-4 hover:text-[#f7f5f0]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 py-1.5 font-mono text-xs text-[#ff633e] underline decoration-[#ff633e]/60 underline-offset-4 hover:text-[#f7f5f0] sm:min-h-0"
                     >
                       <span>{seo.relatedWorkLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,7 +157,12 @@ export default async function PricingDetailPage({
                   <span>Pay Online (Razorpay)</span>
                 </Link>
                 <Link
-                  href={`/contact?service=${encodeURIComponent(pkg.name)}`}
+                  href={(() => {
+                    const mappedService = PACKAGE_CONTACT_SERVICE_MAP[pkg.slug];
+                    return mappedService
+                      ? `/contact?package=${encodeURIComponent(pkg.name)}&service=${encodeURIComponent(mappedService)}`
+                      : `/contact?package=${encodeURIComponent(pkg.name)}`;
+                  })()}
                   className="btn-electric-hover inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#130c08] px-5 py-3 text-sm font-semibold text-[#f7f5f0]"
                 >
                   <span>{pkg.ctaLabel}</span>

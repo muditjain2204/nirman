@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -34,6 +35,26 @@ const SERVICE_OPTIONS = [
   "Multiple Services (Web + Social)",
   "Agency White-Label Partnership",
 ];
+
+const PACKAGE_SERVICE_FALLBACK: Record<string, string> = {
+  "Starter Website": "Landing Page Design & Development",
+  "Business Website": "Business Website Development",
+  "Custom Build": "Business Website Development",
+  "3-Month Growth Offer": "Multiple Services (Web + Social)",
+};
+
+function resolveInitialService(
+  initialService?: string,
+  initialPackage?: string
+): string {
+  if (initialService && SERVICE_OPTIONS.includes(initialService)) {
+    return initialService;
+  }
+  if (initialPackage && PACKAGE_SERVICE_FALLBACK[initialPackage]) {
+    return PACKAGE_SERVICE_FALLBACK[initialPackage];
+  }
+  return "";
+}
 
 interface FormValues {
   fullName: string;
@@ -78,10 +99,7 @@ export function EnquiryForm({
 }: EnquiryFormProps) {
   const [values, setValues] = useState<FormValues>(() => ({
     ...INITIAL_VALUES,
-    requiredService:
-      initialService && SERVICE_OPTIONS.includes(initialService)
-        ? initialService
-        : "",
+    requiredService: resolveInitialService(initialService, initialPackage),
     projectDescription: initialPackage
       ? `Interested in the ${initialPackage} package. Here are a few details about our business:`
       : "",
@@ -294,7 +312,7 @@ export function EnquiryForm({
   };
 
   const inputBase =
-    "mt-1.5 w-full rounded-xl border border-[#171717]/18 bg-white px-4 py-3 text-sm text-[#171717] placeholder:text-[#59544e]/60 transition-colors focus:border-[#f24e1e] focus:outline-none";
+    "mt-1.5 w-full rounded-xl border border-[#171717]/18 bg-white px-4 py-3 text-base sm:text-sm text-[#171717] placeholder:text-[#59544e]/60 transition-colors focus:border-[#f24e1e] focus:outline-none";
 
   return (
     <section
@@ -375,7 +393,7 @@ export function EnquiryForm({
                       onChange={(e) => setLookupInput(e.target.value)}
                       placeholder="NS-XXXXXX"
                       aria-label="Enquiry Reference ID"
-                      className="w-full rounded-full border border-[#171717]/18 bg-[#f7f5f0] px-4 py-2 font-mono text-xs text-[#171717] uppercase placeholder:text-[#59544e]/60 focus:border-[#f24e1e] focus:outline-none"
+                      className="w-full rounded-full border border-[#171717]/18 bg-[#f7f5f0] px-4 py-2 font-mono text-base sm:text-xs text-[#171717] uppercase placeholder:text-[#59544e]/60 focus:border-[#f24e1e] focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -829,5 +847,21 @@ export function EnquiryForm({
         </div>
       </div>
     </section>
+  );
+}
+
+export function EnquiryFormWithSearchParams() {
+  const searchParams = useSearchParams();
+  const service = searchParams.get("service") ?? undefined;
+  const pkg = searchParams.get("package") ?? undefined;
+  const ref = searchParams.get("ref") ?? undefined;
+
+  return (
+    <EnquiryForm
+      key={`${service ?? ""}|${pkg ?? ""}|${ref ?? ""}`}
+      initialService={service}
+      initialPackage={pkg}
+      initialRef={ref}
+    />
   );
 }

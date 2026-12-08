@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { EnquiryForm, EnquiryFormWithSearchParams } from "@/components/EnquiryForm";
 import { SectionPill } from "@/components/SectionPill";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -11,12 +12,7 @@ export const metadata = buildPageMetadata({
   path: "/contact",
 });
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; package?: string; ref?: string }>;
-}) {
-  const { service, package: pkg, ref } = await searchParams;
+export default function ContactPage() {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
@@ -79,7 +75,9 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <EnquiryForm initialService={service} initialPackage={pkg} initialRef={ref} />
+      <Suspense fallback={<EnquiryForm />}>
+        <EnquiryFormWithSearchParams />
+      </Suspense>
     </>
   );
 }

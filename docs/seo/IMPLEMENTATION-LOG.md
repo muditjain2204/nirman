@@ -40,3 +40,27 @@
   - `npm run typecheck`: `0` errors
   - `npm run build`: exited `0` (`38/38` static/app routes)
   - Live `next start` inspection confirmed `<footer>` contains `0` Instagram/Facebook/LinkedIn links and zero `Social & Channels` heading, and `Organization` JSON-LD contains zero `sameAs` or `Kota` claims.
+
+## Phase 3 — Batch 1 Performance & Mobile Fixes (Branch `seo/phase-3-batch-1` — P1, P2, P3 Only)
+- **Strict Scope Guardrails Maintained:** Did **not** implement `P4`, `P5` (`HeroSection` `initial={{ opacity: 0 }}` preserved), `P6`, `P7`, `P8`, or `P9`; preserved existing design, colors, animations, SEO metadata, schemas, and sitemap.
+- **Implemented Changes (`11` source files):**
+  - **`P1` (`/contact` Static Prerendering & Package Prefill Fix):**
+    - `src/app/contact/page.tsx`: Converted `ContactPage` to a synchronous static Server Component (`○ /contact`) rendering `<Suspense fallback={<EnquiryForm />}><EnquiryFormWithSearchParams /></Suspense>`.
+    - `src/components/EnquiryForm.tsx`: Added `EnquiryFormWithSearchParams` reading `?service=`, `?package=`, and `?ref=` via `useSearchParams()` (with `key={`${service ?? ""}|${pkg ?? ""}|${ref ?? ""}`}`) so client hydration preserves service selection, package brief prefill, and Reference ID tracking lookup; added `resolveInitialService` with `PACKAGE_SERVICE_FALLBACK` so valid `?service=` selections are preserved and package URLs (`Starter Website`, `Business Website`, `Custom Build`, `3-Month Growth Offer`) prefill `Required Service` as well as `projectDescription`.
+    - `src/app/pricing/[slug]/page.tsx`: Replaced `/contact?service=${pkg.name}` on all 4 package quote CTAs with `/contact?package=${encodeURIComponent(pkg.name)}&service=${encodeURIComponent(mappedService)}` via `PACKAGE_CONTACT_SERVICE_MAP`.
+  - **`P2` (`ElectricHeroWaves` Offscreen Pause & `ResizeObserver` `contentRect`):**
+    - `src/components/ElectricHeroWaves.tsx`: Removed synchronous `.clientWidth` / `.clientHeight` reads; observed both the wave container (`containerRef`) and `[aria-label="Hero"]` via `ResizeObserver` (`entry.contentRect`) for exact canvas dimensions and wave vertical scaling; added `IntersectionObserver` + `visibilitychange` pausing/resuming `requestAnimationFrame` cleanly while preserving `elapsedSec` animation phase on scroll away/return.
+  - **`P3` (Mobile Form Sizing & Interactive Touch Targets):**
+    - `src/components/EnquiryForm.tsx`, `src/components/RazorpayCheckoutCard.tsx`, `src/components/AuthFormCard.tsx`, `src/components/PortalWorkspace.tsx`: Updated all `<input>`, `<select>`, and `<textarea>` controls to `>= 16px` on `< 640px` viewports (`text-base sm:text-sm`, `text-base sm:text-xs`, `text-base sm:text-[11px]`) while preserving desktop sizing (`sm:`+).
+    - `src/components/Navbar.tsx`: Expanded mobile header WhatsApp `<a>` and Menu `<button>` hit boxes to `h-11 w-11` (`44x44 px`) wrapping preserved `h-9 w-9` (`36x36 px`) circular icon containers inside a `-my-1 gap-0` wrapper so header height and visual spacing stay unchanged.
+    - `src/app/services/[slug]/page.tsx`, `src/app/pricing/[slug]/page.tsx`, `src/app/work/[slug]/page.tsx`, `src/components/PortfolioSection.tsx`: Added mobile-first vertical touch height (`min-h-[44px] py-1.5`/`py-2 sm:min-h-0` and `text-xs`) strictly to interactive cross-links and portfolio card footer CTAs (decorative micro-labels untouched).
+- **Post-Edit Verification Evidence:**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` static/SSG pages generated; `/contact` remains `○` Static prerendered content).
+  - Local `next start` HTTP verification (`http://127.0.0.1:3199`):
+    - `/contact` returned HTTP `200`, `cache-control: s-maxage=31536000`, `<section id="enquiry">` static fallback, and `text-base sm:text-sm` markup; earlier `next start` checks also confirmed HTTP `200` on `/`, `/contact?service=...`, `/contact?package=...`, `/contact?ref=...`, `/services/business-website-development`, `/work/maa-laxmi-store`, `/checkout`, and `/sign-in`, with `Navbar` rendering `h-11 w-11` hit areas wrapping `h-9 w-9` circles.
+    - Verified all 4 `/pricing/[slug]` routes (`starter-website`, `business-website`, `custom-digital-experience`, `growth-3-month-extension`) returned HTTP `200`, generated `/contact?package=...&service=...` CTAs with valid package names and `service` values verified present in the rendered `/contact` `<option>` list (`Landing Page Design & Development`, `Business Website Development`, `Business Website Development`, `Multiple Services (Web + Social)`).
+  - Code-level audit verified every `<input>`, `<select>`, and `<textarea>` in `src/` carries `text-base sm:*`.
+- **Remaining Visual / Browser Testing Limitations:**
+  - Live headless Chrome / Playwright browser rendering could not be executed in this WSL Linux environment (missing `libnspr4.so` for Playwright Chromium and no local Chrome DevTools debugging session), so client-side hydrated form values after `?service=` / `?package=` / `?ref=` navigation, visual canvas wave pause/resume across scroll, iOS auto-zoom in a live browser, and `/contact` email card rendering at `640px`, `768px`, and `1023px` were **not visually verified** here and still require live Chrome DevTools QA.

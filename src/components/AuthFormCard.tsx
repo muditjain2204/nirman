@@ -297,7 +297,7 @@ export function AuthFormCard({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Aarav Sharma"
-                        className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-base sm:text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
                       />
                     </div>
 
@@ -315,7 +315,7 @@ export function AuthFormCard({
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="Kanak Fine Jewels (Optional)"
-                        className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-base sm:text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
                       />
                     </div>
                   </>
@@ -336,7 +336,7 @@ export function AuthFormCard({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 text-base sm:text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
                   />
                 </div>
 
@@ -357,7 +357,7 @@ export function AuthFormCard({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 pr-11 text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#130c08] px-4 py-3 pr-11 text-base sm:text-sm text-[#f7f5f0] placeholder:text-[#a69f96]/50 focus:border-[#ff633e] focus:outline-none"
                     />
                     <button
                       type="button"
