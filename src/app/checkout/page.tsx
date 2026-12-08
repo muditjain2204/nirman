@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -6,11 +5,14 @@ import { RazorpayCheckoutCard } from "@/components/RazorpayCheckoutCard";
 import { SectionPill } from "@/components/SectionPill";
 import { siteConfig } from "@/config/site";
 import { auth } from "@/lib/auth";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pay Online via Razorpay",
+export const metadata = buildPageMetadata({
+  title: "Book & Pay Online",
   description: `Book your website or social campaign package securely online with Razorpay for ${siteConfig.name}.`,
-};
+  path: "/checkout",
+  noIndex: true,
+});
 
 export const dynamic = "force-dynamic";
 

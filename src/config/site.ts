@@ -10,18 +10,14 @@ export const siteConfig = {
   domain: "nirmanstudio.app",
   tagline: "We Build. You Grow.",
   description:
-    "Nirman Studio is an independent digital creative agency designing and developing high-converting business websites, landing pages, website redesigns, and social media brand systems.",
+    "Nirman Studio builds high-converting business websites, bespoke landing pages, e-commerce stores & social brand systems for growing brands in India.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nirmanstudio.app",
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "agency@nirmanstudio.app",
     whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919461168417").replace(/\D/g, ""),
     whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+91 94611 68417",
-    location: process.env.NEXT_PUBLIC_STUDIO_LOCATION || "India · Serving Global Clients",
-  },
-  socials: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/nirmanstudio",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://facebook.com/nirmanstudio",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://linkedin.com/company/nirmanstudio",
+    location:
+      process.env.NEXT_PUBLIC_STUDIO_LOCATION || "India · Serving Global Clients",
   },
   navItems: [
     { label: "Home", href: "/" },

@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink, Layers3 } from "lu
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
 import { getProjectBySlug, getRelatedProjects, PROJECTS } from "@/data/projects";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { WORK_SEO_MAP } from "@/lib/seo-pages";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -19,13 +21,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
-  return {
-    title: `${project.title} — ${project.badgeLabel}`,
-    description: project.tagline,
-    openGraph: {
-      images: [project.heroImage],
-    },
-  };
+  const seo = WORK_SEO_MAP[slug];
+
+  return buildPageMetadata({
+    title: seo?.title || `${project.title} — ${project.badgeLabel}`,
+    description: seo?.description || project.tagline,
+    path: `/work/${project.slug}`,
+    image: project.heroImage,
+    imageAlt: `${project.title} — ${project.badgeLabel} website preview`,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -37,10 +41,20 @@ export default async function ProjectDetailPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const seo = WORK_SEO_MAP[project.slug];
   const related = getRelatedProjects(project.slug, 2);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Our Work", path: "/work" },
+    { name: project.title, path: `/work/${project.slug}` },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="editorial-grid-lines border-b border-white/10 bg-[#130c08] py-8 text-[#f7f5f0] lg:py-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -148,7 +162,7 @@ export default async function ProjectDetailPage({
                 >
                   <Image
                     src={project.heroImage}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.badgeLabel} website preview`}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 58vw"
@@ -270,6 +284,15 @@ export default async function ProjectDetailPage({
                     <span>Start a Similar Project</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
+                  {seo?.relatedServiceSlug && seo?.relatedServiceLabel ? (
+                    <Link
+                      href={`/services/${seo.relatedServiceSlug}`}
+                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 font-mono text-xs text-[#171717]/80 underline decoration-[#f24e1e]/60 underline-offset-4 hover:text-[#f24e1e]"
+                    >
+                      <span>Explore {seo.relatedServiceLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </div>

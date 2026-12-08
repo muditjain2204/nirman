@@ -124,6 +124,15 @@ export function AgencyAndWhySection() {
                   Every decision—from layout hierarchy to code ownership—is designed to
                   serve your business longevity rather than short-term shortcuts.
                 </p>
+                <div className="mt-5">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#171717] underline decoration-[#f24e1e]/70 underline-offset-4 transition-colors hover:text-[#f24e1e]"
+                  >
+                    <span>Read About Nirman Studio &amp; Our Workflow</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#f24e1e]" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
 

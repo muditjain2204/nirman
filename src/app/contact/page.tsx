@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { SectionPill } from "@/components/SectionPill";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Start a website, redesign, or social media project with ${siteConfig.name}. Submit an enquiry or chat directly on WhatsApp.`,
-};
+export const metadata = buildPageMetadata({
+  title: "Contact & Request a Website Quote",
+  description:
+    "Start a business website, landing page, redesign, or Instagram reel retainer with Nirman Studio. Get a clear scope, timeline & quote via WhatsApp or form.",
+  path: "/contact",
+});
 
 export default async function ContactPage({
   searchParams,
@@ -15,16 +17,24 @@ export default async function ContactPage({
   searchParams: Promise<{ service?: string; package?: string; ref?: string }>;
 }) {
   const { service, package: pkg, ref } = await searchParams;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="editorial-grid-lines border-b border-white/10 bg-[#130c08] py-7 text-[#f7f5f0] lg:py-9">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <SectionPill label="Contact Nirman Studio" tone="dark" />
           <div className="mt-3 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h1 className="text-2xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-3xl lg:text-[2.6rem]">
-                Let&apos;s plan your next{" "}
+                Let&apos;s scope and plan your next{" "}
                 <span className="text-[#ff633e]">digital milestone.</span>
               </h1>
             </div>

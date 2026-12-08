@@ -11,13 +11,13 @@
 
 | Category | Count | Indexable Target | Currently in `sitemap.xml` |
 | --- | ---: | --- | --- |
-| Static Public Marketing Pages | 6 (`/`, `/services`, `/work`, `/about`, `/contact`, `/privacy-policy`, `/terms` = 7; 5 core marketing + 2 legal) | Yes | Yes (7) |
+| Static Public Marketing & Legal Pages | 7 (`/`, `/services`, `/work`, `/about`, `/contact`, `/privacy-policy`, `/terms` — 5 core marketing + 2 legal) | Yes | Yes (7) |
 | Dynamic Service Detail Pages (`/services/[slug]`) | 6 | Yes | Yes (6) |
 | Dynamic Pricing Package Pages (`/pricing/[slug]`) | 4 | Yes | Yes (4) |
 | Dynamic Portfolio Case Pages (`/work/[slug]`) | 9 | Yes | Yes (9) |
 | Transactional Checkout Page (`/checkout`) | 1 | **No (should be `noindex`)** | **Yes (1 — issue)** |
-| Auth & Private Client Portal (`/sign-in`, `/sign-up`, `/portal`) | 3 | **No (`noindex` / `disallow`)** | No |
-| API Route Handlers (`/api/*`) | 6 | No (`Disallow: /api/`) | No |
+| Auth & Private Client Portal (`/sign-in`, `/sign-up`, `/portal`) | 3 | **No (`noindex` — keep `/sign-in`, `/sign-up` crawlable so crawlers process `noindex`)** | No |
+| API Route Handlers (`/api/*`) | 7 | No (`Disallow: /api/`) | No |
 | System / Metadata Routes (`/robots.txt`, `/sitemap.xml`, 404) | 3 | System | N/A |
 
 **Total App Router Public + Dynamic URLs:** 27 URLs currently listed in `https://nirmanstudio.app/sitemap.xml` (26 legitimate indexable public pages + 1 transactional `/checkout` page that should be excluded).
@@ -92,10 +92,10 @@ Populated via `generateStaticParams()` from `PROJECTS` (`src/data/projects.ts`):
 
 | URL | Source File | Purpose | Live Response | Current Indexability | Recommended Action |
 | --- | --- | --- | --- | --- | --- |
-| `https://nirmanstudio.app/checkout` | `src/app/checkout/page.tsx` | Razorpay payment initiation | `200 OK` (`ƒ` Dynamic) | `index, follow` + in `sitemap.xml` | Remove from `sitemap.xml`; add `robots: { index: false, follow: false }` |
-| `https://nirmanstudio.app/sign-in` | `src/app/sign-in/page.tsx` | Client/Admin login | `200 OK` (`ƒ` Dynamic) | `index, follow` | Add `robots: { index: false, follow: false }` |
-| `https://nirmanstudio.app/sign-up` | `src/app/sign-up/page.tsx` | Client registration | `200 OK` (`ƒ` Dynamic) | `index, follow` | Add `robots: { index: false, follow: false }` |
-| `https://nirmanstudio.app/portal` | `src/app/portal/page.tsx` + `src/proxy.ts` | Authenticated client/admin workspace | `307` -> `/sign-in?redirect=%2Fportal` | Blocked by redirect; not in `robots.txt` | Add `robots: { index: false, follow: false }`; disallow `/portal/` in `robots.ts` |
+| `https://nirmanstudio.app/checkout` | `src/app/checkout/page.tsx` | Razorpay payment initiation | `200 OK` (`ƒ` Dynamic) | `index, follow` + in `sitemap.xml` | Remove from `sitemap.xml`; add `robots: { index: false, follow: false }`; keep crawlable in `robots.txt` so crawlers process `noindex` |
+| `https://nirmanstudio.app/sign-in` | `src/app/sign-in/page.tsx` | Client/Admin login | `200 OK` (`ƒ` Dynamic) | `index, follow` | Add `robots: { index: false, follow: false }`; keep crawlable in `robots.txt` so crawlers process `noindex` |
+| `https://nirmanstudio.app/sign-up` | `src/app/sign-up/page.tsx` | Client registration | `200 OK` (`ƒ` Dynamic) | `index, follow` | Add `robots: { index: false, follow: false }`; keep crawlable in `robots.txt` so crawlers process `noindex` |
+| `https://nirmanstudio.app/portal` | `src/app/portal/page.tsx` + `src/proxy.ts` | Authenticated client/admin workspace | `307` -> `/sign-in?redirect=%2Fportal` | Redirects to `/sign-in`; not in `robots.txt` | Add `robots: { index: false, follow: false }`; disallow `/portal/` in `robots.ts` |
 
 ---
 

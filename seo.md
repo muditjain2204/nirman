@@ -532,3 +532,60 @@ After approval, proceed to Phase 1.
 Work carefully, systematically and professionally.
 
 The ultimate objective is to build a technically sound, search-friendly website that can attract qualified organic enquiries for Nirman Studio.
+
+
+
+
+Phase 2 workflow
+1. HTML structure
+- One clear H1 per page.
+- Correct H1 → H2 → H3 hierarchy.
+- Semantic HTML (main, header, nav, section, footer).
+- Important content visible in rendered HTML.
+2. Metadata
+- Unique title and meta description for every indexable page.
+- Correct canonical URL.
+- Correct Open Graph and Twitter metadata.
+- No homepage metadata accidentally inherited by subpages.
+3. JSON-LD structured data
+- Validate Organization, WebSite, Service and BreadcrumbList where appropriate.
+- Ensure every property is accurate and supported by the actual website.
+- No fabricated address, reviews, ratings or business information.
+4. Internal linking
+- Connect service pages, pricing pages, work samples and contact/enquiry pages.
+- Use meaningful anchor text.
+- Avoid orphan pages.
+5. Indexing
+- Correct sitemap entries.
+- noindex for checkout, sign-in and sign-up pages.
+- Keep canonical URLs consistent.
+
+The Phase 2 SEO verification process is currently running. Do not make any source-code changes until the verification is complete.
+
+After verification, prepare a detailed report covering:
+
+1. HTML structure and heading hierarchy for every important public page.
+2. Metadata validation: title, description, canonical, Open Graph and Twitter tags.
+3. JSON-LD validation: schema types, required properties, errors, warnings and unsupported claims.
+4. Internal linking and orphan-page issues.
+5. Indexing directives, sitemap and robots.txt consistency.
+6. Server-rendered HTML checks for important SEO content.
+7. Page-by-page issues, classified as Critical, High, Medium or Low.
+
+For every issue, include:
+- Exact URL or file path.
+- Current implementation.
+- What is wrong.
+- Recommended correction.
+- Whether the correction requires source-code changes.
+
+Important constraints:
+- Do not invent business information.
+- Do not add a fake Kota office address or reviews.
+- Do not remove existing animations or redesign the website.
+- Do not make unrelated performance changes.
+- Do not implement changes yet.
+
+Create the report at `docs/seo/PHASE-2-VERIFICATION.md`.
+
+Wait for my approval before modifying application source code.

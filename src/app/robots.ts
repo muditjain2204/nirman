@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      // Keep /checkout, /sign-in, and /sign-up crawlable so search engines
+      // read and process their meta `noindex` directives rather than keeping
+      // URL-only results indexed.
+      disallow: ["/api/", "/portal/"],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   };
