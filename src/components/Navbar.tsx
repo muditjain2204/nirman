@@ -266,16 +266,18 @@ export function Navbar() {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="-my-1 flex items-center gap-0 lg:hidden">
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("whatsapp_click", { label: "mobile_header" })}
             aria-label="WhatsApp"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#ff633e]"
+            className="flex h-11 w-11 items-center justify-center text-[#ff633e]"
           >
-            <MessageCircle className="h-4 w-4" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
+              <MessageCircle className="h-4 w-4" />
+            </span>
           </a>
 
           <button
@@ -283,9 +285,11 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f7f5f0]"
+            className="flex h-11 w-11 items-center justify-center text-[#f7f5f0]"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </span>
           </button>
         </div>
       </div>

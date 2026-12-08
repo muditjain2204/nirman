@@ -217,37 +217,33 @@ function drawPropagatingRibbon(
 }
 
 export function ElectricHeroWaves() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current ?? canvas?.parentElement ?? null;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const heroEl =
+      container.parentElement?.querySelector<HTMLElement>('[aria-label="Hero"]') ?? null;
 
     let width = 0;
     let height = 0;
     let heroHeight = 0;
-    let dpr = 1;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = 0;
     let lastTimestamp = 0;
     let elapsedSec = 0;
-
-    const updateSize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      width = parent.clientWidth;
-      height = parent.clientHeight;
-      const heroEl = parent.parentElement?.querySelector<HTMLElement>('[aria-label="Hero"]');
-      heroHeight = heroEl && heroEl.clientHeight > 0 ? heroEl.clientHeight : height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-    };
+    let isVisible = true;
+    let hasSized = false;
 
     const renderFrame = (timeSec: number) => {
       if (width <= 0 || height <= 0) return;
+      const effectiveHeroHeight = heroHeight > 0 ? heroHeight : height;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
@@ -255,7 +251,7 @@ export function ElectricHeroWaves() {
         ctx,
         TOP_RIGHT_CONFIG,
         width,
-        heroHeight,
+        effectiveHeroHeight,
         timeSec,
         Boolean(shouldReduceMotion)
       );
@@ -263,52 +259,125 @@ export function ElectricHeroWaves() {
         ctx,
         BOTTOM_LEFT_CONFIG,
         width,
-        heroHeight,
+        effectiveHeroHeight,
         timeSec,
         Boolean(shouldReduceMotion)
       );
     };
 
-    updateSize();
-    renderFrame(0);
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateSize();
-      renderFrame(elapsedSec);
-    });
-    if (canvas.parentElement) {
-      resizeObserver.observe(canvas.parentElement);
-    }
-
-    if (shouldReduceMotion) {
-      return () => {
-        resizeObserver.disconnect();
-      };
-    }
+    const stopLoop = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTimestamp = 0;
+    };
 
     const loop = (timestamp: number) => {
-      if (!document.hidden) {
-        if (lastTimestamp === 0) lastTimestamp = timestamp;
-        const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
-        lastTimestamp = timestamp;
-        elapsedSec += dt;
-        renderFrame(elapsedSec);
-      } else {
-        lastTimestamp = timestamp;
+      if (!isVisible || document.hidden || shouldReduceMotion) {
+        rafId = 0;
+        lastTimestamp = 0;
+        return;
       }
+      if (lastTimestamp === 0) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+      elapsedSec += dt;
+      renderFrame(elapsedSec);
       rafId = window.requestAnimationFrame(loop);
     };
 
-    rafId = window.requestAnimationFrame(loop);
+    const startLoop = () => {
+      if (shouldReduceMotion || rafId !== 0 || !isVisible || document.hidden) return;
+      lastTimestamp = 0;
+      rafId = window.requestAnimationFrame(loop);
+    };
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      let sizeChanged = false;
+      let heroChanged = false;
+
+      for (const entry of entries) {
+        if (entry.target === container) {
+          const nextWidth = entry.contentRect.width;
+          const nextHeight = entry.contentRect.height;
+          if (nextWidth !== width || nextHeight !== height) {
+            width = nextWidth;
+            height = nextHeight;
+            sizeChanged = true;
+          }
+        } else if (entry.target === heroEl) {
+          const nextHeroHeight = entry.contentRect.height;
+          if (nextHeroHeight !== heroHeight) {
+            heroHeight = nextHeroHeight;
+            heroChanged = true;
+          }
+        }
+      }
+
+      if (sizeChanged && width > 0 && height > 0) {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetWidth = Math.max(1, Math.floor(width * dpr));
+        const targetHeight = Math.max(1, Math.floor(height * dpr));
+        if (canvas.width !== targetWidth) canvas.width = targetWidth;
+        if (canvas.height !== targetHeight) canvas.height = targetHeight;
+        hasSized = true;
+      }
+
+      if (hasSized && (sizeChanged || heroChanged)) {
+        renderFrame(shouldReduceMotion ? 0 : elapsedSec);
+      }
+    });
+
+    resizeObserver.observe(container);
+    if (heroEl) {
+      resizeObserver.observe(heroEl);
+    }
+
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      isVisible = entry.isIntersecting;
+      if (isVisible && !document.hidden) {
+        if (hasSized) {
+          renderFrame(shouldReduceMotion ? 0 : elapsedSec);
+        }
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    });
+
+    intersectionObserver.observe(container);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (isVisible) {
+        if (hasSized) {
+          renderFrame(shouldReduceMotion ? 0 : elapsedSec);
+        }
+        startLoop();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    if (!shouldReduceMotion && !document.hidden) {
+      startLoop();
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      intersectionObserver.disconnect();
       resizeObserver.disconnect();
     };
   }, [shouldReduceMotion]);
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >

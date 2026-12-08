@@ -310,7 +310,7 @@ export function RazorpayCheckoutCard({
                 setPaymentMode("booking");
               }
             }}
-            className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm font-medium text-[#111111] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-base sm:text-sm font-medium text-[#111111] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
           >
             {RAZORPAY_CHECKOUT_PLANS.map((plan) => (
               <option key={plan.slug} value={plan.slug}>
@@ -410,7 +410,7 @@ export function RazorpayCheckoutCard({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Aarav Sharma"
-              className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-base sm:text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -428,7 +428,7 @@ export function RazorpayCheckoutCard({
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="you@company.com"
-              className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-base sm:text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -446,7 +446,7 @@ export function RazorpayCheckoutCard({
             value={customerWhatsapp}
             onChange={(e) => setCustomerWhatsapp(e.target.value)}
             placeholder="+91 98XXX XXXXX"
-            className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#171717]/15 bg-[#faf9f6] px-4 py-2.5 text-base sm:text-sm text-[#111111] placeholder:text-[#78716c] transition-colors focus:border-[#32AFFF] focus:bg-white focus:outline-none"
           />
         </div>
 

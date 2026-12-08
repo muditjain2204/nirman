@@ -185,7 +185,7 @@ export function PortfolioSection() {
               </div>
 
               {/* Card Footer CTAs: Live URL + Case Breakdown */}
-              <div className="flex items-center justify-between gap-3 border-t border-[#171717]/10 px-6 py-4">
+              <div className="flex items-center justify-between gap-3 border-t border-[#171717]/10 px-6 py-2">
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -193,7 +193,7 @@ export function PortfolioSection() {
                   onClick={() =>
                     trackEvent("project_live_visit", { label: project.title })
                   }
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#171717] transition-colors hover:text-[#f24e1e]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 font-mono text-xs font-semibold text-[#171717] transition-colors hover:text-[#f24e1e] sm:min-h-0"
                 >
                   <span>Visit Live Site</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function PortfolioSection() {
                 <Link
                   href={`/work/${project.slug}`}
                   onClick={() => trackEvent("project_view", { label: project.title })}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#f24e1e] uppercase transition-colors hover:text-[#171717]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-semibold tracking-wide text-[#f24e1e] uppercase transition-colors hover:text-[#171717] sm:min-h-0"
                 >
                   <span>View Project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

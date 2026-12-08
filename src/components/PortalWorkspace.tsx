@@ -335,7 +335,7 @@ export function PortalWorkspace({
                                 ? "Send an updated reply..."
                                 : "Thanks for reaching out! We reviewed your brief and..."
                             }
-                            className="mt-2 w-full rounded-lg border border-white/15 bg-[#1a110c] px-3 py-2 text-xs text-[#f7f5f0] placeholder:text-[#a69f96]/55 focus:border-[#ff633e] focus:outline-none"
+                            className="mt-2 w-full rounded-lg border border-white/15 bg-[#1a110c] px-3 py-2 text-base sm:text-xs text-[#f7f5f0] placeholder:text-[#a69f96]/55 focus:border-[#ff633e] focus:outline-none"
                           />
                           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] text-emerald-300">
@@ -409,7 +409,7 @@ export function PortalWorkspace({
                                 e.target.value as EnquiryStatus
                               )
                             }
-                            className="rounded-full border border-white/15 bg-[#130c08] px-3 py-1 font-mono text-[11px] text-[#f7f5f0] focus:border-[#ff633e] focus:outline-none disabled:opacity-50"
+                            className="rounded-full border border-white/15 bg-[#130c08] px-3 py-1 font-mono text-base sm:text-[11px] text-[#f7f5f0] focus:border-[#ff633e] focus:outline-none disabled:opacity-50"
                           >
                             <option value="new">Delivered</option>
                             <option value="in_review">Seen by Owner</option>
