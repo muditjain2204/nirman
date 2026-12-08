@@ -36,6 +36,26 @@ const SERVICE_OPTIONS = [
   "Agency White-Label Partnership",
 ];
 
+const PACKAGE_SERVICE_FALLBACK: Record<string, string> = {
+  "Starter Website": "Landing Page Design & Development",
+  "Business Website": "Business Website Development",
+  "Custom Build": "Business Website Development",
+  "3-Month Growth Offer": "Multiple Services (Web + Social)",
+};
+
+function resolveInitialService(
+  initialService?: string,
+  initialPackage?: string
+): string {
+  if (initialService && SERVICE_OPTIONS.includes(initialService)) {
+    return initialService;
+  }
+  if (initialPackage && PACKAGE_SERVICE_FALLBACK[initialPackage]) {
+    return PACKAGE_SERVICE_FALLBACK[initialPackage];
+  }
+  return "";
+}
+
 interface FormValues {
   fullName: string;
   businessName: string;
@@ -79,10 +99,7 @@ export function EnquiryForm({
 }: EnquiryFormProps) {
   const [values, setValues] = useState<FormValues>(() => ({
     ...INITIAL_VALUES,
-    requiredService:
-      initialService && SERVICE_OPTIONS.includes(initialService)
-        ? initialService
-        : "",
+    requiredService: resolveInitialService(initialService, initialPackage),
     projectDescription: initialPackage
       ? `Interested in the ${initialPackage} package. Here are a few details about our business:`
       : "",

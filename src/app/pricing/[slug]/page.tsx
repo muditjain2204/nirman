@@ -24,6 +24,13 @@ import {
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { PRICING_SEO_MAP } from "@/lib/seo-pages";
 
+const PACKAGE_CONTACT_SERVICE_MAP: Record<string, string> = {
+  "starter-website": "Landing Page Design & Development",
+  "business-website": "Business Website Development",
+  "custom-digital-experience": "Business Website Development",
+  "growth-3-month-extension": "Multiple Services (Web + Social)",
+};
+
 export function generateStaticParams() {
   return PRICING_PACKAGES.map((pkg) => ({ slug: pkg.slug }));
 }
@@ -150,7 +157,12 @@ export default async function PricingDetailPage({
                   <span>Pay Online (Razorpay)</span>
                 </Link>
                 <Link
-                  href={`/contact?service=${encodeURIComponent(pkg.name)}`}
+                  href={(() => {
+                    const mappedService = PACKAGE_CONTACT_SERVICE_MAP[pkg.slug];
+                    return mappedService
+                      ? `/contact?package=${encodeURIComponent(pkg.name)}&service=${encodeURIComponent(mappedService)}`
+                      : `/contact?package=${encodeURIComponent(pkg.name)}`;
+                  })()}
                   className="btn-electric-hover inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#130c08] px-5 py-3 text-sm font-semibold text-[#f7f5f0]"
                 >
                   <span>{pkg.ctaLabel}</span>
