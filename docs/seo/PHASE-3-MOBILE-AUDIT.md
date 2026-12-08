@@ -2,93 +2,120 @@
 
 - **Audit Date:** 2026-12-08
 - **Target Website:** `https://nirmanstudio.app`
-- **Representative Routes Inspected:** `/`, `/services`, `/services/business-website-development`, `/services/landing-page-development`, `/pricing/starter-website`, `/work`, `/contact`
-- **Method & Testing Limitation:** Audited directly via responsive Tailwind/CSS source inspection across all page & shared components (`Navbar`, `HeroSection`, `StudioPreviewSection`, `TaperedProjectTrack`, `PortfolioSection`, `ServicesBentoSection`, `ProcessAndIndustriesSection`, `PricingSection`, `TestimonialsAndFaqSection`, `EnquiryForm`, `Footer`, `globals.css`) + HTML attribute checks. Live visual Chrome viewport screenshots / automated Lighthouse mobile tap audits were **unavailable** in this environment (see `PHASE-3-PERFORMANCE-AUDIT.md` Section 1).
+- **Representative Routes Inspected:** `/`, `/services`, `/services/business-website-development`, `/services/landing-page-development`, `/pricing/starter-website`, `/work`, `/contact` *(plus form components used on `/checkout`, `/sign-in`, `/sign-up`, and `/portal`)*
+- **Method & Testing Limitation (IMPORTANT):** **This audit is a source-code and markup inspection, NOT a completed visual browser test.** Live mobile viewport screenshots, rendered bounding-box measurements, and automated tap/overflow checks in a real browser were **unavailable** in this environment (see [PHASE-3-PERFORMANCE-AUDIT.md](file:///home/mudit/nirman/docs/seo/PHASE-3-PERFORMANCE-AUDIT.md) Section 1). Consequently, **all mobile overflow, spacing, and responsiveness conclusions below are provisional until verified at real mobile and tablet viewports** (`360px`, `375px`, `390px`, `640px`, `768px`, `1023px`).
 
 ---
 
-## 1. Mobile Usability Checklist Across Core Areas
+## 1. Accessibility Requirements vs. Usability Recommendations
 
-| Area | Status | Observed Implementation Details |
+To distinguish compliance obligations from practical UX ergonomics:
+- **Accessibility Requirements (WCAG 2.2 Level A / AA):**
+  - Proper semantic roles, accessible labels (`aria-label`, `aria-expanded`), error alerts (`role="alert"`), readable color contrast, non-clipped pinch/zoom, and **WCAG 2.2 SC 2.5.8 Target Size (Minimum): `24x24 CSS px`** (or adequate spacing so targets do not overlap).
+  - By inspection, the site already meets several baseline accessibility structures (`aria-expanded` on mobile menu/services toggle, `role="alert"` on form errors, `36x36 px` mobile header controls with `gap-2` spacing exceeding `24x24 px`). Live automated contrast and focus-ring verification in a rendered browser remains **Pending Browser Verification**.
+- **General Usability & Platform Ergonomics Recommendations:**
+  - **`>= 16px` Computed Font Size on Form Controls (`text-base sm:text-sm`):** Usability/platform fix to stop iOS Safari from auto-zooming the viewport when tapping inputs `< 16px`.
+  - **`>= 44x44 px` Touch Hit Areas on Important Navigation Controls:** Mobile thumb-comfort target (WCAG 2.2 AAA SC 2.5.5) while keeping `36x36 px` visual icon circles unchanged.
+  - **Comfortable Vertical Padding on Interactive Inline Cross-Links:** Prevents accidental mis-taps on tightly stacked interactive text links. (Decorative micro-labels do not require touch sizing.)
+
+---
+
+## 2. Mobile Usability Checklist Across Core Areas (Source Inspection)
+
+| Area | Status | Evidence & Provisional Observations |
 | --- | --- | --- |
-| **1. Horizontal Overflow** | **Pass (with minor CSS watchpoint)** | `globals.css:38` applies `overflow-x: clip;` on `body`, preventing horizontal page scrolling across all routes. All grids collapse cleanly to `grid-cols-1` below `sm:`/`md:`. **Watchpoint:** `StudioPreviewSection.tsx:208` uses `w-[104%] -translate-x-[2%]` for the 3D laptop keyboard deck, and `TaperedProjectTrack.tsx` uses a wide `width: max-content` horizontal marquee — both are safely clipped (`overflow-x: clip` / `overflow-hidden`). |
-| **2. Navigation & Menu Usability** | **Good (1 tap-target improvement needed)** | `Navbar.tsx:269-398` switches cleanly below `lg` (`1024px`) to a mobile header containing brand link, direct WhatsApp shortcut, and hamburger toggle (`aria-expanded`, `aria-label`, Escape close, expandable Services accordion, full-width CTAs). However, both mobile icon buttons (`WhatsApp` & `Menu`) are `h-9 w-9` (`36x36 px`), below `44x44 px` recommended tap targets. |
-| **3. Text Readability** | **Pass (minor small-label watchpoint)** | Base copy uses `14px`–`18px` (`text-sm` / `text-base`) with high dark/ivory contrast. Several mono badges, section indices, table headers, and form labels use `10px`–`11px` (`text-[10px]`, `text-[11px]`), and decorative phone UI in `StudioPreviewSection.tsx` uses `9px`. Interactive micro-labels/links using `10px–11px` (e.g., `PortfolioSection` `Visit Live Site` `11px`, `ServiceDetail` sidebar `11px`) are smaller than standard `12px–14px` mobile body links. |
-| **4. Button & Tap Target Sizes** | **Needs Minor Improvement** | Primary pill CTAs (`py-3` / `py-3.5 px-6`) exceed `44px` height comfortably. However, multiple secondary controls fall under `40–44px` height on touch screens: `Navbar` mobile icons (`36x36px`), `FAQ` toggle circle (`h-8 w-8` = `32px`, though wrapped in full-width `py-5` `<button>`!), `TaperedProjectTrack` `285px` card links (large box), and inline sidebar text links (`font-mono text-[11px]` with no vertical padding on `/services/[slug]`, `/pricing/[slug]`, `/work/[slug]`). |
-| **5. Image & Section Responsiveness** | **Pass** | All `next/image` components use `fill` inside responsive `aspect-[16/10]` / `aspect-[16/9]` containers with accurate `sizes` breakpoints (`(max-width: 768px) 100vw, ...`). Service showcase grids, 4-step process cards, 8 industry cards, and pricing comparison rows (`PricingDetailPage` stacks labels neatly with `lg:hidden` prefixes!) adapt cleanly to `grid-cols-1`. |
-| **6. Forms & Enquiry Flow (`/contact`, `EnquiryForm`)** | **High Attention (iOS Zoom Risk + Dynamic TTFB)** | `EnquiryForm` stacks cleanly on mobile (`grid-cols-1`), supports live WhatsApp fallback and Reference ID tracking without login, and sets clear labels & `role="alert"` errors. **Two mobile issues:** (a) All `<input>`, `<select>`, and `<textarea>` elements use `text-sm` (`14px`) or `text-xs` (`12px` on Reference ID lookup) — **causing automatic page zoom on iOS Safari when tapped** (`16px` `text-base` prevents this); (b) `/contact` has dynamic SSR (`1105ms` TTFB `MISS`). |
-| **7. Hero Section Height & Content Visibility** | **Pass Structurally / Hydration Paint Delay** | `HeroSection.tsx:30` sets `min-h-[calc(100svh-72px)]`, using `svh` properly so mobile browser URL bars do not clip the hero CTA above the fold. **However**, initial `opacity: 0` Framer Motion wrapper hides H1 + CTAs until JS hydrates. |
-| **8. Mobile Loading Experience** | **Needs Optimization (Baseline Score `83`)** | On `/` (`229 KB` HTML + `13` scripts + `90 KB` CSS + `ElectricHeroWaves` `rAF` canvas + `15` client components), low/mid-tier mobile CPUs experience heavy hydration work (`6.2s` main-thread baseline, `20` long tasks). `/work` also embeds `27` lazy image DOM nodes and `TaperedProjectTrack` continuously animates a `3D rotateX(15deg)` marquee even on mobile viewports. |
+| **1. Horizontal Overflow** | **Provisional Pass (Needs Viewport Test)** | Source CSS in `src/app/globals.css:38` sets `overflow-x: clip` on `body`, and grids default to `grid-cols-1`. Watchpoints: `StudioPreviewSection.tsx:208` uses `w-[104%] -translate-x-[2%]` inside `src/app/page.tsx:16` (`overflow-hidden`), and `TaperedProjectTrack.tsx` uses a wide `max-content` marquee inside `overflow-x-clip`. **Provisional until verified in real mobile viewports.** |
+| **2. Navigation & Menu Usability** | **Good Structure; Hit-Area Improvement Recommended** | `Navbar.tsx:269-398` adapts cleanly below `lg` (`1024px`) with brand link, direct WhatsApp shortcut, mobile menu drawer (`aria-expanded`, `aria-label`, services accordion, full-width CTAs). Both header icon buttons (`WhatsApp`, `Menu`) measure `h-9 w-9` (`36x36 px`), meeting `24px` AA minimum but falling short of `44x44 px` thumb-comfort guidelines. |
+| **3. Text Readability & Micro-Labels** | **Provisional Pass on Body Copy** | Body text uses `14px`–`18px` (`text-sm` / `text-base`). Decorative mono badges, category pills, index labels, and the stylized phone mockup in `StudioPreviewSection.tsx` use `9px`–`11px` intentionally as visual accents. **Policy:** No size changes are recommended for decorative micro-labels—only interactive links and form controls are flagged below. |
+| **4. Button & Interactive Target Sizes** | **Needs Targeted Ergonomic Improvement** | Primary pill CTAs (`py-3` / `py-3.5 px-6`) exceed `44px` height by inspection. However: (a) mobile header WhatsApp & Menu buttons (`Navbar.tsx:276, 286`) are `36x36 px`; (b) several interactive text cross-links (`services/[slug]/page.tsx:100-112` `text-[11px]`, `PortfolioSection.tsx:196` `text-[11px]`, `work/[slug]/page.tsx:146` `text-[11px]`) lack vertical touch padding (`py-1.5`). |
+| **5. Image & Section Responsiveness** | **Provisional Pass (Needs Viewport Test)** | Images use `next/image` `fill` inside `aspect-[16/10]` / `aspect-[16/9]` containers with responsive `sizes`; Pricing comparison and Industry cards collapse cleanly to single columns in Tailwind source. **Provisional until verified in rendered mobile & tablet viewports.** |
+| **6. Forms & Input Types (All Forms Inspected)** | **High Usability Attention (iOS Safari Zoom Risk)** | Inspected **all 4 form components** (`EnquiryForm.tsx`, `RazorpayCheckoutCard.tsx`, `AuthFormCard.tsx`, `PortalWorkspace.tsx`). **Every `<input>`, `<select>`, and `<textarea>` currently uses `text-sm` (`14px`), `text-xs` (`12px`), or `text-[11px]` (`11px`)** — all below iOS Safari's `16px` no-zoom threshold. |
+| **7. Hero Section Height & Visibility** | **Provisional Structural Pass / Hydration Question** | `HeroSection.tsx:30` sets `min-h-[calc(100svh-72px)]` (`svh` helps prevent mobile URL-bar CTA clipping—**provisional until verified visually**). Initial copy starts at `opacity: 0` pending JS (`PERF-H2`, separate owner approval required). |
+| **8. Mobile Loading Experience** | **Pending Fresh Verification (Historical Perf `83`)** | Historical `seo.md` Lighthouse data noted Mobile `83` (`6.2s` main-thread work, `20` long tasks); `ElectricHeroWaves.tsx` runs an unpaused canvas loop and `/contact` opts out of static edge caching (`P1`, `P2`). |
 
 ---
 
-## 2. Classified Mobile Usability Findings
+## 3. All Forms & Input Controls Inspected (`src/components/`)
+
+Complete grep across `src/` verified four components rendering `<input>`, `<select>`, or `<textarea>`:
+
+1. **`src/components/EnquiryForm.tsx` (`/contact` & reusable enquiry block):**
+   - `inputBase` (`line 297`): Applies **`text-sm` (`14px`)** to `<input>` (`text`, `tel`, `email`, `url`, `date` across lines `483, 530, 555, 582, 607, 742`), `<select>` (`lines 634, 667, 704`), and `<textarea>` (`line 772`).
+   - Reference ID lookup `<input type="text">` (`line 378`): Applies **`text-xs` (`12px`)**.
+2. **`src/components/RazorpayCheckoutCard.tsx` (`/checkout`):**
+   - Package `<select id="rzp-package">` (`line 313`): **`text-sm` (`14px`)**.
+   - `<input id="rzp-name">` (`text`, `line 413`), `<input id="rzp-email">` (`email`, `line 431`), `<input id="rzp-whatsapp">` (`tel`, `line 449`): **`text-sm` (`14px`)**.
+3. **`src/components/AuthFormCard.tsx` (`/sign-in`, `/sign-up`):**
+   - `<input id="auth-name">` (`text`, `line 300`), `<input id="auth-company">` (`text`, `line 318`), `<input id="auth-email">` (`email`, `line 339`), `<input id="auth-password">` (`password`/`text`, `line 360`): **`text-sm` (`14px`)**.
+4. **`src/components/PortalWorkspace.tsx` (`/portal` authenticated admin controls):**
+   - Admin reply `<textarea>` (`line 338`): **`text-xs` (`12px`)**.
+   - Admin status `<select>` (`line 412`): **`text-[11px]` (`11px`)**.
+
+---
+
+## 4. Classified Mobile Findings
 
 ### Critical Issues
-*None detected.* (No horizontal page overflow on `body`, no desktop-only blocked navigation, and mobile `100svh` hero sizing works without clipping CTAs.)
+*None identified from source inspection; final clearance requires live mobile browser viewport verification.*
 
 ---
 
 ### High Severity Issues
 
-#### `MOB-H1`: Form Inputs Use `< 16px` Font Size (`14px` / `12px`), Triggering iOS Safari Auto-Zoom
-- **Affected Route/Component:** `/contact` & `/` enquiry/tracker (`src/components/EnquiryForm.tsx:297, 378`; also applies to `/checkout` `RazorpayCheckoutCard.tsx` and `/sign-in` / `/sign-up` `AuthFormCard.tsx`)
-- **Evidence / Measurement:** `EnquiryForm.tsx:297` defines `inputBase` with `text-sm` (`14px`), and line `378` (Reference ID lookup input) uses `text-xs` (`12px`).
-- **Root Cause:** iOS WebKit zooms the viewport whenever a user taps any text `<input>`, `<select>`, or `<textarea>` whose computed `font-size` is `< 16px`, leaving the mobile layout zoomed-in horizontally until manually pinched out.
-- **Recommended Fix:** Use `text-base sm:text-sm` (`16px` on mobile viewports, `14px` on `sm:` desktop if desired) on `<input>`, `<select>`, and `<textarea>` controls in `EnquiryForm.tsx` (and later `RazorpayCheckoutCard.tsx` / `AuthFormCard.tsx`).
-- **Expected Benefit:** Eliminates janky iOS auto-zoom during lead submission and tracking.
-- **Implementation Risk:** Very low (slight `2px` input text bump on `< 640px` screens).
-- **Animation / Visual Design Impact:** **None**.
+#### `MOB-H1`: Form Inputs Across All 4 Form Components Use `< 16px` Font Size (Usability / iOS Auto-Zoom)
+- **Affected Route/Component:** `/contact` (`EnquiryForm.tsx`), `/checkout` (`RazorpayCheckoutCard.tsx`), `/sign-in` & `/sign-up` (`AuthFormCard.tsx`), `/portal` (`PortalWorkspace.tsx`)
+- **Classification:** General Mobile Usability / Platform Ergonomics (not a WCAG failure, assuming pinch-zoom remains enabled).
+- **Evidence:** All inspected `<input>`, `<select>`, and `<textarea>` controls currently specify `text-sm` (`14px`), `text-xs` (`12px`), or `text-[11px]` (`11px`).
+- **Root Cause:** iOS Safari automatically zooms the viewport on focus whenever a form control's computed `font-size` is `< 16px`.
+- **Recommended Fix (`Approved` — `P3`):** Update mobile control font size to `text-base sm:text-sm` (`16px` below `640px`, keeping compact `14px` on larger viewports) across `EnquiryForm.tsx` (both `inputBase` and Reference ID lookup), `RazorpayCheckoutCard.tsx`, `AuthFormCard.tsx`, and mobile-accessible inputs in `PortalWorkspace.tsx`.
+- **Expected Benefit:** Prevents disorienting iOS viewport auto-zoom across all public and authenticated user flows.
+- **Implementation Risk:** Very low (requires checking single-line button alignment next to the Reference ID input in `EnquiryForm.tsx`).
+- **Animation / Visual Design Impact:** Minimal on mobile (`14px -> 16px` inside inputs only); unchanged on desktop (`>= 640px`).
 
-#### `MOB-H2`: Heavy Client JS & Continuous Canvas Painting on Mobile (`Baseline Perf 83` / `6.2s` Main Thread)
-- **Affected Route/Component:** `/` (`HeroSection.tsx`, `ElectricHeroWaves.tsx`, `MotionProvider.tsx`, `TaperedProjectTrack.tsx`) and `/work`
-- **Evidence / Measurement:** `15` `"use client"` components hydrate synchronously on `/`; `ElectricHeroWaves.tsx` runs continuous `rAF` multi-strand rendering; `TaperedProjectTrack.tsx` renders `18` marquee cards inside a `rotateX(15deg)` 3D CSS plane.
-- **Root Cause:** Mid-tier Android / mobile CPUs are `~4x` slower than desktop, magnifying `6.2s` main-thread work and `HeroSection` `opacity: 0` hydration delay.
-- **Recommended Fix:** Covered cleanly in `PHASE-3-OPTIMIZATION-PLAN.md` (`HeroSection` immediate paint + `ElectricHeroWaves` offscreen pause/mobile DPR cap + `LazyMotion` + Server/Client split) without removing animations.
-- **Expected Benefit:** Faster mobile load, smoother scrolling, and higher Mobile Performance score.
-- **Implementation Risk:** Low–Medium.
-- **Animation / Visual Design Impact:** Preserves all animations cleanly when visible.
+#### `MOB-H2`: Mobile Main-Thread Contention from Continuous Canvas Rendering (`Historical Baseline Perf 83`)
+- **Affected Route/Component:** `/` (`ElectricHeroWaves.tsx`), plus route-level SSR behavior on `/contact`
+- **Classification:** Mobile Loading Performance / Responsiveness (covered cleanly in [PHASE-3-OPTIMIZATION-PLAN.md](file:///home/mudit/nirman/docs/seo/PHASE-3-OPTIMIZATION-PLAN.md) `P1` & `P2`; `P5`–`P7` remain investigation or separate-approval items).
+- **Evidence:** Historical `seo.md` baseline reported Mobile Performance `83` and `6.2s` main-thread work; `ElectricHeroWaves.tsx` currently runs an unpaused `rAF` canvas loop when scrolled offscreen.
 
 ---
 
 ### Medium Severity Issues
 
-#### `MOB-M1`: Mobile Header Icon Tap Targets Measure `36x36 px` (Below `44x44 px` Guideline)
-- **Affected Route/Component:** Global mobile header (`src/components/Navbar.tsx:276, 286`)
-- **Evidence / Measurement:** Both the mobile WhatsApp quick link and mobile hamburger menu `<button>` specify `h-9 w-9` (`36px x 36px`), separated by `gap-2` (`8px`).
-- **Root Cause:** Styled compactly (`h-9 w-9`) without a `min-h-[44px] min-w-[44px]` touch area.
-- **Recommended Fix:** Increase mobile button box to `h-11 w-11` (`44px x 44px`, or keep `h-9 w-9` visual ring with `44px` hit padding) while preserving the single-row top bar height.
-- **Expected Benefit:** Prevents mis-taps between the WhatsApp icon and menu hamburger on small `360px–390px` screens.
-- **Implementation Risk:** Low.
-- **Animation / Visual Design Impact:** **None**.
+#### `MOB-M1`: Mobile Header Navigation Hit Targets Measure `36x36 px` (Ergonomic Enhancement Preserving Icon Size)
+- **Affected Route/Component:** Global mobile header (`src/components/Navbar.tsx:270-289`)
+- **Classification:** Mobile Touch Ergonomics (`WCAG 2.2 AA 24px` minimum already satisfied via `36x36 px` + `8px` gap; `44x44 px` recommended comfort zone).
+- **Evidence:** Mobile WhatsApp `<a>` (`line 276`) and Menu toggle `<button>` (`line 286`) use `h-9 w-9` (`36x36 px`).
+- **Recommended Fix (`Approved` — `P3`):** Expand the interactive clickable/tappable hit area of both navigation controls to `>= 44x44 px` (for example via an expanded hit-target pseudo-element or invisible outer hit box/padding) **while keeping the visible circular icon button styling at `36x36 px` (`h-9 w-9`)**.
+- **Expected Benefit:** Reduces mis-taps between WhatsApp and Menu on narrow mobile screens without altering header visuals.
+- **Implementation Risk:** Very low.
+- **Animation / Visual Design Impact:** **None** (visual icon circle dimensions stay `36x36 px`).
 
-#### `MOB-M2`: Inline Cross-Links (`11px` Height, Zero Vertical Padding) Fall Below Touch Target Minimums
-- **Affected Route/Component:** `/services/[slug]`, `/pricing/[slug]`, `/work/[slug]` (`src/app/services/[slug]/page.tsx:96-112`, `src/app/pricing/[slug]/page.tsx:98-115`, `src/app/work/[slug]/page.tsx:288-296`, `src/components/PortfolioSection.tsx:196`)
-- **Evidence / Measurement:** Sidebar and hero cross-links use `font-mono text-[11px]` (`11px` text size, tight line height ~`16px`) stacked with `gap-1.5` (`6px`).
-- **Root Cause:** Text-only links lack `py-1.5` / `min-h-[40px]` touch spacing and use `11px` font size on mobile.
-- **Recommended Fix:** Bump interactive cross-links to `text-xs` (`12px`) with comfortable vertical spacing (`py-1.5` / `gap-2`) so neighboring links don't collide on touch screens.
-- **Expected Benefit:** Cleaner readability and safer touch tapping without crowding cards.
-- **Implementation Risk:** Low.
+#### `MOB-M2`: Interactive Cross-Links Without Vertical Touch Padding (Interactive Controls Only)
+- **Affected Route/Component:** Interactive navigation links only — `src/app/services/[slug]/page.tsx:100-112` (`text-[11px]`), `src/components/PortfolioSection.tsx:196` (`Visit Live Site` `text-[11px]`), `src/app/work/[slug]/page.tsx:146` (`domain` link `text-[11px]`), plus `pricing/[slug]/page.tsx:100-116` & `work/[slug]/page.tsx:288-295` (`text-xs` inline links).
+- **Classification:** Mobile Touch Ergonomics (specifically excludes decorative mono badges, category tags, and device-mockup labels, which remain unchanged).
+- **Recommended Fix (`Approved` — `P3`, scoped strictly to interactive links):** Ensure interactive cross-links have comfortable mobile touch padding (e.g., `inline-flex min-h-[44px] items-center` or `py-1.5` + `text-xs` on interactive links where cramped) without touching decorative micro-labels.
+- **Expected Benefit:** Easier touch tapping on secondary case-study/service cross-links.
+- **Implementation Risk:** Very low.
 - **Animation / Visual Design Impact:** **None**.
 
 ---
 
 ### Low Severity Issues
 
-#### `MOB-L1`: `StudioPreviewSection` 3D Keyboard Wrapper Uses `w-[104%]` (`-translate-x-[2%]`)
+#### `MOB-L1`: `StudioPreviewSection` Keyboard Wrapper `w-[104%]` (`Provisional`)
 - **Affected Route/Component:** `/` (`src/components/StudioPreviewSection.tsx:208`)
-- **Evidence / Measurement:** Keyboard deck uses explicit `w-[104%] -translate-x-[2%]` extending slightly wider than its parent column, currently masked safely by `overflow-hidden` in `src/app/page.tsx:16` and `overflow-x: clip` in `src/app/globals.css:38`.
-- **Root Cause:** Visual 3D bezel overhang beyond the screen width.
-- **Recommended Fix:** Keep `overflow-hidden` / `overflow-x: clip` intact (already working cleanly), or add `overflow-x-clip` directly on `StudioPreviewSection` `<section>` as defensive self-containment.
-- **Expected Benefit:** Prevents accidental horizontal scrollbar if `StudioPreviewSection` is ever reused outside `page.tsx`.
-- **Implementation Risk:** Minimal.
-- **Animation / Visual Design Impact:** **None**.
+- **Evidence:** Keyboard deck extends `w-[104%] -translate-x-[2%]`, masked by `overflow-hidden` in `src/app/page.tsx:26` and `overflow-x: clip` in `globals.css:38`.
+- **Classification:** Defensive CSS Containment (**Provisional** until visually checked across mobile/tablet widths).
+- **Recommended Fix:** Keep existing containment (`overflow-hidden` / `overflow-x: clip`) and visually verify on live viewports; optionally scope `overflow-x-clip` on `StudioPreviewSection` only if testing reveals overflow.
 
-#### `MOB-L2`: `/contact` Mobile Header Card Email Truncation on Narrow Screens
-- **Affected Route/Component:** `/contact` (`src/app/contact/page.tsx:48-63`)
-- **Evidence / Measurement:** The 3 compact contact cards (`WhatsApp`, `Email`, `Availability`) stack vertically below `sm:` (`< 640px`), then switch to a cramped `sm:grid-cols-3` between `640px–1023px` where `agency@nirmanstudio.app` uses `truncate font-mono text-[11px]`.
-- **Root Cause:** 3 equal columns at `sm:` (`640px`) squeeze a 23-character email address into `~180px` width.
-- **Recommended Fix:** Minor responsive tweak (`md:grid-cols-3` instead of `sm:grid-cols-3`, or `break-all`/`text-xs`) if needed later without redesigning the compact header.
-- **Expected Benefit:** Full visibility of `agency@nirmanstudio.app` on small tablets cleanly.
-- **Implementation Risk:** Minimal.
-- **Animation / Visual Design Impact:** **None**.
+#### `MOB-L2`: `/contact` Header Email Card Breakpoints at `640px`, `768px`, and `1023px` (`Verify Before Changing`)
+- **Affected Route/Component:** `/contact` (`src/app/contact/page.tsx:34-78`)
+- **Source Analysis Across Required Viewports:**
+  - `src/app/contact/page.tsx:34` uses `grid-cols-1 gap-5 lg:grid-cols-12`, and `line 41` wraps the 3 cards (`WhatsApp`, `Email`, `Availability`) in `grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-5`.
+  - Email address (`agency@nirmanstudio.app`, 23 chars) renders with `truncate font-mono text-[11px]` (`line 64`).
+  - **By layout math (Provisional until browser-verified):**
+    - **`640px` (`sm:` active, `< lg`):** Container horizontal padding `px-6` (`48px` total), 3 equal columns with `12px` gaps -> roughly `189px` outer card width (~`161px` inner text width after `px-3.5`). Tightest width where truncation is plausible.
+    - **`768px` (`md:` active, `< lg`):** Full-width 3 equal columns -> roughly `232px` outer card width (~`204px` inner text width).
+    - **`1023px` (`< lg`):** Full-width 3 equal columns -> roughly `317px` outer card width (~`289px` inner text width).
+    - **Desktop watchpoint (`1024px` `lg:`):** At `lg:grid-cols-12`, `lg:col-span-5` compresses the 3-card grid into 5/12 of `944px` (`~380px` total -> **~`118px` per card**), which is tighter than `640px`!
+- **Recommendation:** **Do NOT change `sm:grid-cols-3` to `md:grid-cols-3` blindly.** Verify the rendered card widths and truncation behavior visually at `640px`, `768px`, `1023px`, and `1024px` during browser QA before proposing any grid breakpoint adjustment.

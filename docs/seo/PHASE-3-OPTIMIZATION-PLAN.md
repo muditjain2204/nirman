@@ -1,48 +1,57 @@
 # Nirman Studio — Phase 3 Prioritized Performance & Mobile Optimization Plan
 
 - **Prepared Date:** 2026-12-08
-- **Baseline Target:** Improve Mobile Performance (`83` baseline -> target `90+`), lower Main-Thread Work (`6.2s` baseline), cut Unused JS (`57 KiB` baseline), remove Forced Reflows, make `/contact` edge-cacheable, and resolve mobile tap/iOS-zoom usability issues—**while preserving 100% of existing visual design, animations, SEO metadata, schemas, URLs, and sitemap.**
-- **Implementation Status:** **Plan Only — Awaiting Owner Approval Before Modifying Application Code**
+- **Historical Context:** Prior `seo.md` Lighthouse run recorded Mobile Performance `83`, `6.2s` main-thread work, `~57 KiB` unused JS, `20` long tasks, forced reflow, network dependency tree, and render-blocking requests (exact current Lighthouse scores require fresh browser testing).
+- **Guardrails:** Zero redesigns, zero changes to SEO metadata, URLs, schema, or sitemap, zero unrequested dependency additions, and visual identity/animations preserved throughout.
+- **Current Workflow Status:** **Documentation Revised — No Application Changes Implemented Yet (Waiting on Owner Review)**
 
 ---
 
-## Track 1 — Quick Wins (Zero Visual / Animation Risk, High Return)
+## 1. Optimization Backlog & Approval Status
 
-| Priority | Task | Target File(s) | Exact Optimization | Expected Benefit | Risk |
+| ID | Task | Status | Scope & Guardrails | Expected Benefit | Risk |
 | --- | --- | --- | --- | --- | --- |
-| **P1** | **Convert `/contact` to Static Edge-Cached Page (`PERF-H1`)** | `src/app/contact/page.tsx`, `src/components/EnquiryForm.tsx` | Remove server `searchParams` read from `ContactPage`; read `?service=`, `?package=`, `?ref=` inside a client wrapper via `useSearchParams()` in `<Suspense>`. | Moves `/contact` from dynamic `MISS` (`1105ms` TTFB) to `PRERENDER` static CDN caching. | Very Low |
-| **P2** | **Optimize `ElectricHeroWaves` Main-Thread & Forced Reflow (`PERF-H4`)** | `src/components/ElectricHeroWaves.tsx` | Use `ResizeObserver` `entries[0].contentRect` instead of querying `.clientWidth`/`.clientHeight` synchronously; pause `rAF` automatically via `IntersectionObserver` when scrolled below the hero; cap mobile DPR at `1` (`<= 30fps` on low-power/mobile). | Eliminates forced reflow + stops offscreen canvas CPU drain on mobile while keeping identical hero wave visuals. | Low |
-| **P3** | **Fix Mobile Form iOS Auto-Zoom & Header Tap Targets (`MOB-H1`, `MOB-M1`, `MOB-M2`)** | `src/components/EnquiryForm.tsx`, `src/components/Navbar.tsx`, `src/app/services/[slug]/page.tsx`, `src/app/pricing/[slug]/page.tsx`, `src/app/work/[slug]/page.tsx` | Bump mobile `<input>`/`<select>`/`<textarea>` font size to `text-base sm:text-sm` (`16px` mobile), increase mobile WhatsApp & Menu icon buttons to `h-11 w-11` (`44px`), and add `py-1.5 text-xs` spacing on sidebar cross-links. | Eliminates iOS Safari auto-zoom on inputs and brings mobile touch targets up to `>= 44px`. | Very Low |
-| **P4** | **Compress Multi-MB PNG Assets & Set Image Cache TTL (`PERF-M1`)** | `public/images/projects/*.png`, `src/data/projects.ts`, `next.config.ts` | Re-encode the 4 raw PNG screenshots (`maa-laxmi-store.png` `2.0 MB`, `lakkadhaara-furniture.png` `1.5 MB`, `kanak-fine-jewels.png` `1.1 MB`, `vastraa-couture.png` `865 KB`) to optimized WebP/JPG (`~120–250 KB`), set `images.minimumCacheTTL: 2678400`, and add `experimental.optimizePackageImports: ["lucide-react", "framer-motion"]` if supported cleanly in Next 16.4. | Faster `/_next/image` first-hit cold transcodes, cleaner CDN caching, and smaller tree-shaken imports. | Low |
+| **P1** | **`/contact` Static Rendering (`PERF-H1`)** | **Approved for Implementation** *(waiting on go-ahead)* | Remove server `searchParams` read from `src/app/contact/page.tsx` and read `?service=`, `?package=`, `?ref=` inside a client wrapper using `useSearchParams()` inside `<Suspense>`. **Must preserve and test `?service=`, `?package=`, and `?ref=` query prefilling.** | Converts `/contact` from dynamic serverless SSR to statically prerenderable edge HTML. | Low |
+| **P2** | **`ElectricHeroWaves` Optimization (`PERF-H4`)** | **Approved for Implementation** *(waiting on go-ahead)* | In `src/components/ElectricHeroWaves.tsx`: pause `rAF` when scrolled offscreen via `IntersectionObserver`, read dimensions from `ResizeObserver` `entries[0].contentRect` instead of synchronous `.clientWidth`/`.clientHeight` reads, and avoid forced synchronous layout. **Preserve exact visual wave appearance and existing animation while visible.** | Stops unnecessary offscreen canvas CPU work and eliminates forced layout reads from `ElectricHeroWaves`. | Low |
+| **P3** | **Mobile Form & Control Improvements (`MOB-H1`, `MOB-M1`, `MOB-M2`)** | **Approved for Implementation** *(waiting on go-ahead)* | Use `16px` mobile form text (`text-base sm:text-sm`) across relevant `<input>`, `<select>`, and `<textarea>` controls (`EnquiryForm.tsx`, `RazorpayCheckoutCard.tsx`, `AuthFormCard.tsx`, `PortalWorkspace.tsx`), expand important mobile navigation hit areas (`Navbar.tsx` WhatsApp & Menu buttons) to `>= 44x44 px` **while preserving `36x36 px` visual icon dimensions**, and add touch padding only to cramped interactive cross-links (never decorative micro-labels). Check `/contact` email card widths (`640px`, `768px`, `1023px`) during visual QA before changing breakpoints. | Eliminates iOS Safari auto-zoom on form fields and brings key mobile interactive controls up to `>= 44x44 px` touch comfort without altering visual design. | Low |
+| **P4** | **Image Compression & Cache TTL (`PERF-M1`)** | **Investigation Only** | `TaperedProjectTrack.tsx` duplication is intentional for its seamless marquee (`13.2 KB` sampled AVIF vs. `2.0 MB` source PNG). Before modifying raw PNGs (`public/images/projects/*`) or adding `minimumCacheTTL` in `next.config.ts` (which does not automatically fix Vercel edge cache `MISS` behavior), verify visual image quality, actual transferred delivery sizes across all images, and live response headers across repeated requests. | Evidence-backed decision on whether asset re-encoding or header changes yield measurable delivery gains. | Low |
+| **P5** | **Hero Initial Visibility (`PERF-H2`)** | **Requires Separate Owner Approval** *(Do Not Implement Yet)* | Keep `initial={{ opacity: 0 }}` untouched for now. Separately decide on the **first-load animation trade-off**: removing `opacity: 0` guarantees hero copy & `<h1>` are visible in initial SSR paint before JS hydrates (which code inspection hypothesizes could unblock LCP if a browser trace confirms delay), at the cost of replacing the initial fade-from-invisible entrance on first load (while retaining scroll parallax `logoY`/`copyY`/`heroOpacity` and button hover effects). | Potential LCP paint decoupling from JS hydration (hypothesis pending browser trace). | Low *(visual trade-off)* |
+| **P6** | **`LazyMotion` Migration (`PERF-H3`)** | **Investigation Only** | Verify installed `framer-motion` version (`^14.14.0` in `package.json`), exact feature usage across components (`layout`, `AnimatePresence`, `useScroll`, `useSpring`, `useTransform`), `strict` mode compatibility, and measured production chunk savings before recommending migration. | Confirms real bundle impact and feature parity without risking broken motion. | Medium |
+| **P7** | **Server/Client Separation (`PERF-H3`)** | **Investigation Only** | Break work into small component-level audits to confirm which sections can safely move to Server Components: `Footer.tsx` is already a Server Component; `TrustSection.tsx` & `ProcessAndIndustriesSection.tsx` use no React state or click handlers; `ServicesBentoSection.tsx`, `AgencyAndWhySection.tsx`, `PricingSection.tsx`, & `FinalCtaSection.tsx` hold only analytics click handlers + motion reveals; `PortfolioSection.tsx`, `TestimonialsAndFaqSection.tsx`, `HeroSection.tsx`, `StudioPreviewSection.tsx`, & `ElectricHeroWaves.tsx` require client state/scroll/canvas hooks. | Minimizes hydration overhead incrementally without large risky refactors. | Medium |
+| **P8** | **`Navbar` Session Lookup (`PERF-M2`)** | **Investigation Only** | Investigate the impact of `authClient.useSession()` on public routes (`src/components/Navbar.tsx`). **Constraint: Do NOT introduce an unreliable client-side session hint**—any future solution must guarantee accurate signed-in (`Portal`) vs. signed-out (`Login`) UI parity. | Evaluates removing unnecessary public-page auth roundtrips safely. | Medium |
+| **P9** | **`PortfolioSection` `layout` Prop (`PERF-L1`)** | **Deferred** | Leave Framer `layout` on portfolio cards untouched unless browser profiling proves meaningful performance overhead during initial render or scrolling. | Avoids premature optimization that could affect filter transitions without proven gain. | Low |
+| **P10** | **Batch & Post-Implementation Verification** | **Required After Each Batch** | Re-run `npm run lint`, `npm run typecheck`, `npm run build`, functional checks (query prefill, visual wave parity, viewport layouts), and before/after response/performance measurements under consistent test conditions after each implementation batch. | Objective comparison without fabricated metrics or unverified claims. | None |
 
 ---
 
-## Track 2 — Targeted Architecture Improvements (Preserve All Visual Animations)
+## 2. Recommended Implementation Sequence
 
-| Priority | Task | Target File(s) | Exact Optimization | Expected Benefit | Risk |
-| --- | --- | --- | --- | --- | --- |
-| **P5** | **Immediate Above-the-Fold Hero Visibility (`PERF-H2`)** | `src/components/HeroSection.tsx` | Remove initial `opacity: 0` concealment on `<h1>` and `NIRMAN STUDIO` display text (start visible at `opacity: 1` from SSR HTML; keep all scroll parallax `logoY`/`copyY` and button electric hover effects intact). *(Needs explicit owner approval per animation-preservation rule.)* | Breaks LCP dependency on JS bundle download & hydration, improving Mobile LCP and Speed Index significantly. | Low |
-| **P6** | **Switch Framer Motion to `<LazyMotion features={domAnimation}>` (`PERF-H3`)** | `src/components/MotionProvider.tsx`, `src/components/ScrollMotion.tsx`, animated client sections | Replace app-wide `MotionConfig` + `motion.*` imports with `LazyMotion` + `domAnimation` + `m.*` across all sections (`HeroSection`, `StudioPreviewSection`, `AgencyAndWhySection`, `ProcessAndIndustriesSection`, `PricingSection`, `TestimonialsAndFaqSection`, `PortfolioSection`, `Navbar`, `AuthFormCard`). | Cuts ~30–55 KiB of unused Framer Motion JS (`57 KiB` baseline finding) and shrinks client chunks across all 38 routes without changing visual motion. | Medium |
-| **P7** | **Separate Static Marketing Content Into Server Components (`PERF-H3`)** | `TrustSection.tsx`, `ServicesBentoSection.tsx`, `AgencyAndWhySection.tsx`, `ProcessAndIndustriesSection.tsx`, `PricingSection.tsx`, `Footer.tsx` | Keep grid copy/cards as pure Server Components wrapping lightweight `<ScrollReveal>` / `<InteractiveCard>` client leaf islands instead of hydrating whole marketing blocks on client. | Reduces client hydration payload, React Fiber tree size, and mobile long tasks (`20` long tasks baseline). | Medium |
-
----
-
-## Track 3 — Deeper / Post-Deployment Verification Improvements
-
-| Priority | Task | Target File(s) | Exact Optimization | Expected Benefit | Risk |
-| --- | --- | --- | --- | --- | --- |
-| **P8** | **Defer Non-Critical `Navbar` Session Lookup (`PERF-M2`)** | `src/components/Navbar.tsx` | Isolate Better Auth session awareness cleanly so anonymous visits to static marketing routes (`/`, `/services`, `/work`) don't block or fire redundant client hydration waterfalls on mount. | Reduces network dependency tree depth and client auth bundle impact on public marketing routes. | Medium |
-| **P9** | **Remove Initial `layout` Prop Overhead on Static Card Grids (`PERF-L1`)** | `src/components/PortfolioSection.tsx` | Replace always-on Framer `layout` measurements on all 9 portfolio cards with targeted filter state transition only when user clicks a category tab. | Avoids redundant layout reads during initial page load (`forced reflow` contributor). | Low |
-| **P10** | **Post-Optimization Real Lighthouse & PSI/CrUX Verification** | `https://nirmanstudio.app` (after merging `seo/phase-0-1` + approved Phase 3 fixes to `main`) | Run fresh Mobile & Desktop PageSpeed Insights / Lighthouse audits on all 7 representative routes (`/` through `/contact`) + compare against `83` baseline (`LCP`, `TBT`, `CLS`, `INP` once Search Console / GA4 / CrUX data accumulates). | Empirically validates real-user Core Web Vitals & Lighthouse gains. | None |
+1. **`P1` — `/contact` static rendering** (preserve and verify `?service=`, `?package=`, and `?ref=` query prefill behavior).
+2. **`P2` — `ElectricHeroWaves` optimization** (pause `rAF` when offscreen, use `ResizeObserver` `contentRect`, eliminate synchronous layout reads, preserve wave animation while visible).
+3. **`P3` — Mobile form and touch-target improvements** (`16px` mobile form controls across all 4 form components, `>= 44x44 px` hit areas on important mobile header controls preserving `36x36 px` icon visuals, touch spacing strictly on interactive links).
+4. **Verify all three changes (`P10` Batch 1 Verification)** — run lint, typecheck, production build, functional verification (`?service=`/`?package=`/`?ref=` prefill, wave animation, mobile input sizing, tap areas, and `/contact` email layout check at `640px`, `768px`, `1023px`), and consistent before/after HTTP/cache comparison.
+5. **Investigate `P4`, `P6`, `P7`, and `P8` independently** — gather empirical evidence on image delivery/headers (`P4`), `framer-motion` `^14.14.0` `LazyMotion` compatibility & chunk diff (`P6`), per-component Server/Client feasibility (`P7`), and reliable auth-state handling in `Navbar` (`P8`).
+6. **Request separate owner approval for `P5`** — review browser trace LCP evidence (if available) alongside the first-load hero fade-in trade-off before deciding on `opacity: 0`.
+7. **Defer `P9`** — keep `PortfolioSection` `layout` animation as-is unless browser profiling later demonstrates meaningful overhead.
 
 ---
 
-## Owner Approval Gate
+## 3. Owner Approval Gate & Classification Summary
 
-No code, CSS, dependency, animation, or SEO metadata has been modified in Phase 3.
+Zero application source files have been changed. All three Phase 3 documents align on the following status buckets:
 
-Please confirm:
-1. Approve **Track 1 Quick Wins (`P1`–`P4`)** (`static /contact`, `ElectricHeroWaves` offscreen pause + `ResizeObserver` `contentRect` fix, mobile `16px` input font & `44px` tap targets, image compression + `minimumCacheTTL`)?
-2. Approve **Track 2 (`P5`–`P7`)**: specifically whether Hero text can render visible at initial SSR paint (`P5`, keeping scroll parallax & hover animations) + migrating `MotionConfig` -> `LazyMotion` (`P6`) + Server/Client split (`P7`)?
-
-Once approved, I will implement the approved fixes carefully without altering visual design or existing SEO metadata, verify with `npm run lint && npm run typecheck && npm run build`, and report exact results.
+- **Approved for Implementation *(ready once owner confirms start of Batch 1)*:**
+  - `P1` — `/contact` static rendering (with verified `?service=`, `?package=`, `?ref=` prefill parity)
+  - `P2` — `ElectricHeroWaves` offscreen pause & `ResizeObserver` `contentRect` optimization (visuals preserved)
+  - `P3` — Mobile `16px` form text across all forms + `>= 44x44 px` important navigation hit areas preserving visual icon dimensions + interactive link padding only
+- **Investigation Only *(evidence gathering before any code changes)*:**
+  - `P4` — Image compression & `/_next/image` header/cache behavior
+  - `P6` — `LazyMotion` migration compatibility (`framer-motion` `^14.14.0`) & measured bundle delta
+  - `P7` — Small component-level Server/Client splits
+  - `P8` — Safe `Navbar` session lookup strategy (without unreliable client hints)
+- **Requires Separate Owner Approval *(blocked from implementation until explicitly approved)*:**
+  - `P5` — Hero initial visibility (`opacity: 0` removal trade-off)
+- **Deferred:**
+  - `P9` — `PortfolioSection` `layout` prop removal unless profiling justifies it
+- **Mandatory After Every Batch:**
+  - `P10` — Before/after verification under consistent test conditions (`lint`, `typecheck`, `build`, functional & response checks).
