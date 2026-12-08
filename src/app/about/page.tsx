@@ -37,7 +37,7 @@ export default function AboutPage() {
             </div>
             <p className="text-base leading-relaxed text-[#a69f96] lg:col-span-5">
               Nirman Studio partners with small businesses, startups, founders, and
-              marketing agencies in Kota, across India, and globally to craft clear,
+              marketing agencies across India and globally to craft clear,
               conversion-focused websites and cohesive social media visuals—built
               without template shortcuts or unnecessary complexity.
             </p>

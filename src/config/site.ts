@@ -17,8 +17,7 @@ export const siteConfig = {
     whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919461168417").replace(/\D/g, ""),
     whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+91 94611 68417",
     location:
-      process.env.NEXT_PUBLIC_STUDIO_LOCATION ||
-      "Serving Kota, Rajasthan · India & Global",
+      process.env.NEXT_PUBLIC_STUDIO_LOCATION || "India · Serving Global Clients",
   },
   socials: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/nirmanstudio",

@@ -121,11 +121,10 @@ export function buildServiceJsonLd(service: ServiceItem) {
     provider: {
       "@id": ORG_SCHEMA_ID,
     },
-    areaServed: [
-      { "@type": "City", name: "Kota" },
-      { "@type": "State", name: "Rajasthan" },
-      { "@type": "Country", name: "India" },
-    ],
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
   };
 }
 
@@ -156,16 +155,10 @@ export function buildRootJsonLdGraph() {
           url: `${BASE_URL}/contact`,
           availableLanguage: ["English", "Hindi"],
         },
-        areaServed: [
-          { "@type": "City", name: "Kota" },
-          { "@type": "State", name: "Rajasthan" },
-          { "@type": "Country", name: "India" },
-        ],
-        sameAs: [
-          siteConfig.socials.instagram,
-          siteConfig.socials.facebook,
-          siteConfig.socials.linkedin,
-        ],
+        areaServed: {
+          "@type": "Country",
+          name: "India",
+        },
       },
       {
         "@type": "WebSite",

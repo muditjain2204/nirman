@@ -93,7 +93,7 @@ export default async function ServiceDetailPage({
                 Workflow: {service.processFocus}
               </p>
               <p className="font-mono text-[11px] text-[#f7f5f0]/75">
-                Delivered remotely for Kota, Rajasthan, pan-India &amp; global brands.
+                Delivered remotely for growing brands across India &amp; globally.
               </p>
               <div className="flex flex-col gap-1.5 pt-1">
                 {seo?.relatedPricingSlug && seo?.relatedPricingLabel ? (

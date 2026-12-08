@@ -81,7 +81,7 @@ export function HeroSection() {
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#F4F0E8]/75 sm:text-lg">
                 We design and build custom business websites, bespoke landing pages,
                 e-commerce stores, and cohesive social media systems for growing brands
-                in Kota, across India, and beyond.
+                across India and beyond.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
