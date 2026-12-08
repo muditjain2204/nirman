@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { ScrollDriftBlock, ScrollReveal } from "@/components/ScrollMotion";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES } from "@/data/services";
@@ -33,7 +33,7 @@ export function Footer() {
 
         {/* Navigation Grid */}
         <ScrollReveal yOffset={24}>
-          <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-3">
           {/* Services */}
           <div>
             <h2 className="font-mono text-xs tracking-[0.16em] text-[#a69f96] uppercase">
@@ -130,48 +130,6 @@ export function Footer() {
               </li>
               <li className="pt-1 font-mono text-xs text-[#a69f96]">
                 {siteConfig.contact.location}
-              </li>
-            </ul>
-          </div>
-
-          {/* Socials & Legal */}
-          <div>
-            <h2 className="font-mono text-xs tracking-[0.16em] text-[#a69f96] uppercase">
-              Social &amp; Channels
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              <li>
-                <a
-                  href={siteConfig.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#f7f5f0]/80 transition-colors hover:text-[#ff633e]"
-                >
-                  <span>Instagram</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.socials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#f7f5f0]/80 transition-colors hover:text-[#ff633e]"
-                >
-                  <span>Facebook</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#f7f5f0]/80 transition-colors hover:text-[#ff633e]"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
               </li>
             </ul>
           </div>

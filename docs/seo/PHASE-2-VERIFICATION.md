@@ -12,7 +12,8 @@
 | --- | --- | --- |
 | **Stage 1 — Initial Phase 2 Audit (Before Fixes)** | Branch `seo/phase-0-1`, Commit `e527907a79eba9413ff03c11fe48647017cce69c` | Audited the Phase 1 build across 30 rendered routes, `sitemap.xml`, `robots.txt`, `/favicon.ico`, and `/icon.svg`. Zero Phase 2 remediation fixes were applied during this audit; identified `0` Critical, `3` High, `5` Medium, and `2` Low findings. |
 | **Stage 2 — Approved Fixes Implemented** | Branch `seo/phase-0-1`, Commit `060615a22c13c59f569664e958dc566124eca69d` | After owner approval (`"yah u can fix"`), implemented fixes for breadcrumbs, root canonical/sitemap alignment, `favicon.ico`, `Organization` entity + raster PNG logo, descriptive internal link anchors, title length fix, and `X-Robots-Tag` headers. |
-| **Stage 3 — Final Factual Cleanup & Verification** | Uncommitted working-tree changes on top of `060615a22c13c59f569664e958dc566124eca69d` (branch `seo/phase-0-1`) | Removed unconfirmed Kota/Rajasthan location & service-area claims and permanently omitted `sameAs` from `Organization` JSON-LD (`src/lib/seo.ts`, `src/config/site.ts`, `src/app/about/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/components/HeroSection.tsx`) after owner confirmed Instagram/Facebook/LinkedIn URLs are not official profiles. Re-ran `npm run lint`, `npm run typecheck`, `npm run build`, and rendered JSON-LD inspection. |
+| **Stage 3 — Factual Cleanup (Schema & Copy)** | Branch `seo/phase-0-1`, Commit `558829390099736d922ea1bd59a99cd248c99971` | Removed unconfirmed Kota/Rajasthan location & service-area claims and permanently omitted `sameAs` from `Organization` JSON-LD (`src/lib/seo.ts`, `src/config/site.ts`, `src/app/about/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/components/HeroSection.tsx`). |
+| **Stage 4 — Complete Fake Social Link Removal** | Latest commit on `seo/phase-0-1` (following `558829390099736d922ea1bd59a99cd248c99971`) | Removed `socials` fallback URLs from `src/config/site.ts` and `.env.example`, removed the entire `Social & Channels` block from `src/components/Footer.tsx`, kept `sameAs` omitted from `Organization` JSON-LD, re-ran `lint`/`typecheck`/`build`, and verified rendered `<footer>` HTML. |
 
 ---
 
@@ -43,12 +44,14 @@ At `e527907a79eba9413ff03c11fe48647017cce69c`, the site already passed landmark 
 5. `src/lib/seo-pages.ts`, `src/app/services/[slug]/page.tsx`, `src/app/pricing/[slug]/page.tsx`, `src/app/work/[slug]/page.tsx`, `src/components/AgencyAndWhySection.tsx`: Shortened residences title to 55 chars, upgraded anchor labels to descriptive text, linked `/` `<main>` to `/about`, and cross-linked secondary projects cleanly.
 6. `src/proxy.ts` & `next.config.ts`: Added `X-Robots-Tag: noindex, nofollow` HTTP headers on `/checkout`, `/sign-in`, `/sign-up`, and `/portal` (including `/portal` unauthenticated `307` redirects).
 
-### In Final Factual Cleanup (Working Tree on Top of `060615a22c13c59f569664e958dc566124eca69d`)
+### In Stage 3 & Stage 4 Factual Cleanup (`558829390099736d922ea1bd59a99cd248c99971` + Latest Commit)
 7. `src/lib/seo.ts`:
    - Removed unconfirmed `Kota` and `Rajasthan` from `areaServed` in both `buildRootJsonLdGraph()` and `buildServiceJsonLd()`, keeping confirmed India-wide service area (`{ "@type": "Country", name: "India" }`).
-   - Removed all unverified Instagram, Facebook, and LinkedIn URLs and omitted the `sameAs` property completely from `Organization` JSON-LD (no guessed or placeholder URLs added; existing UI social links in `Footer.tsx` / `siteConfig.socials` remain unchanged unless separately approved).
-8. `src/config/site.ts`, `src/components/HeroSection.tsx`, `src/app/about/page.tsx`, `src/app/services/[slug]/page.tsx`:
-   - Restored `siteConfig.contact.location` default to `"India · Serving Global Clients"`.
+   - Omitted the `sameAs` property completely from `Organization` JSON-LD (zero guessed or placeholder URLs).
+8. `src/config/site.ts`, `.env.example`, `src/components/Footer.tsx`:
+   - Restored `siteConfig.contact.location` default to `"India · Serving Global Clients"` and removed the entire `socials` configuration (`instagram.com/nirmanstudio`, `facebook.com/nirmanstudio`, `linkedin.com/company/nirmanstudio` and `NEXT_PUBLIC_INSTAGRAM_URL` / `FACEBOOK_URL` / `LINKEDIN_URL`).
+   - Removed the entire `Social & Channels` block (and unused `ArrowUpRight` import) from `src/components/Footer.tsx`, cleanly adjusting the grid container from `lg:grid-cols-4` to `lg:grid-cols-3` without redesigning the footer.
+9. `src/components/HeroSection.tsx`, `src/app/about/page.tsx`, `src/app/services/[slug]/page.tsx`:
    - Removed unconfirmed `"in Kota"` / `"Kota, Rajasthan"` copy across hero subtitle, About intro, and service detail pages, keeping truthful `"India & globally"` delivery copy without inventing any office address.
 
 ---
@@ -59,7 +62,8 @@ At `e527907a79eba9413ff03c11fe48647017cce69c`, the site already passed landmark 
 - `npm run lint` (`eslint .`): **Passed (`0` errors)**
 - `npm run typecheck` (`tsc --noEmit`): **Passed (`0` errors)**
 - `npm run build` (`next build`): **Passed (`38/38` static/app routes compiled)**
-- `grep -rn -i -E "kota|rajasthan" src/`: **0 matches (`ZERO_KOTA_IN_SRC`)**
+- Repository search across app code & `.env.example`: **`0` occurrences of fake `nirmanstudio` social URLs or `NEXT_PUBLIC_INSTAGRAM_URL` / `FACEBOOK_URL` / `LINKEDIN_URL`**
+- `<footer>` rendered HTML check via `next start`: confirmed `Social & Channels`, `instagram.com`, `facebook.com`, and `linkedin.com` are completely absent from rendered HTML.
 
 ### Live Production Server Inspection (`npx next start -p 3211` Across All 30 Routes)
 
@@ -95,7 +99,7 @@ At `e527907a79eba9413ff03c11fe48647017cce69c`, the site already passed landmark 
 ### C. Remaining Owner-Dependent Decisions
 1. **Commit & Merge to Production:** Review the current working-tree diff on `seo/phase-0-1`, approve committing + pushing it, and merge `seo/phase-0-1` -> `main` when ready to deploy to `https://nirmanstudio.app`.
 2. **Optional Kota / Local SEO Confirmation:** If Nirman Studio later wants to target **Kota, Rajasthan** publicly (and clarify whether there is a Kota physical office or remote Kota service area), confirm exact wording & office details before re-adding any geographic claims.
-3. **Official Social Profiles (`sameAs` / UI Footer):** Owner confirmed existing Instagram, Facebook, and LinkedIn URLs are not official profiles; `sameAs` is now omitted entirely from JSON-LD in `src/lib/seo.ts`. Share real profile URLs later only if/when created so `Footer.tsx` and `Organization.sameAs` can be updated separately.
+3. **Official Social Profiles (Optional Future Addition):** All unverified Instagram, Facebook, and LinkedIn URLs (`socials` in `src/config/site.ts`, `Social & Channels` in `src/components/Footer.tsx`, `.env.example`, and `sameAs` in `src/lib/seo.ts`) have been completely removed. Only add official URLs in the future if verified profiles are created.
 4. **Search Infrastructure (Vercel / External Accounts):** Configure `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4) and verify **Google Search Console** + **Bing Webmaster Tools** for `https://nirmanstudio.app`.
 
 ---

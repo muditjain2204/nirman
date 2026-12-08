@@ -31,12 +31,12 @@
   - Shortened `/work/nirman-architectural-residences` `<title>` to 55 chars in `src/lib/seo-pages.ts`.
   - Replaced generic service sidebar anchor labels with descriptive anchors across `src/app/services/[slug]/page.tsx`, `src/app/pricing/[slug]/page.tsx`, `src/app/work/[slug]/page.tsx`, and linked `/` `<main>` to `/about` in `src/components/AgencyAndWhySection.tsx`.
   - Added `X-Robots-Tag: noindex, nofollow` HTTP headers in `src/proxy.ts` and `next.config.ts`.
-- **Stage 3 (Final Factual Cleanup in Working Tree on Top of `060615a22c13c59f569664e958dc566124eca69d`):**
+- **Stage 3 (`558829390099736d922ea1bd59a99cd248c99971`) & Stage 4 (Final Social Links & Footer Cleanup):**
   - Removed unconfirmed `Kota` and `Rajasthan` claims from `src/lib/seo.ts` (`Organization` + `Service` `areaServed` -> `India`), `src/config/site.ts` (`"India · Serving Global Clients"`), `src/components/HeroSection.tsx`, `src/app/about/page.tsx`, and `src/app/services/[slug]/page.tsx`.
-  - Omitted `sameAs` completely from `Organization` JSON-LD in `src/lib/seo.ts` after owner confirmed fallback Instagram, Facebook, and LinkedIn URLs are not official profiles (preserving `Footer.tsx` UI links unchanged).
+  - Omitted `sameAs` completely from `Organization` JSON-LD in `src/lib/seo.ts`, removed `socials` configuration from `src/config/site.ts`, removed placeholder social env vars from `.env.example`, and removed the `Social & Channels` section from `src/components/Footer.tsx` (`lg:grid-cols-3`).
   - Updated `docs/seo/PHASE-2-VERIFICATION.md` with full chronological history, status matrix, and production checklist.
 - **Final Post-Edit Validation Results:**
   - `npm run lint`: `0` errors
   - `npm run typecheck`: `0` errors
   - `npm run build`: exited `0` (`38/38` static/app routes)
-  - Live `next start -p 3211` inspection across all `30` routes: `kotaOccurrencesInAllRoutes=0`, `sameAsCount=0`, `faqSchemaCount=0`, `canonMismatches=[]`, `ogMismatches=[]`, `twMissing=[]`, `totalSkips=0`, `totalMissingAlt=0`, `/favicon.ico=200`, `/icon.svg=200`, `/images/nirman-logo.png=200`, `sitemapCount=26` (`HAS_CHECKOUT=false`), and `X-Robots-Tag: noindex, nofollow` verified on `/checkout`, `/sign-in`, `/sign-up`, and `/portal`.
+  - Live `next start` inspection confirmed `<footer>` contains `0` Instagram/Facebook/LinkedIn links and zero `Social & Channels` heading, and `Organization` JSON-LD contains zero `sameAs` or `Kota` claims.

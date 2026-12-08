@@ -19,11 +19,6 @@ export const siteConfig = {
     location:
       process.env.NEXT_PUBLIC_STUDIO_LOCATION || "India · Serving Global Clients",
   },
-  socials: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/nirmanstudio",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://facebook.com/nirmanstudio",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://linkedin.com/company/nirmanstudio",
-  },
   navItems: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services", hasDropdown: true },
