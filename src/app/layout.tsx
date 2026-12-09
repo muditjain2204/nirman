@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Anton, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/Footer";
@@ -100,6 +101,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  const shouldLoadGtm = process.env.NODE_ENV === "production" && Boolean(gtmId);
   const rootJsonLd = buildRootJsonLdGraph();
 
   return (
@@ -132,6 +135,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
+
+        {shouldLoadGtm && gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
 
         {gaId ? (
           <>

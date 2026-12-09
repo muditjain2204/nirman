@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@next/third-parties": "^16.4.6",
     "@vercel/functions": "^3.12.0",
     "better-auth": "^1.7.29",
     "framer-motion": "^14.14.0",

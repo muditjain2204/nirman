@@ -64,3 +64,14 @@
   - Code-level audit verified every `<input>`, `<select>`, and `<textarea>` in `src/` carries `text-base sm:*`.
 - **Remaining Visual / Browser Testing Limitations:**
   - Live headless Chrome / Playwright browser rendering could not be executed in this WSL Linux environment (missing `libnspr4.so` for Playwright Chromium and no local Chrome DevTools debugging session), so client-side hydrated form values after `?service=` / `?package=` / `?ref=` navigation, visual canvas wave pause/resume across scroll, iOS auto-zoom in a live browser, and `/contact` email card rendering at `640px`, `768px`, and `1023px` were **not visually verified** here and still require live Chrome DevTools QA.
+
+## Google Tag Manager Integration (`GTM-TJHRXNFN`) (Branch `feat/gtm-integration`)
+- **Implementation Summary:**
+  - `package.json` & `package-lock.json`: Installed `@next/third-parties@16.4.6` matching Next.js `16.4.6`.
+  - `.env.example`: Documented `NEXT_PUBLIC_GTM_ID=GTM-TJHRXNFN` under Analytics & Tag Manager (and configured `.env.local` locally without committing it).
+  - `src/app/layout.tsx`: Imported `{ GoogleTagManager } from "@next/third-parties/google"` and rendered `<GoogleTagManager gtmId={gtmId} />` conditionally when `process.env.NODE_ENV === "production" && Boolean(gtmId)`. Preserved all existing metadata, schemas, UI, and animations without pasting raw `<script>` tags into `<head>`.
+- **Verification Evidence (`npm run lint`, `npm run typecheck`, `npm run build` + `next start`):**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` static/SSG routes built).
+  - Local `next start` production HTML inspection (`/`, `/services`, `/contact` at HTTP `200`): confirmed one `<link rel="preload" href="https://www.googletagmanager.com/gtm.js?id=GTM-TJHRXNFN" as="script"/>` hint in `<head>`, React Flight payload `{"gtmId":"GTM-TJHRXNFN"}` hydrating `<GoogleTagManager />` cleanly after hydration, zero duplicate GTM script tags, and zero duplicate `gtag/js` tags (`NEXT_PUBLIC_GA_MEASUREMENT_ID` unset).
