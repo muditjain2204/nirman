@@ -1,13 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import {
-  BUTTERY_EASE,
-  ScrollReveal,
-  SPRING_UPLIFT,
-} from "@/components/ScrollMotion";
+import { RevealMotionCard, ScrollReveal } from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { INDUSTRIES, PROCESS_STEPS } from "@/data/agency";
 
@@ -42,17 +35,12 @@ export function ProcessAndIndustriesSection() {
 
           <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step, index) => (
-              <motion.div
+              <RevealMotionCard
                 key={step.step}
-                initial={{ opacity: 0, y: 30, scale: 0.985 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: "some" }}
-                transition={{
-                  duration: 0.65,
-                  delay: index * 0.07,
-                  ease: BUTTERY_EASE,
-                }}
-                whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+                as="div"
+                delay={index * 0.07}
+                yOffset={30}
+                duration={0.65}
                 className="relative flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1a110c] p-7"
               >
                 <div>
@@ -78,7 +66,7 @@ export function ProcessAndIndustriesSection() {
                 <div className="mt-8 border-t border-white/10 pt-4 font-mono text-[11px] text-[#f7f5f0]/80">
                   → {step.deliverableNote}
                 </div>
-              </motion.div>
+              </RevealMotionCard>
             ))}
           </div>
         </div>
@@ -116,17 +104,12 @@ export function ProcessAndIndustriesSection() {
 
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {INDUSTRIES.map((industry, index) => (
-              <motion.article
+              <RevealMotionCard
                 key={industry.id}
-                initial={{ opacity: 0, y: 28, scale: 0.985 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: "some" }}
-                transition={{
-                  duration: 0.62,
-                  delay: (index % 4) * 0.06,
-                  ease: BUTTERY_EASE,
-                }}
-                whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+                as="article"
+                delay={(index % 4) * 0.06}
+                yOffset={28}
+                duration={0.62}
                 className="group flex flex-col justify-between rounded-2xl border border-[#171717]/12 bg-white/75 p-6 transition-colors duration-200 hover:border-[#f24e1e] hover:bg-white"
               >
                 <div>
@@ -147,7 +130,7 @@ export function ProcessAndIndustriesSection() {
                 <p className="mt-5 border-t border-[#171717]/10 pt-3 font-mono text-[11px] text-[#171717]/75">
                   Focus: {industry.focus}
                 </p>
-              </motion.article>
+              </RevealMotionCard>
             ))}
           </div>
         </div>

@@ -81,3 +81,26 @@
   3. **Publish** the GTM container (`GTM-P663Q59G`).
   4. **Test** live `https://nirmanstudio.app` in Tag Assistant & **GA4 Realtime**.
   5. **Link Google Search Console to GA4** in Search Console / GA4 admin settings.
+
+## Phase 3 — Investigations (`P4`, `P6`, `P7`, `P8`) & Batch 2 (`P6`, `P7`) (Branch `perf/phase-3-batch-2`)
+- **Strict Scope Guardrails Maintained:** Preserved `P5` (`HeroSection.tsx` `initial={{ opacity: 0 }}` untouched pending separate owner approval) and kept `P9` (`PortfolioSection.tsx` `layout` prop) deferred; preserved all existing visual design, animations, SEO metadata, schemas, and GTM config.
+- **Investigation Findings (`P4`, `P6`, `P7`, `P8`):**
+  - **`P4` (Image Delivery & Cache Headers):** Audited all 9 showcase assets in `public/images/projects/` against live `https://nirmanstudio.app/_next/image?w=640&q=75`. All 9 currently return `HTTP 200`, `content-type: image/avif`, `x-vercel-cache: HIT` (`age: ~616780`–`616808` s / ~7.1 days), and transferred payload sizes between `8,775 B` and `20,401 B` (the 4 larger PNGs compress down to `10.6–13.5 KB` AVIFs). Kept `next.config.ts` and image files unmodified.
+  - **`P6` (`LazyMotion` Compatibility):** Verified `framer-motion` `14.14.0` exports `LazyMotion`, `domAnimation`, `domMax`, and `m`. Code-wide audit showed `PortfolioSection.tsx` is the only component using the `layout` prop (requiring `domMax`), while all other animated sections work cleanly under `domAnimation`. Migrated `MotionProvider.tsx` to `<LazyMotion features={domAnimation}>` (without `strict` so deferred `PortfolioSection` `layout` continues functioning cleanly).
+  - **`P7` (Server/Client Component Split):** Verified 6 homepage sections contained no React state/refs/DOM APIs—only scroll-reveal motion wrappers and analytics click links (`TrustSection`, `ServicesBentoSection`, `AgencyAndWhySection`, `ProcessAndIndustriesSection`, `PricingSection`, `FinalCtaSection`).
+  - **`P8` (`Navbar` Session Lookup):** Audited `authClient.useSession()` (`src/components/Navbar.tsx:22`) and Better Auth configuration. Kept `authClient.useSession()` unchanged because reading session cookies in `RootLayout` SSR would convert every static/SSG marketing route into dynamic SSR, Better Auth session tokens are `HttpOnly`, and introducing an unreliable non-`HttpOnly` cookie hint is explicitly ruled out.
+- **Batch 2 Changes Implemented (`P6` & `P7` — `15` source files):**
+  - **Created** `src/components/TrackedLinks.tsx` (`"use client"` leaf `TrackedLink` & `TrackedExternalLink` wrappers).
+  - **Modified** `src/components/MotionProvider.tsx` (`<LazyMotion features={domAnimation}>`) and `src/components/ScrollMotion.tsx` (`m.div` / `m.article` + reusable `RevealMotionCard`).
+  - **Modified** `HeroSection.tsx`, `StudioPreviewSection.tsx`, `Navbar.tsx`, `EnquiryStatusTracker.tsx`, `PortalWorkspace.tsx`, `TestimonialsAndFaqSection.tsx`: switched `motion.*` primitives to lightweight `m.*` primitives (preserving exact `initial`/`whileInView`/`whileHover`/scroll transitions).
+  - **Modified** `TrustSection.tsx`, `ServicesBentoSection.tsx`, `AgencyAndWhySection.tsx`, `ProcessAndIndustriesSection.tsx`, `PricingSection.tsx`, `FinalCtaSection.tsx`: removed `"use client"` and converted all 6 sections to Server Components delegating motion reveals to `ScrollMotion.tsx` and analytics links to `TrackedLinks.tsx`.
+- **Post-Edit Verification Evidence:**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` static/SSG routes built cleanly).
+  - **Static JS/CSS Chunk Directory Comparison (`.next/static/chunks/`):** Decreased from **`1,217,569 B` (`23` files)** before Batch 2 to **`1,098,751 B` (`21` files)** after Batch 2 (`-118,818 B` total directory reduction).
+  - Local `next start` HTTP checks (`/` `200`, `/services` `200`, `/pricing/starter-website` `200`, `/work` `200`, `/contact` `200`) confirmed full SSR output and `GTM-P663Q59G` intact (`gtmCount: 2`).
+- **Remaining Phase 3 Items Requiring Owner Decision:**
+  - **`P5` (`HeroSection` `initial={{ opacity: 0 }}`):** Untouched; requires separate owner approval for the first-load hero fade-in trade-off.
+  - **`P9` (`PortfolioSection` `layout` prop):** Deferred unless browser profiling demonstrates measurable reflow cost.
+  - **`P10` (Live Browser / Lighthouse Verification):** Visual Chrome DevTools & Lighthouse verification still requires running against the preview/deployed build in Windows Chrome.

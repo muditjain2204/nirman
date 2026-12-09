@@ -1,10 +1,7 @@
-"use client";
-
-import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { ScrollDriftBlock } from "@/components/ScrollMotion";
+import { TrackedExternalLink, TrackedLink } from "@/components/TrackedLinks";
 import { getWhatsAppUrl } from "@/config/site";
-import { trackEvent } from "@/lib/analytics";
 
 export function FinalCtaSection() {
   return (
@@ -38,27 +35,27 @@ export function FinalCtaSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <Link
+            <TrackedLink
               href="/contact"
-              onClick={() => trackEvent("cta_click", { label: "final_cta_start" })}
+              eventName="cta_click"
+              eventPayload={{ label: "final_cta_start" }}
               className="group inline-flex items-center gap-3 rounded-full bg-[#130c08] py-3 pr-3 pl-6 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#2a1d16]"
             >
               <span>Start Your Project</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f7f5f0] text-[#130c08] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
-            </Link>
+            </TrackedLink>
 
-            <a
+            <TrackedExternalLink
               href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { label: "final_cta_whatsapp" })}
+              eventName="whatsapp_click"
+              eventPayload={{ label: "final_cta_whatsapp" }}
               className="inline-flex items-center gap-2 rounded-full border-2 border-[#130c08] bg-transparent px-6 py-3.5 text-sm font-semibold text-[#130c08] transition-colors hover:bg-[#130c08] hover:text-[#f7f5f0]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Chat on WhatsApp</span>
-            </a>
+            </TrackedExternalLink>
           </div>
         </div>
         </ScrollDriftBlock>

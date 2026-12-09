@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { BUTTERY_EASE } from "@/components/ScrollMotion";
 import { trackEvent } from "@/lib/analytics";
@@ -23,7 +23,7 @@ export function HeroSection() {
   const copyY = useTransform(smoothScroll, [0, 1], [0, -24]);
 
   return (
-    <motion.section
+    <m.section
       ref={sectionRef}
       style={{ opacity: heroOpacity }}
       aria-label="Hero"
@@ -32,7 +32,7 @@ export function HeroSection() {
 
       {/* Top Swiss Metadata Strip (full-width divider line) */}
       <div className="relative z-10 w-full border-b border-white/12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
@@ -43,12 +43,12 @@ export function HeroSection() {
             <span>Websites · Landing Pages · Social Creative</span>
           </div>
           <div className="hidden sm:block" aria-hidden="true" />
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Full-Canvas Translucent Light-Grey Strip Containing NIRMAN STUDIO */}
       <div className="relative z-10 flex w-full flex-1 items-center bg-white/[0.055] backdrop-blur-[3px]">
-        <motion.div
+        <m.div
           style={{ y: logoY }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,13 +58,13 @@ export function HeroSection() {
           <p className="font-display text-[clamp(3.3rem,10.5vw,9.4rem)] leading-[0.86] tracking-[-0.01em] text-[#FF5738] uppercase drop-shadow-[0_10px_24px_rgba(0,0,0,0.75)] select-none [text-shadow:0_2px_8px_rgba(0,0,0,0.65),0_0_32px_rgba(255,87,56,0.24)]">
             NIRMAN STUDIO
           </p>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Bottom Headline & CTAs (full-width divider line above) */}
       <div className="relative z-10 w-full border-t border-white/12">
         <div className="mx-auto w-full max-w-[1440px] px-4 pt-7 pb-12 sm:px-6 lg:px-10 lg:pb-16">
-          <motion.div
+          <m.div
             style={{ y: copyY }}
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -113,7 +113,7 @@ export function HeroSection() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Bottom Structural Spacer preserving vertical balance */}
           <div
@@ -124,6 +124,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

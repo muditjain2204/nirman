@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { CheckCircle2, Eye, RefreshCw, Send } from "lucide-react";
 import { SPRING_UPLIFT } from "@/components/ScrollMotion";
 
@@ -118,7 +118,7 @@ export function EnquiryStatusTracker({
         }`}
       >
         {/* Sliding active capsule */}
-        <motion.div
+        <m.div
           aria-hidden="true"
           initial={false}
           animate={{ x: seen ? "100%" : "0%" }}

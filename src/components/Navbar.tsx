@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -140,7 +140,7 @@ export function Navbar() {
 
                   <AnimatePresence>
                     {servicesOpen ? (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: 12, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.97 }}
@@ -191,7 +191,7 @@ export function Navbar() {
                             ))}
                           </div>
                         </div>
-                      </motion.div>
+                      </m.div>
                     ) : null}
                   </AnimatePresence>
                 </div>
@@ -297,7 +297,7 @@ export function Navbar() {
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen ? (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -397,7 +397,7 @@ export function Navbar() {
                 </a>
               </div>
             </nav>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </header>

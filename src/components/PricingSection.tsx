@@ -1,16 +1,8 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import {
-  BUTTERY_EASE,
-  ScrollReveal,
-  SPRING_UPLIFT,
-} from "@/components/ScrollMotion";
+import { RevealMotionCard, ScrollReveal } from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
+import { TrackedLink } from "@/components/TrackedLinks";
 import { PRICING_PACKAGES } from "@/data/agency";
-import { trackEvent } from "@/lib/analytics";
 
 export function PricingSection() {
   return (
@@ -46,17 +38,12 @@ export function PricingSection() {
           {PRICING_PACKAGES.map((pkg, idx) => {
             const highlighted = Boolean(pkg.highlighted);
             return (
-              <motion.article
+              <RevealMotionCard
                 key={pkg.id}
-                initial={{ opacity: 0, y: 28, scale: 0.985 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: "some" }}
-                transition={{
-                  duration: 0.65,
-                  delay: idx * 0.06,
-                  ease: BUTTERY_EASE,
-                }}
-                whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+                as="article"
+                delay={idx * 0.06}
+                yOffset={28}
+                duration={0.65}
                 className={`group flex min-h-[250px] flex-col justify-between rounded-[22px] border p-6 transition-shadow duration-300 hover:shadow-[0_22px_45px_-16px_rgba(50,175,255,0.28)] sm:p-7 ${
                   highlighted
                     ? "border-[#ff633e] bg-[#f7f5f0] text-[#171717]"
@@ -86,11 +73,10 @@ export function PricingSection() {
                 </div>
 
                 <div className="mt-7 pt-2">
-                  <Link
+                  <TrackedLink
                     href={`/pricing/${pkg.slug}`}
-                    onClick={() =>
-                      trackEvent("package_select", { label: pkg.name })
-                    }
+                    eventName="package_select"
+                    eventPayload={{ label: pkg.name }}
                     className={`group/btn flex w-full items-center justify-between rounded-full px-4 py-2.5 text-xs font-semibold ${
                       highlighted
                         ? "btn-electric-hover border border-[#171717]/20 bg-[#171717] text-[#f7f5f0]"
@@ -102,9 +88,9 @@ export function PricingSection() {
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                       aria-hidden="true"
                     />
-                  </Link>
+                  </TrackedLink>
                 </div>
-              </motion.article>
+              </RevealMotionCard>
             );
           })}
         </div>
