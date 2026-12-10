@@ -485,6 +485,60 @@ export const PROJECTS: ProjectItem[] = [
       tags: ["AI App", "Voice UX", "Conversational AI"],
     },
   },
+  {
+    slug: "kamal-sweets",
+    title: "Kamal Sweets",
+    category: "Full Websites",
+    industry: "Artisanal Mithai & Namkeens",
+    servicesDelivered: [
+      "Business Website Development",
+      "E-Commerce Storefront",
+      "Heritage Brand Storytelling UI",
+    ],
+    badgeLabel: "Full Website · Mithai Storefront",
+    liveUrl: "https://kamal-sweets.vercel.app/",
+    year: "2026",
+    tagline:
+      "Heritage pure desi ghee mithai, small-batch namkeen, and winter gajak e-commerce storefront.",
+    shortDescription:
+      "Multi-collection Indian sweets storefront featuring Handcrafted Mithai, Tea-Time Namkeens, Morena Gajak, and Sunday Morning Hot Counter with pack-weight cart controls.",
+    overview:
+      "Kamal Sweets is an artisanal food and mithai e-commerce storefront crafted to translate generations of brass-kadhai culinary heritage into an inviting digital store—complete with curated collections, pack-size selection, and effortless cart ordering.",
+    problemStatement:
+      "Heritage mithai shops often depend on static PDFs or generic catalog templates that fail to convey pure desi ghee craftsmanship or organize sweets, namkeens, and seasonal gajak cleanly on mobile.",
+    ourApproach:
+      "Designed a warm brass-and-saffron editorial storefront featuring four structured collections, instant search, interactive 250g/500g/1kg weight selectors, quick-view drawers, and Weekend Hot Counter storytelling.",
+    outcome:
+      "Delivers a responsive, trustworthy digital storefront for Kamal Sweets enabling clean discovery and ordering across 32+ daily fresh delicacies.",
+    deliverables: [
+      "Full-stack responsive mithai & namkeen storefront",
+      "Multi-collection catalog, search & quick-view UI",
+      "250g / 500g / 1kg pack selector & live shopping cart",
+      "Weekend Hot Counter & heritage craftsmanship storytelling",
+    ],
+    heroImage: "/images/projects/kamal-sweets.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/kamal-sweets.jpg",
+        caption:
+          "Kamal Sweets pure desi ghee mithai showcase featuring silver-varq Kaju Katli and Motichoor Laddu.",
+      },
+      {
+        src: "/images/work-website-showcase.jpg",
+        caption: "Responsive multi-collection storefront browsing and pack-size cart selection.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "KAMAL SWEETS",
+      domain: "kamal-sweets.vercel.app",
+      headline: "Taste the Tradition of Purity.",
+      subline:
+        "Handcrafted pure desi ghee mithai, crispy small-batch namkeens, winter gajak, and Sunday morning specials.",
+      ctaLabel: "Explore Storefront",
+      tags: ["Mithai Storefront", "E-Commerce", "Heritage UI"],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {

@@ -169,4 +169,11 @@ export const WORK_SEO_MAP: Record<string, DynamicSeoEntry> = {
     relatedServiceSlug: "business-website-development",
     relatedServiceLabel: "Business Website Development",
   },
+  "kamal-sweets": {
+    title: "Kamal Sweets — Desi Ghee Mithai & Storefront",
+    description:
+      "Custom e-commerce storefront built for Kamal Sweets showcasing pure desi ghee mithai, namkeens, gajak & Weekend Hot Counter specials with pack-weight cart UX.",
+    relatedServiceSlug: "business-website-development",
+    relatedServiceLabel: "Business Website Development",
+  },
 };
