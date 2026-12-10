@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Link from "next/link";
 import { m, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { BUTTERY_EASE } from "@/components/ScrollMotion";
 import { trackEvent } from "@/lib/analytics";
 
 export function HeroSection() {
@@ -32,27 +31,19 @@ export function HeroSection() {
 
       {/* Top Swiss Metadata Strip (full-width divider line) */}
       <div className="relative z-10 w-full border-b border-white/12">
-        <m.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-3 px-4 pt-8 pb-5 font-mono text-[11px] tracking-[0.14em] text-[#a69f96] uppercase sm:grid-cols-3 sm:items-center sm:px-6 sm:pt-10 lg:px-10 lg:pt-12"
-        >
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-3 px-4 pt-8 pb-5 font-mono text-[11px] tracking-[0.14em] text-[#a69f96] uppercase sm:grid-cols-3 sm:items-center sm:px-6 sm:pt-10 lg:px-10 lg:pt-12">
           <div className="hidden sm:block" aria-hidden="true" />
           <div className="sm:text-center">
             <span>Websites · Landing Pages · Social Creative</span>
           </div>
           <div className="hidden sm:block" aria-hidden="true" />
-        </m.div>
+        </div>
       </div>
 
       {/* Full-Canvas Translucent Light-Grey Strip Containing NIRMAN STUDIO */}
       <div className="relative z-10 flex w-full flex-1 items-center bg-white/[0.055] backdrop-blur-[3px]">
         <m.div
           style={{ y: logoY }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.05, ease: BUTTERY_EASE }}
           className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
         >
           <p className="font-display text-[clamp(3.3rem,10.5vw,9.4rem)] leading-[0.86] tracking-[-0.01em] text-[#FF5738] uppercase drop-shadow-[0_10px_24px_rgba(0,0,0,0.75)] select-none [text-shadow:0_2px_8px_rgba(0,0,0,0.65),0_0_32px_rgba(255,87,56,0.24)]">
@@ -66,9 +57,6 @@ export function HeroSection() {
         <div className="mx-auto w-full max-w-[1440px] px-4 pt-7 pb-12 sm:px-6 lg:px-10 lg:pb-16">
           <m.div
             style={{ y: copyY }}
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: BUTTERY_EASE }}
             className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
           >
             <div className="hidden lg:col-span-4 lg:block" aria-hidden="true" />

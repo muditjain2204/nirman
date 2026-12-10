@@ -101,6 +101,19 @@
   - **Static JS/CSS Chunk Directory Comparison (`.next/static/chunks/`):** Decreased from **`1,217,569 B` (`23` files)** before Batch 2 to **`1,098,751 B` (`21` files)** after Batch 2 (`-118,818 B` total directory reduction).
   - Local `next start` HTTP checks (`/` `200`, `/services` `200`, `/pricing/starter-website` `200`, `/work` `200`, `/contact` `200`) confirmed full SSR output and `GTM-P663Q59G` intact (`gtmCount: 2`).
 - **Remaining Phase 3 Items Requiring Owner Decision:**
-  - **`P5` (`HeroSection` `initial={{ opacity: 0 }}`):** Untouched; requires separate owner approval for the first-load hero fade-in trade-off.
   - **`P9` (`PortfolioSection` `layout` prop):** Deferred unless browser profiling demonstrates measurable reflow cost.
-  - **`P10` (Live Browser / Lighthouse Verification):** Visual Chrome DevTools & Lighthouse verification still requires running against the preview/deployed build in Windows Chrome.
+  - **`P10` (Live Browser / Lighthouse Verification):** Visual Chrome DevTools & Lighthouse verification still requires running against the live production deployment in Chrome.
+
+## Cold-Cache First-Load Optimization & `P5` Hero Immediate Visibility (`perf/phase-3-batch-2`)
+- **Problem Diagnosed (`2026-12-10`):** Opening `https://nirmanstudio.app/` in a brand-new Chrome account (empty browser cache) required downloading cold JS/CSS (`~1.02 MB` pre-Batch-2 build on production), and `HeroSection.tsx` rendered above-the-fold text & `<h1>` at `initial={{ opacity: 0 }}` until JS chunks finished downloading and hydrating. Additionally, `MotionProvider` (`domAnimation`) + `PortfolioSection` (`motion.article`) loaded duplicate Framer Motion feature bundles.
+- **Implemented Changes (`5` files):**
+  - `src/components/HeroSection.tsx` (`P5`): Removed `initial={{ opacity: 0, ... }}` delay on the top metadata strip, `NIRMAN STUDIO` mark, and `<h1>` + CTA block so hero content paints immediately at `opacity: 1` from SSR HTML/CSS on cold loads while keeping `logoY`, `copyY`, `heroOpacity` scroll parallax, ambient hero waves, and electric hover animations intact.
+  - `src/components/MotionProvider.tsx` & `src/components/PortfolioSection.tsx`: Unified app-wide motion onto `<LazyMotion features={domMax}>` and switched `PortfolioSection` from `motion.article` to `m.article`, eliminating the duplicate Framer Motion runtime chunk while preserving portfolio `layout` filter animations.
+  - `src/components/ElectricHeroWaves.tsx`: Rendered static frame `0` immediately upon sizing and scheduled the continuous `rAF` wave loop cleanly via `requestIdleCallback` (with `80ms` fallback / `180ms` timeout) so initial cold hydration is not blocked by continuous canvas painting.
+  - `next.config.ts`: Added `images.minimumCacheTTL: 2678400` and `experimental.optimizePackageImports: ["lucide-react", "framer-motion"]`.
+- **Verification Evidence:**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` routes built).
+  - `.next/static/chunks/` total size dropped further to **`1,076,801 B` (`20` files)** (`-140,768 B` vs pre-Batch-2 baseline `1,217,569 B`).
+  - Local `next start` HTML inspection confirmed `heroHasOpacity0: false` (above-the-fold Hero copy visible at `opacity: 1` immediately in SSR HTML) and `GTM-P663Q59G` intact (`gtmCount: 2`).

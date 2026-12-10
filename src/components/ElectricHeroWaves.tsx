@@ -293,6 +293,24 @@ export function ElectricHeroWaves() {
       rafId = window.requestAnimationFrame(loop);
     };
 
+    let initialReady = Boolean(shouldReduceMotion);
+    let cancelScheduledStart: (() => void) | null = null;
+    const scheduleInitialLoop = () => {
+      if (shouldReduceMotion || document.hidden || !isVisible) return;
+      const activate = () => {
+        cancelScheduledStart = null;
+        initialReady = true;
+        startLoop();
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(activate, { timeout: 180 });
+        cancelScheduledStart = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(activate, 80);
+        cancelScheduledStart = () => window.clearTimeout(id);
+      }
+    };
+
     const resizeObserver = new ResizeObserver((entries) => {
       let sizeChanged = false;
       let heroChanged = false;
@@ -342,7 +360,9 @@ export function ElectricHeroWaves() {
         if (hasSized) {
           renderFrame(shouldReduceMotion ? 0 : elapsedSec);
         }
-        startLoop();
+        if (initialReady) {
+          startLoop();
+        }
       } else {
         stopLoop();
       }
@@ -364,10 +384,12 @@ export function ElectricHeroWaves() {
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     if (!shouldReduceMotion && !document.hidden) {
-      startLoop();
+      scheduleInitialLoop();
     }
 
     return () => {
+      cancelScheduledStart?.();
+      cancelScheduledStart = null;
       stopLoop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       intersectionObserver.disconnect();

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
 import {
   BUTTERY_EASE,
@@ -118,7 +118,7 @@ export function PortfolioSection() {
         {/* Filterable Project Cards Grid */}
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => (
-            <motion.article
+            <m.article
               key={project.slug}
               layout
               initial={{ opacity: 0, y: 30, scale: 0.985 }}
@@ -208,7 +208,7 @@ export function PortfolioSection() {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>
