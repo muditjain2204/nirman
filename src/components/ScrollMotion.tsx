@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useScroll, useSpring, useTransform } from "framer-motion";
 
 export const BUTTERY_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -35,7 +35,7 @@ export function ScrollReveal({
   hoverLift = false,
 }: ScrollRevealProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: yOffset, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: "some" }}
@@ -55,7 +55,74 @@ export function ScrollReveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
+  );
+}
+
+interface RevealMotionCardProps {
+  children: ReactNode;
+  as?: "div" | "article";
+  className?: string;
+  delay?: number;
+  yOffset?: number;
+  initialScale?: number;
+  duration?: number;
+  hoverY?: number;
+  hoverStiffness?: number;
+  hoverDamping?: number;
+  hoverMass?: number;
+}
+
+/**
+ * Scroll-reveal and spring-hover motion card island allowing parent sections to
+ * stay Server Components while preserving identical animation choreography.
+ */
+export function RevealMotionCard({
+  children,
+  as = "div",
+  className,
+  delay = 0,
+  yOffset = 28,
+  initialScale = 0.985,
+  duration = 0.65,
+  hoverY = -6,
+  hoverStiffness = 280,
+  hoverDamping = 26,
+  hoverMass = 0.7,
+}: RevealMotionCardProps) {
+  const Component = as === "article" ? m.article : m.div;
+  const initialState =
+    initialScale === 1
+      ? { opacity: 0, y: yOffset }
+      : { opacity: 0, y: yOffset, scale: initialScale };
+  const inViewState =
+    initialScale === 1
+      ? { opacity: 1, y: 0 }
+      : { opacity: 1, y: 0, scale: 1 };
+
+  return (
+    <Component
+      initial={initialState}
+      whileInView={inViewState}
+      viewport={{ once: false, amount: "some" }}
+      transition={{
+        duration,
+        delay,
+        ease: BUTTERY_EASE,
+      }}
+      whileHover={{
+        y: hoverY,
+        transition: {
+          type: "spring",
+          stiffness: hoverStiffness,
+          damping: hoverDamping,
+          mass: hoverMass,
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </Component>
   );
 }
 
@@ -91,13 +158,13 @@ export function ScrollDriftBlock({
   const scale = useTransform(smoothProgress, [0, 0.24, 0.78, 1], [0.97, 1, 1, 0.985]);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       style={{ y, opacity, scale }}
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -110,7 +177,7 @@ export function ScrollProgressBar() {
   });
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX }}
       className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#f24e1e] via-[#ff633e] to-[#32AFFF]"

@@ -5,10 +5,14 @@ export interface CheckoutPlanConfig {
   name: string;
   bookingAmountInr: number;
   bookingLabel: string;
+  allowsCustomAmount?: boolean;
   fullAmountInr: number | null;
   fullLabel: string | null;
   summary: string;
 }
+
+export const MIN_CUSTOM_PAYMENT_INR = 1;
+export const MAX_CUSTOM_PAYMENT_INR = 10_000_000;
 
 /**
  * Shared package payment schedule (amounts validated server-side before creating Razorpay orders).
@@ -36,7 +40,8 @@ export const RAZORPAY_CHECKOUT_PLANS: CheckoutPlanConfig[] = [
     slug: "custom-digital-experience",
     name: "Custom Build",
     bookingAmountInr: 5000,
-    bookingLabel: "₹5,000 Discovery & Architecture Deposit",
+    bookingLabel: "Custom amount (min ₹5,000 recommended)",
+    allowsCustomAmount: true,
     fullAmountInr: null,
     fullLabel: null,
     summary: "Credited 100% toward your bespoke proposal build",
@@ -54,7 +59,8 @@ export const RAZORPAY_CHECKOUT_PLANS: CheckoutPlanConfig[] = [
 
 export function resolvePlanPaymentAmount(
   packageSlug: string,
-  paymentMode: RazorpayPaymentMode
+  paymentMode: RazorpayPaymentMode,
+  customAmountInr?: number
 ): {
   plan: CheckoutPlanConfig;
   amountInr: number;
@@ -63,6 +69,32 @@ export function resolvePlanPaymentAmount(
 } | null {
   const plan = RAZORPAY_CHECKOUT_PLANS.find((item) => item.slug === packageSlug);
   if (!plan) return null;
+
+  if (plan.allowsCustomAmount) {
+    if (customAmountInr !== undefined) {
+      if (
+        !Number.isFinite(customAmountInr) ||
+        !Number.isInteger(customAmountInr) ||
+        customAmountInr < MIN_CUSTOM_PAYMENT_INR ||
+        customAmountInr > MAX_CUSTOM_PAYMENT_INR
+      ) {
+        return null;
+      }
+      return {
+        plan,
+        amountInr: customAmountInr,
+        amountPaise: customAmountInr * 100,
+        modeLabel: `₹${customAmountInr.toLocaleString("en-IN")} Custom Proposal Payment`,
+      };
+    }
+
+    return {
+      plan,
+      amountInr: plan.bookingAmountInr,
+      amountPaise: plan.bookingAmountInr * 100,
+      modeLabel: plan.bookingLabel,
+    };
+  }
 
   if (paymentMode === "full" && plan.fullAmountInr && plan.fullLabel) {
     return {

@@ -1,12 +1,8 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, Globe, Layout, Layers, Palette, RefreshCw, Share2 } from "lucide-react";
-import { BUTTERY_EASE, ScrollReveal, SPRING_UPLIFT } from "@/components/ScrollMotion";
+import { RevealMotionCard, ScrollReveal } from "@/components/ScrollMotion";
 import { ActionPillButton, SectionPill } from "@/components/SectionPill";
+import { TrackedLink } from "@/components/TrackedLinks";
 import { ACTIVE_SERVICES, ServiceItem } from "@/data/services";
-import { trackEvent } from "@/lib/analytics";
 
 const SERVICE_ICONS: Record<string, typeof Globe> = {
   "business-website-development": Globe,
@@ -22,12 +18,11 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
   const isOrange = service.tone === "orange";
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 32, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: "some" }}
-      transition={{ duration: 0.65, delay: idx * 0.05, ease: BUTTERY_EASE }}
-      whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+    <RevealMotionCard
+      as="article"
+      delay={idx * 0.05}
+      yOffset={32}
+      duration={0.65}
       className={`group relative flex min-h-[190px] flex-col justify-between rounded-[22px] p-6 transition-all duration-300 hover:shadow-[0_22px_45px_-16px_rgba(50,175,255,0.28)] sm:min-h-[215px] sm:p-7 ${
         isOrange
           ? "bg-[#f24e1e] text-[#f7f5f0]"
@@ -44,10 +39,11 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
           {service.index} · {service.category === "web" ? "Web Build" : "Social Brand"}
         </span>
 
-        <Link
+        <TrackedLink
           href={`/services/${service.slug}`}
-          onClick={() => trackEvent("service_view", { label: service.title })}
-          aria-label={`View ${service.title} details`}
+          eventName="service_view"
+          eventPayload={{ label: service.title }}
+          ariaLabel={`View ${service.title} details`}
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 after:absolute after:inset-0 group-hover:scale-105 group-hover:rotate-6 group-hover:bg-[#32AFFF] group-hover:text-[#08131B] group-hover:shadow-[0_0_20px_rgba(50,175,255,0.65)] ${
             isOrange
               ? "bg-[#f7f5f0] text-[#f24e1e]"
@@ -55,7 +51,7 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
           }`}
         >
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        </TrackedLink>
       </div>
 
       {/* Bottom Title + Subtle Service Icon */}
@@ -73,7 +69,7 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
           <Icon className="h-4 w-4" />
         </span>
       </div>
-    </motion.article>
+    </RevealMotionCard>
   );
 }
 

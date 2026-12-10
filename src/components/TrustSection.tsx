@@ -1,7 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ScrollReveal } from "@/components/ScrollMotion";
+import { RevealMotionCard, ScrollReveal } from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
 import { TRUST_POINTS } from "@/data/agency";
 
@@ -36,20 +33,17 @@ export function TrustSection() {
         {/* Clean 3x2 Architectural Grid without heavy rounded card clutter */}
         <div className="mt-12 grid grid-cols-1 border-t border-l border-[#171717]/12 sm:grid-cols-2 lg:grid-cols-3">
           {TRUST_POINTS.map((point, idx) => (
-            <motion.div
+            <RevealMotionCard
               key={point.index}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: "some" }}
-              transition={{
-                duration: 0.62,
-                delay: idx * 0.055,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{
-                y: -4,
-                transition: { type: "spring", stiffness: 300, damping: 24 },
-              }}
+              as="div"
+              delay={idx * 0.055}
+              yOffset={26}
+              initialScale={1}
+              duration={0.62}
+              hoverY={-4}
+              hoverStiffness={300}
+              hoverDamping={24}
+              hoverMass={1}
               className="group border-r border-b border-[#171717]/12 bg-[#f7f5f0]/70 p-7 transition-all duration-200 hover:border-[#32AFFF]/45 hover:bg-[#E3F5FF]/85 hover:shadow-[0_14px_30px_-14px_rgba(50,175,255,0.42),inset_0_1px_0_rgba(255,255,255,0.85)] sm:p-8"
             >
               <div className="flex items-center justify-between">
@@ -67,7 +61,7 @@ export function TrustSection() {
               <p className="mt-2.5 text-sm leading-relaxed text-[#59544e]">
                 {point.description}
               </p>
-            </motion.div>
+            </RevealMotionCard>
           ))}
         </div>
       </div>

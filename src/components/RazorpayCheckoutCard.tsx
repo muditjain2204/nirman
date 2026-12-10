@@ -96,6 +96,7 @@ export function RazorpayCheckoutCard({
 
   const [packageSlug, setPackageSlug] = useState(validInitialSlug);
   const [paymentMode, setPaymentMode] = useState<RazorpayPaymentMode>("booking");
+  const [customAmountInput, setCustomAmountInput] = useState("");
   const [customerName, setCustomerName] = useState(initialName);
   const [customerEmail, setCustomerEmail] = useState(initialEmail);
   const [customerWhatsapp, setCustomerWhatsapp] = useState("");
@@ -105,16 +106,43 @@ export function RazorpayCheckoutCard({
     null
   );
 
+  const selectedPlan = useMemo(
+    () =>
+      RAZORPAY_CHECKOUT_PLANS.find((p) => p.slug === packageSlug) ??
+      RAZORPAY_CHECKOUT_PLANS[0],
+    [packageSlug]
+  );
+
+  const parsedCustomAmount = useMemo(() => {
+    const trimmed = customAmountInput.trim();
+    if (!trimmed) return undefined;
+    const n = Number(trimmed);
+    return Number.isInteger(n) && n >= 1 ? n : null;
+  }, [customAmountInput]);
+
   const selectedResolution = useMemo(
     () =>
-      resolvePlanPaymentAmount(packageSlug, paymentMode) ??
-      resolvePlanPaymentAmount("starter-website", "booking")!,
-    [packageSlug, paymentMode]
+      resolvePlanPaymentAmount(
+        packageSlug,
+        paymentMode,
+        selectedPlan.allowsCustomAmount ? (parsedCustomAmount ?? undefined) : undefined
+      ) ?? resolvePlanPaymentAmount("starter-website", "booking")!,
+    [packageSlug, paymentMode, selectedPlan.allowsCustomAmount, parsedCustomAmount]
   );
+
+  const hasValidPayableAmount =
+    !selectedPlan.allowsCustomAmount ||
+    (parsedCustomAmount !== undefined && parsedCustomAmount !== null);
 
   const handleCheckout = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
+
+    if (selectedPlan.allowsCustomAmount && !hasValidPayableAmount) {
+      setErrorMessage("Please enter the amount in INR you want to pay (minimum ₹1).");
+      return;
+    }
+
     setProcessing(true);
 
     try {
@@ -134,6 +162,9 @@ export function RazorpayCheckoutCard({
         body: JSON.stringify({
           packageSlug,
           paymentMode,
+          customAmountInr: selectedPlan.allowsCustomAmount
+            ? parsedCustomAmount
+            : undefined,
           customerName,
           customerEmail,
           customerWhatsapp,
@@ -326,32 +357,66 @@ export function RazorpayCheckoutCard({
             Payment Option
           </span>
           <div className="mt-1.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => setPaymentMode("booking")}
-              className={`relative rounded-xl border p-3.5 text-left transition-all ${
-                paymentMode === "booking"
-                  ? "border-[#f24e1e] bg-[#fff5f2] shadow-[0_6px_16px_-10px_rgba(242,78,30,0.45)]"
-                  : "border-[#171717]/12 bg-[#faf9f6] hover:border-[#32AFFF]/60"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-[#f24e1e] uppercase">
-                  Booking Advance
-                </span>
-                {paymentMode === "booking" ? (
+            {selectedPlan.allowsCustomAmount ? (
+              <div className="relative rounded-xl border border-[#f24e1e] bg-[#fff5f2] p-3.5 text-left shadow-[0_6px_16px_-10px_rgba(242,78,30,0.45)]">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="rzp-custom-amount"
+                    className="font-mono text-[10px] tracking-[0.12em] text-[#f24e1e] uppercase"
+                  >
+                    Custom Amount (INR)
+                  </label>
                   <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#f24e1e] text-white">
                     <Check className="h-2.5 w-2.5" aria-hidden="true" />
                   </span>
-                ) : null}
+                </div>
+                <div className="mt-1.5 flex items-center rounded-lg border border-[#171717]/15 bg-white px-3 py-1.5 transition-colors focus-within:border-[#32AFFF]">
+                  <span className="mr-1.5 text-base font-bold text-[#111111]">₹</span>
+                  <input
+                    id="rzp-custom-amount"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    value={customAmountInput}
+                    onChange={(e) =>
+                      setCustomAmountInput(e.target.value.replace(/[^\d]/g, ""))
+                    }
+                    placeholder="min 5000"
+                    className="w-full bg-transparent text-base font-bold text-[#111111] placeholder:font-medium placeholder:text-[#78716c]/75 focus:outline-none"
+                  />
+                </div>
+                <p className="mt-1.5 text-xs text-[#57534e]">
+                  Pay any custom amount (e.g. ₹100 or min ₹5,000 recommended)
+                </p>
               </div>
-              <p className="mt-0.5 text-base font-bold text-[#111111]">
-                ₹{selectedResolution.plan.bookingAmountInr.toLocaleString("en-IN")}
-              </p>
-              <p className="mt-0.5 text-xs text-[#57534e]">
-                {selectedResolution.plan.bookingLabel}
-              </p>
-            </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPaymentMode("booking")}
+                className={`relative rounded-xl border p-3.5 text-left transition-all ${
+                  paymentMode === "booking"
+                    ? "border-[#f24e1e] bg-[#fff5f2] shadow-[0_6px_16px_-10px_rgba(242,78,30,0.45)]"
+                    : "border-[#171717]/12 bg-[#faf9f6] hover:border-[#32AFFF]/60"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] tracking-[0.12em] text-[#f24e1e] uppercase">
+                    Booking Advance
+                  </span>
+                  {paymentMode === "booking" ? (
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#f24e1e] text-white">
+                      <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-0.5 text-base font-bold text-[#111111]">
+                  ₹{selectedResolution.plan.bookingAmountInr.toLocaleString("en-IN")}
+                </p>
+                <p className="mt-0.5 text-xs text-[#57534e]">
+                  {selectedResolution.plan.bookingLabel}
+                </p>
+              </button>
+            )}
 
             {selectedResolution.plan.fullAmountInr &&
             selectedResolution.plan.fullLabel ? (
@@ -464,7 +529,9 @@ export function RazorpayCheckoutCard({
             <>
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>
-                Pay ₹{selectedResolution.amountInr.toLocaleString("en-IN")} via Razorpay
+                {selectedPlan.allowsCustomAmount && !hasValidPayableAmount
+                  ? "Enter Amount to Pay via Razorpay"
+                  : `Pay ₹${selectedResolution.amountInr.toLocaleString("en-IN")} via Razorpay`}
               </span>
             </>
           )}

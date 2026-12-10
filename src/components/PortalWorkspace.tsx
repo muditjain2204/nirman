@@ -24,7 +24,7 @@ import type { EnquiryRecord, EnquiryStatus, PaymentRecord } from "@/lib/db";
 import { EnquiryStatusTracker } from "@/components/EnquiryStatusTracker";
 import { SectionPill } from "@/components/SectionPill";
 import { ScrollReveal, SPRING_UPLIFT } from "@/components/ScrollMotion";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface PortalWorkspaceProps {
   user: {
@@ -268,7 +268,7 @@ export function PortalWorkspace({
                   item.ownerSeenAt || item.status !== "new" || item.ownerReply
                 );
                 return (
-                  <motion.article
+                  <m.article
                     key={item.id}
                     whileHover={{ y: -4, transition: SPRING_UPLIFT }}
                     className="flex flex-col justify-between rounded-[22px] border border-white/12 bg-[#1a110c] p-6"
@@ -420,7 +420,7 @@ export function PortalWorkspace({
                         ) : null}
                       </div>
                     </div>
-                  </motion.article>
+                  </m.article>
                 );
               })}
             </div>

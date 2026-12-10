@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { insertPaymentOrder } from "@/lib/db";
 import {
   getRazorpayClient,
+  RAZORPAY_CHECKOUT_PLANS,
   type RazorpayPaymentMode,
   resolvePlanPaymentAmount,
 } from "@/lib/razorpay";
@@ -12,6 +13,7 @@ export async function POST(request: NextRequest) {
   let body: {
     packageSlug?: unknown;
     paymentMode?: unknown;
+    customAmountInr?: unknown;
     customerName?: unknown;
     customerEmail?: unknown;
     customerWhatsapp?: unknown;
@@ -55,10 +57,36 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const resolved = resolvePlanPaymentAmount(packageSlug, paymentMode);
+  const planConfig = RAZORPAY_CHECKOUT_PLANS.find(
+    (item) => item.slug === packageSlug
+  );
+  const rawCustomAmount =
+    typeof body.customAmountInr === "number"
+      ? body.customAmountInr
+      : typeof body.customAmountInr === "string" && body.customAmountInr.trim()
+        ? Number(body.customAmountInr.trim())
+        : undefined;
+
+  if (planConfig?.allowsCustomAmount && rawCustomAmount === undefined) {
+    return NextResponse.json(
+      { ok: false, error: "Please enter the amount in INR you want to pay." },
+      { status: 400 }
+    );
+  }
+
+  const resolved = resolvePlanPaymentAmount(
+    packageSlug,
+    paymentMode,
+    planConfig?.allowsCustomAmount ? rawCustomAmount : undefined
+  );
   if (!resolved) {
     return NextResponse.json(
-      { ok: false, error: "Selected package could not be resolved." },
+      {
+        ok: false,
+        error: planConfig?.allowsCustomAmount
+          ? "Please enter a valid whole-rupee amount (at least ₹1)."
+          : "Selected package could not be resolved.",
+      },
       { status: 400 }
     );
   }

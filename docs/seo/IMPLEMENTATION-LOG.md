@@ -64,3 +64,56 @@
   - Code-level audit verified every `<input>`, `<select>`, and `<textarea>` in `src/` carries `text-base sm:*`.
 - **Remaining Visual / Browser Testing Limitations:**
   - Live headless Chrome / Playwright browser rendering could not be executed in this WSL Linux environment (missing `libnspr4.so` for Playwright Chromium and no local Chrome DevTools debugging session), so client-side hydrated form values after `?service=` / `?package=` / `?ref=` navigation, visual canvas wave pause/resume across scroll, iOS auto-zoom in a live browser, and `/contact` email card rendering at `640px`, `768px`, and `1023px` were **not visually verified** here and still require live Chrome DevTools QA.
+
+## Google Tag Manager Integration (`GTM-P663Q59G`) (Branch `feat/gtm-integration`)
+- **Code Implementation Status:** **Complete & Verified on `feat/gtm-integration`**
+  - `package.json` & `package-lock.json`: Installed `@next/third-parties@16.4.6` matching Next.js `16.4.6`.
+  - `.env.example`: Documented `NEXT_PUBLIC_GTM_ID=GTM-P663Q59G` under Analytics & Tag Manager (configured `.env.local` and Vercel Production/Preview `Config` variables without committing secrets).
+  - `src/app/layout.tsx`: Imported `{ GoogleTagManager } from "@next/third-parties/google"` and rendered `<GoogleTagManager gtmId={gtmId} />` conditionally when `process.env.NODE_ENV === "production" && Boolean(gtmId)`. Preserved all existing metadata, schemas, UI, and animations without pasting raw `<script>` tags into `<head>` or introducing duplicate tags.
+- **Verification Evidence (`npm run lint`, `npm run typecheck`, `npm run build` + `NODE_ENV=production NEXT_PUBLIC_GTM_ID=GTM-P663Q59G npm run start`):**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` static/SSG routes built).
+  - Rendered production HTML inspection (`/`, `/services`, `/contact` at HTTP `200`): confirmed `<link rel="preload" href="https://www.googletagmanager.com/gtm.js?id=GTM-P663Q59G" as="script"/>` and Flight payload `{"gtmId":"GTM-P663Q59G"}` hydrating `<GoogleTagManager />` post-hydration, zero duplicate GTM script tags, and zero duplicate `gtag/js` tags (`NEXT_PUBLIC_GA_MEASUREMENT_ID` unset).
+- **Pending Manual Owner Actions (Required After Deploy):**
+  1. Open/merge the `feat/gtm-integration` PR into `main` on GitHub so Git stays aligned with Production.
+  2. Link your **GA4 Measurement ID** inside Google Tag Manager (`tagmanager.google.com`).
+  3. **Publish** the GTM container (`GTM-P663Q59G`).
+  4. **Test** live `https://nirmanstudio.app` in Tag Assistant & **GA4 Realtime**.
+  5. **Link Google Search Console to GA4** in Search Console / GA4 admin settings.
+
+## Phase 3 — Investigations (`P4`, `P6`, `P7`, `P8`) & Batch 2 (`P6`, `P7`) (Branch `perf/phase-3-batch-2`)
+- **Strict Scope Guardrails Maintained:** Preserved `P5` (`HeroSection.tsx` `initial={{ opacity: 0 }}` untouched pending separate owner approval) and kept `P9` (`PortfolioSection.tsx` `layout` prop) deferred; preserved all existing visual design, animations, SEO metadata, schemas, and GTM config.
+- **Investigation Findings (`P4`, `P6`, `P7`, `P8`):**
+  - **`P4` (Image Delivery & Cache Headers):** Audited all 9 showcase assets in `public/images/projects/` against live `https://nirmanstudio.app/_next/image?w=640&q=75`. All 9 currently return `HTTP 200`, `content-type: image/avif`, `x-vercel-cache: HIT` (`age: ~616780`–`616808` s / ~7.1 days), and transferred payload sizes between `8,775 B` and `20,401 B` (the 4 larger PNGs compress down to `10.6–13.5 KB` AVIFs). Kept `next.config.ts` and image files unmodified.
+  - **`P6` (`LazyMotion` Compatibility):** Verified `framer-motion` `14.14.0` exports `LazyMotion`, `domAnimation`, `domMax`, and `m`. Code-wide audit showed `PortfolioSection.tsx` is the only component using the `layout` prop (requiring `domMax`), while all other animated sections work cleanly under `domAnimation`. Migrated `MotionProvider.tsx` to `<LazyMotion features={domAnimation}>` (without `strict` so deferred `PortfolioSection` `layout` continues functioning cleanly).
+  - **`P7` (Server/Client Component Split):** Verified 6 homepage sections contained no React state/refs/DOM APIs—only scroll-reveal motion wrappers and analytics click links (`TrustSection`, `ServicesBentoSection`, `AgencyAndWhySection`, `ProcessAndIndustriesSection`, `PricingSection`, `FinalCtaSection`).
+  - **`P8` (`Navbar` Session Lookup):** Audited `authClient.useSession()` (`src/components/Navbar.tsx:22`) and Better Auth configuration. Kept `authClient.useSession()` unchanged because reading session cookies in `RootLayout` SSR would convert every static/SSG marketing route into dynamic SSR, Better Auth session tokens are `HttpOnly`, and introducing an unreliable non-`HttpOnly` cookie hint is explicitly ruled out.
+- **Batch 2 Changes Implemented (`P6` & `P7` — `15` source files):**
+  - **Created** `src/components/TrackedLinks.tsx` (`"use client"` leaf `TrackedLink` & `TrackedExternalLink` wrappers).
+  - **Modified** `src/components/MotionProvider.tsx` (`<LazyMotion features={domAnimation}>`) and `src/components/ScrollMotion.tsx` (`m.div` / `m.article` + reusable `RevealMotionCard`).
+  - **Modified** `HeroSection.tsx`, `StudioPreviewSection.tsx`, `Navbar.tsx`, `EnquiryStatusTracker.tsx`, `PortalWorkspace.tsx`, `TestimonialsAndFaqSection.tsx`: switched `motion.*` primitives to lightweight `m.*` primitives (preserving exact `initial`/`whileInView`/`whileHover`/scroll transitions).
+  - **Modified** `TrustSection.tsx`, `ServicesBentoSection.tsx`, `AgencyAndWhySection.tsx`, `ProcessAndIndustriesSection.tsx`, `PricingSection.tsx`, `FinalCtaSection.tsx`: removed `"use client"` and converted all 6 sections to Server Components delegating motion reveals to `ScrollMotion.tsx` and analytics links to `TrackedLinks.tsx`.
+- **Post-Edit Verification Evidence:**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` static/SSG routes built cleanly).
+  - **Static JS/CSS Chunk Directory Comparison (`.next/static/chunks/`):** Decreased from **`1,217,569 B` (`23` files)** before Batch 2 to **`1,098,751 B` (`21` files)** after Batch 2 (`-118,818 B` total directory reduction).
+  - Local `next start` HTTP checks (`/` `200`, `/services` `200`, `/pricing/starter-website` `200`, `/work` `200`, `/contact` `200`) confirmed full SSR output and `GTM-P663Q59G` intact (`gtmCount: 2`).
+- **Remaining Phase 3 Items Requiring Owner Decision:**
+  - **`P9` (`PortfolioSection` `layout` prop):** Deferred unless browser profiling demonstrates measurable reflow cost.
+  - **`P10` (Live Browser / Lighthouse Verification):** Visual Chrome DevTools & Lighthouse verification still requires running against the live production deployment in Chrome.
+
+## Cold-Cache First-Load Optimization & `P5` Hero Immediate Visibility (`perf/phase-3-batch-2`)
+- **Problem Diagnosed (`2026-12-10`):** Opening `https://nirmanstudio.app/` in a brand-new Chrome account (empty browser cache) required downloading cold JS/CSS (`~1.02 MB` pre-Batch-2 build on production), and `HeroSection.tsx` rendered above-the-fold text & `<h1>` at `initial={{ opacity: 0 }}` until JS chunks finished downloading and hydrating. Additionally, `MotionProvider` (`domAnimation`) + `PortfolioSection` (`motion.article`) loaded duplicate Framer Motion feature bundles.
+- **Implemented Changes (`5` files):**
+  - `src/components/HeroSection.tsx` (`P5`): Removed `initial={{ opacity: 0, ... }}` delay on the top metadata strip, `NIRMAN STUDIO` mark, and `<h1>` + CTA block so hero content paints immediately at `opacity: 1` from SSR HTML/CSS on cold loads while keeping `logoY`, `copyY`, `heroOpacity` scroll parallax, ambient hero waves, and electric hover animations intact.
+  - `src/components/MotionProvider.tsx` & `src/components/PortfolioSection.tsx`: Unified app-wide motion onto `<LazyMotion features={domMax}>` and switched `PortfolioSection` from `motion.article` to `m.article`, eliminating the duplicate Framer Motion runtime chunk while preserving portfolio `layout` filter animations.
+  - `src/components/ElectricHeroWaves.tsx`: Rendered static frame `0` immediately upon sizing and scheduled the continuous `rAF` wave loop cleanly via `requestIdleCallback` (with `80ms` fallback / `180ms` timeout) so initial cold hydration is not blocked by continuous canvas painting.
+  - `next.config.ts`: Added `images.minimumCacheTTL: 2678400` and `experimental.optimizePackageImports: ["lucide-react", "framer-motion"]`.
+- **Verification Evidence:**
+  - `npm run lint`: passed (`0` errors).
+  - `npm run typecheck`: passed (`0` errors).
+  - `npm run build`: passed (`38/38` routes built).
+  - `.next/static/chunks/` total size dropped further to **`1,076,801 B` (`20` files)** (`-140,768 B` vs pre-Batch-2 baseline `1,217,569 B`).
+  - Local `next start` HTML inspection confirmed `heroHasOpacity0: false` (above-the-fold Hero copy visible at `opacity: 1` immediately in SSR HTML) and `GTM-P663Q59G` intact (`gtmCount: 2`).

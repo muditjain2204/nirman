@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Minus, Plus, Quote } from "lucide-react";
 import {
   BUTTERY_EASE,
@@ -44,7 +44,7 @@ export function TestimonialsAndFaqSection() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {TESTIMONIALS.map((item, idx) => (
-              <motion.article
+              <m.article
                 key={item.id}
                 initial={{ opacity: 0, y: 30, scale: 0.985 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -83,7 +83,7 @@ export function TestimonialsAndFaqSection() {
                     </p>
                   </div>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
         </div>

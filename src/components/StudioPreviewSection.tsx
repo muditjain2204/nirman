@@ -6,7 +6,7 @@ import {
   AnimatePresence,
   cubicBezier,
   easeInOut,
-  motion,
+  m,
   useScroll,
   useSpring,
   useTransform,
@@ -112,7 +112,7 @@ export function StudioPreviewSection() {
           ref={deviceStageRef}
           className="relative mx-auto max-w-5xl [perspective:1600px]"
         >
-          <motion.div
+          <m.div
             style={{
               opacity: deviceOpacity,
               scale: deviceScale,
@@ -124,7 +124,7 @@ export function StudioPreviewSection() {
           >
             <AnimatePresence mode="wait">
               {mockupView === "desktop" ? (
-                <motion.div
+                <m.div
                   key="desktop-3d-laptop"
                   initial={{ opacity: 0, rotateX: 8, scale: 0.96 }}
                   animate={{ opacity: 1, rotateX: 0, scale: 1 }}
@@ -236,9 +236,9 @@ export function StudioPreviewSection() {
                       <div className="mx-auto h-1.5 w-24 rounded-b-md bg-[#0e0c0b] shadow-inner" />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.div
+                <m.div
                   key="mobile-3d-phone"
                   initial={{ opacity: 0, rotateY: -10, scale: 0.96 }}
                   animate={{ opacity: 1, rotateY: 0, scale: 1 }}
@@ -342,10 +342,10 @@ export function StudioPreviewSection() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

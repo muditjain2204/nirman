@@ -1,17 +1,13 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import {
-  BUTTERY_EASE,
+  RevealMotionCard,
   ScrollDriftBlock,
   ScrollReveal,
-  SPRING_UPLIFT,
 } from "@/components/ScrollMotion";
 import { SectionPill } from "@/components/SectionPill";
+import { TrackedLink } from "@/components/TrackedLinks";
 import { WHITE_LABEL_POINTS, WHY_CHOOSE_POINTS } from "@/data/agency";
-import { trackEvent } from "@/lib/analytics";
 
 export function AgencyAndWhySection() {
   return (
@@ -41,18 +37,17 @@ export function AgencyAndWhySection() {
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <Link
+                  <TrackedLink
                     href={`/contact?service=${encodeURIComponent("Agency White-Label Partnership")}`}
-                    onClick={() => {
-                      trackEvent("cta_click", { label: "agency_partner_enquiry" });
-                    }}
+                    eventName="cta_click"
+                    eventPayload={{ label: "agency_partner_enquiry" }}
                     className="group inline-flex items-center gap-3 rounded-full bg-[#f24e1e] py-2.5 pr-2.5 pl-6 text-sm font-semibold text-[#f7f5f0] transition-colors hover:bg-[#ff633e]"
                   >
                     <span>Discuss a Partnership</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f7f5f0] text-[#f24e1e]">
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </span>
-                  </Link>
+                  </TrackedLink>
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#a69f96]">
                     <ShieldCheck className="h-4 w-4 text-[#ff633e]" aria-hidden="true" />
                     NDA-Ready Discretion
@@ -62,17 +57,12 @@ export function AgencyAndWhySection() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                 {WHITE_LABEL_POINTS.map((item, idx) => (
-                  <motion.div
+                  <RevealMotionCard
                     key={item.title}
-                    initial={{ opacity: 0, y: 26, scale: 0.985 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: false, amount: "some" }}
-                    transition={{
-                      duration: 0.62,
-                      delay: idx * 0.06,
-                      ease: BUTTERY_EASE,
-                    }}
-                    whileHover={{ y: -6, transition: SPRING_UPLIFT }}
+                    as="div"
+                    delay={idx * 0.06}
+                    yOffset={26}
+                    duration={0.62}
                     className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#130c08] p-6"
                   >
                     <div className="flex items-center justify-between">
@@ -92,7 +82,7 @@ export function AgencyAndWhySection() {
                         {item.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </RevealMotionCard>
                 ))}
               </div>
             </div>
