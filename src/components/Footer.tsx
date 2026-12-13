@@ -85,6 +85,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/pricing"
+                  className="text-sm text-[#f7f5f0]/80 transition-colors hover:text-[#ff633e]"
+                >
+                  Pricing &amp; Packages
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/about"
                   className="text-sm text-[#f7f5f0]/80 transition-colors hover:text-[#ff633e]"
                 >

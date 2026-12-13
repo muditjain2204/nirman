@@ -23,6 +23,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services", hasDropdown: true },
     { label: "Our Work", href: "/work" },
+    { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
