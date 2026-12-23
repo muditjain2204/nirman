@@ -191,6 +191,15 @@ export function PortalWorkspace({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              {isAdmin ? (
+                <Link
+                  href="/portal/custom-build"
+                  className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-[#f24e1e]/40 bg-[#f24e1e]/15 px-4 py-2.5 text-xs font-semibold text-[#ff633e]"
+                >
+                  <span>Custom Build Console</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              ) : null}
               <Link
                 href="/checkout"
                 className="btn-electric-hover inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-[#f7f5f0]"
