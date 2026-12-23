@@ -219,6 +219,29 @@ export default function PricingIndexPage() {
               ))}
             </div>
           </div>
+
+          <div className="mt-10 flex flex-col justify-between gap-5 rounded-[24px] border border-[#f24e1e]/35 bg-white p-7 sm:flex-row sm:items-center">
+            <div>
+              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#f24e1e] uppercase">
+                Interactive Estimator
+              </span>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[#171717]">
+                Need a custom Website, Mobile App, or Combined quote?
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm text-[#59544e]">
+                Select exact features across 99 website and 66 mobile app modules, inspect
+                UI previews, check the ₹50,000 Android Starter preset, and download a
+                branded quotation PDF.
+              </p>
+            </div>
+            <Link
+              href="/custom-build"
+              className="btn-orange-electric inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+            >
+              <span>Open Custom Build Calculator</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

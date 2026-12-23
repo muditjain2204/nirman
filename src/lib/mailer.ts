@@ -34,6 +34,26 @@ export interface PaymentReceiptEmailPayload {
   customerWhatsapp: string | null;
 }
 
+export interface CustomQuotationEmailPayload {
+  referenceId: string;
+  clientName: string;
+  businessName: string;
+  clientEmail: string;
+  phone: string;
+  whatsapp: string;
+  businessCategory: string;
+  projectTypeLabel: string;
+  approxBudget: string;
+  preferredTimeline: string;
+  specialRequirements: string;
+  selectedCount: number;
+  developmentSubtotalInr: number;
+  sharedDeductionInr: number;
+  discountInr: number;
+  finalTotalInr: number;
+  plainSummary: string;
+}
+
 function escapeHtml(input: string): string {
   return input
     .replaceAll("&", "&amp;")
@@ -294,6 +314,100 @@ export async function sendPaymentConfirmationEmail(
     return { sent: true };
   } catch (err) {
     console.error("Failed to send payment confirmation email:", err);
+    return { sent: false, reason: "SMTP send failed" };
+  }
+}
+
+/**
+ * Emails Nirman Studio when a visitor or admin submits a Custom Build quotation enquiry.
+ */
+export async function sendCustomQuotationNotification(
+  payload: CustomQuotationEmailPayload
+): Promise<{ sent: boolean; reason?: string }> {
+  const smtp = getSmtpTransport();
+  if (!smtp) {
+    return { sent: false, reason: "SMTP credentials not configured" };
+  }
+
+  const recipients = (
+    process.env.ENQUIRY_TO_EMAIL ||
+    process.env.ADMIN_EMAILS ||
+    smtp.user
+  )
+    .split(",")
+    .map((addr) => addr.trim())
+    .filter(Boolean);
+
+  if (recipients.length === 0) {
+    return { sent: false, reason: "No recipient addresses configured" };
+  }
+
+  const cleanPhone = payload.whatsapp.replace(/\D/g, "");
+  const whatsappLink = cleanPhone ? `https://wa.me/${cleanPhone}` : "";
+  const formattedFinal = `₹${payload.finalTotalInr.toLocaleString("en-IN")}`;
+  const subject = `[Nirman Studio] Custom Build Quotation ${payload.referenceId} (${formattedFinal}) — ${payload.businessName}`;
+
+  const text = [
+    payload.plainSummary,
+    "",
+    `Client Phone: ${payload.phone}`,
+    `WhatsApp: ${payload.whatsapp}${whatsappLink ? ` (${whatsappLink})` : ""}`,
+    `Email: ${payload.clientEmail}`,
+    `Business Category: ${payload.businessCategory}`,
+    `Approximate Budget: ${payload.approxBudget || "Not specified"}`,
+    `Preferred Timeline: ${payload.preferredTimeline || "Not specified"}`,
+    payload.specialRequirements ? `Special Requirements:\n${payload.specialRequirements}` : "",
+    "",
+    "Manage quotation in Admin Console: https://nirmanstudio.app/portal/custom-build",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 640px; margin: 0 auto; background: #130c08; color: #f7f5f0; padding: 28px; border-radius: 16px;">
+      <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; color: #ff633e; text-transform: uppercase;">
+        Nirman Studio · Custom Build Quotation
+      </p>
+      <h2 style="margin: 8px 0 4px; font-size: 22px; color: #f7f5f0;">
+        ${escapeHtml(payload.businessName)} (${escapeHtml(payload.referenceId)})
+      </h2>
+      <p style="margin: 0 0 18px; font-size: 13px; color: #a69f96;">
+        ${escapeHtml(payload.projectTypeLabel)} · ${payload.selectedCount} selected items · Final Quote: <strong style="color: #ff633e;">${escapeHtml(formattedFinal)}</strong>
+      </p>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; background: #1a110c; border-radius: 12px;">
+        <tr><td style="padding: 8px 14px; color: #a69f96; width: 160px;">Client Name</td><td style="padding: 8px 14px;">${escapeHtml(payload.clientName)}</td></tr>
+        <tr><td style="padding: 8px 14px; color: #a69f96;">Email</td><td style="padding: 8px 14px;"><a href="mailto:${escapeHtml(payload.clientEmail)}" style="color: #65C8FF;">${escapeHtml(payload.clientEmail)}</a></td></tr>
+        <tr><td style="padding: 8px 14px; color: #a69f96;">Phone / WhatsApp</td><td style="padding: 8px 14px;">${escapeHtml(payload.phone)} / ${escapeHtml(payload.whatsapp)}${whatsappLink ? ` · <a href="${escapeHtml(whatsappLink)}" style="color: #4ADE80;">WhatsApp</a>` : ""}</td></tr>
+        <tr><td style="padding: 8px 14px; color: #a69f96;">Category</td><td style="padding: 8px 14px;">${escapeHtml(payload.businessCategory)}</td></tr>
+        <tr><td style="padding: 8px 14px; color: #a69f96;">Approx Budget</td><td style="padding: 8px 14px;">${escapeHtml(payload.approxBudget || "—")}</td></tr>
+        <tr><td style="padding: 8px 14px; color: #a69f96;">Timeline</td><td style="padding: 8px 14px;">${escapeHtml(payload.preferredTimeline || "—")}</td></tr>
+      </table>
+      ${
+        payload.specialRequirements
+          ? `<div style="margin-top: 16px; padding: 14px; background: #1a110c; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
+              <p style="margin: 0 0 6px; font-size: 11px; letter-spacing: 0.12em; color: #ff633e; text-transform: uppercase;">Special Requirements</p>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; white-space: pre-wrap;">${escapeHtml(payload.specialRequirements)}</p>
+            </div>`
+          : ""
+      }
+      <p style="margin: 18px 0 0; font-size: 12px; color: #a69f96;">
+        Open quotation console: <a href="https://nirmanstudio.app/portal/custom-build" style="color: #ff633e;">nirmanstudio.app/portal/custom-build</a>
+      </p>
+    </div>
+  `;
+
+  try {
+    await smtp.transporter.sendMail({
+      from: `Nirman Studio Quotations <${smtp.user}>`,
+      to: recipients.join(", "),
+      replyTo: payload.clientEmail,
+      subject,
+      text,
+      html,
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error("Failed to send custom quotation email via SMTP:", err);
     return { sent: false, reason: "SMTP send failed" };
   }
 }

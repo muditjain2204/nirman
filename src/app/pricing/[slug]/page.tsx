@@ -169,6 +169,15 @@ export default async function PricingDetailPage({
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
+              {pkg.slug === "custom-digital-experience" ? (
+                <Link
+                  href="/custom-build"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#32AFFF]/40 bg-[#32AFFF]/10 px-5 py-2.5 text-xs font-semibold text-[#65C8FF] transition-colors hover:bg-[#32AFFF]/20"
+                >
+                  <span>Build Scope &amp; Estimate Price in Calculator</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>
