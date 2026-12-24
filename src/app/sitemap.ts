@@ -68,7 +68,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.filter(
+    (project) => !project.isDemoReference
+  ).map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
     lastModified: coreUpdated,
     changeFrequency: "monthly",

@@ -106,6 +106,13 @@ export const PRICING_SEO_MAP: Record<string, DynamicSeoEntry> = {
 };
 
 export const WORK_SEO_MAP: Record<string, DynamicSeoEntry> = {
+  "pothys-demo": {
+    title: "Pothys — External Silk Saree Demo Reference",
+    description:
+      "Temporary external industry reference showcase (not built by Nirman Studio) shared for client e-commerce inspiration.",
+    relatedServiceSlug: "business-website-development",
+    relatedServiceLabel: "Business & E-Commerce Website Development",
+  },
   "maa-laxmi-store": {
     title: "MAA LAXMI — Saree E-Commerce & Payment Build",
     description:

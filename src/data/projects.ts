@@ -19,6 +19,8 @@ export interface ProjectItem {
   heroImage: string;
   galleryImages: { src: string; caption: string }[];
   accentColor: string;
+  /** Temporary third-party reference showcase (not built by Nirman Studio; excluded from sitemap & noindexed). */
+  isDemoReference?: boolean;
   mockupPreview: {
     brandMark: string;
     domain: string;
@@ -41,6 +43,55 @@ export const PORTFOLIO_CATEGORIES: ("All Projects" | ProjectCategory)[] = [
  * bespoke industry landing pages, software web apps, and AI applications.
  */
 export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "pothys-demo",
+    title: "POTHYS (Demo Ref)",
+    category: "Full Websites",
+    industry: "Silk Sarees · Demo Reference",
+    servicesDelivered: [
+      "Reference Benchmark Only",
+      "E-Commerce UX Showcase",
+      "Third-Party Live Store",
+    ],
+    badgeLabel: "Demo Reference Showcase",
+    liveUrl: "https://www.pothys.com/",
+    year: "Demo",
+    isDemoReference: true,
+    tagline:
+      "Temporary third-party industry reference website showcasing large-scale Kanchipuram & silk saree e-commerce UX (not built by Nirman Studio).",
+    shortDescription:
+      "Third-party reference showcase for client inspiration—demonstrating large-catalog silk saree merchandising, international shipping flows, and heritage branding.",
+    overview:
+      "This entry is a temporary external demo reference included solely to help clients visualize large-scale silk saree e-commerce architecture and merchandising patterns. Pothys is an independent brand and this website was NOT designed or built by Nirman Studio.",
+    problemStatement:
+      "Clients planning large ethnic-wear or silk saree stores often ask to review a mature high-SKU benchmark before finalizing custom features and visual direction.",
+    ourApproach:
+      "Included strictly as an inspiration reference alongside Nirman Studio's shipped work to align on navigation depth, collection filters, product photography, and checkout expectations.",
+    outcome:
+      "Helps streamline discovery conversations and feature scoping inside the Custom Build Calculator.",
+    deliverables: [
+      "External live store reference only (not built by Nirman Studio)",
+      "Large-catalog saree merchandising benchmark",
+      "Temporary demo entry — removable anytime",
+    ],
+    heroImage: "/images/projects/pothys-demo.jpg",
+    galleryImages: [
+      {
+        src: "/images/projects/pothys-demo.jpg",
+        caption: "Illustrative Kanchipuram silk saree boutique visual for this temporary demo reference.",
+      },
+    ],
+    accentColor: "#FF5B22",
+    mockupPreview: {
+      brandMark: "POTHYS · DEMO REF",
+      domain: "pothys.com",
+      headline: "Kanchipuram & Silk Saree E-Commerce Benchmark.",
+      subline:
+        "Temporary external reference showcase shared for client inspiration (not built by Nirman Studio).",
+      ctaLabel: "Visit Live Reference",
+      tags: ["Demo Reference", "Silk Sarees", "E-Commerce"],
+    },
+  },
   {
     slug: "maa-laxmi-store",
     title: "MAA LAXMI",

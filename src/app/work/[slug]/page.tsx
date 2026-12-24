@@ -29,6 +29,7 @@ export async function generateMetadata({
     path: `/work/${project.slug}`,
     image: project.heroImage,
     imageAlt: `${project.title} — ${project.badgeLabel} website preview`,
+    noIndex: Boolean(project.isDemoReference),
   });
 }
 
