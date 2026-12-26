@@ -186,6 +186,12 @@ export function EcommerceSolutionsSection({
               <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-[#f7f5f0] sm:text-3xl">
                 Shopify Store Development
               </h3>
+              <div className="mt-3 inline-flex items-baseline gap-2 rounded-full border border-[#95BF47]/35 bg-[#95BF47]/12 px-3.5 py-1">
+                <span className="font-mono text-sm font-bold text-[#b7e268]">₹30,000+</span>
+                <span className="font-mono text-[10px] tracking-wider text-[#f7f5f0]/75 uppercase">
+                  Basic Store
+                </span>
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-[#f7f5f0]/75 sm:text-base">
                 Build a professional online store using Shopify. Manage products,
                 inventory, payments, orders and customers through a powerful ecommerce
@@ -268,6 +274,12 @@ export function EcommerceSolutionsSection({
               <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-[#171717] sm:text-3xl">
                 WordPress + WooCommerce Development
               </h3>
+              <div className="mt-3 inline-flex items-baseline gap-2 rounded-full border border-[#7F54B3]/30 bg-[#7F54B3]/10 px-3.5 py-1">
+                <span className="font-mono text-sm font-bold text-[#7F54B3]">₹30,000+</span>
+                <span className="font-mono text-[10px] tracking-wider text-[#59544e] uppercase">
+                  Basic Store
+                </span>
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-[#59544e] sm:text-base">
                 Get a flexible and customizable ecommerce website powered by WordPress
                 and WooCommerce.

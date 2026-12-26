@@ -315,7 +315,7 @@ export default async function PricingDetailPage({
                 </h2>
               </div>
               <p className="text-xs text-[#a69f96]">
-                ₹10,000 Starter · ₹25,000+ Business · Custom · 3-Month Offer
+                ₹10,000 Starter · ₹30,000+ Business · Custom · 3-Month Offer
               </p>
             </div>
 
@@ -323,7 +323,7 @@ export default async function PricingDetailPage({
               <div className="hidden grid-cols-12 bg-white/[0.03] px-6 py-3 font-mono text-[11px] font-semibold tracking-wider text-[#a69f96] uppercase lg:grid">
                 <div className="col-span-4">Feature</div>
                 <div className="col-span-2">₹10,000</div>
-                <div className="col-span-2 text-[#ff633e]">₹25,000+</div>
+                <div className="col-span-2 text-[#ff633e]">₹30,000+</div>
                 <div className="col-span-2">Custom</div>
                 <div className="col-span-2 text-[#ff633e]">3-Month Offer</div>
               </div>
@@ -344,7 +344,7 @@ export default async function PricingDetailPage({
                   </div>
                   <div className="text-[#f7f5f0]/90 lg:col-span-2">
                     <span className="mr-1 font-mono font-semibold text-[#ff633e] lg:hidden">
-                      ₹25,000+:
+                      ₹30,000+:
                     </span>
                     {row.business}
                   </div>

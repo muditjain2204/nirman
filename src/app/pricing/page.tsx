@@ -8,7 +8,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Website & Social Media Pricing Packages (INR)",
   description:
-    "Explore transparent Nirman Studio website & social media packages in INR—from the ₹10,000 Starter Pack and ₹25,000+ Business Website to custom builds and 3-month offers.",
+    "Explore transparent Nirman Studio website, Shopify, WooCommerce & social media packages in INR—from the ₹10,000 Starter Pack and ₹30,000+ Business Website to custom builds and 3-month offers.",
   path: "/pricing",
 });
 
@@ -35,7 +35,8 @@ export default function PricingIndexPage() {
             </h1>
             <p className="text-base leading-relaxed text-[#a69f96] lg:col-span-5">
               Compare every website and social creative tier upfront—from our ₹10,000
-              Starter Pack and ₹25,000+ Business Website to tailored custom architectures
+              Starter Pack and ₹30,000+ Business Website (and basic Shopify / WordPress
+              stores) to tailored custom architectures
               and 3-month growth extensions.
             </p>
           </div>
@@ -170,7 +171,7 @@ export default function PricingIndexPage() {
                 </h2>
               </div>
               <p className="text-xs text-[#a69f96]">
-                ₹10,000 Starter · ₹25,000+ Business · Custom · 3-Month Offer
+                ₹10,000 Starter · ₹30,000+ Business · Custom · 3-Month Offer
               </p>
             </div>
 
@@ -178,7 +179,7 @@ export default function PricingIndexPage() {
               <div className="hidden grid-cols-12 bg-white/[0.03] px-6 py-3 font-mono text-[11px] font-semibold tracking-wider text-[#a69f96] uppercase lg:grid">
                 <div className="col-span-4">Feature</div>
                 <div className="col-span-2">₹10,000</div>
-                <div className="col-span-2 text-[#ff633e]">₹25,000+</div>
+                <div className="col-span-2 text-[#ff633e]">₹30,000+</div>
                 <div className="col-span-2">Custom</div>
                 <div className="col-span-2 text-[#ff633e]">3-Month Offer</div>
               </div>
@@ -199,7 +200,7 @@ export default function PricingIndexPage() {
                   </div>
                   <div className="text-[#f7f5f0]/90 lg:col-span-2">
                     <span className="mr-1 font-mono font-semibold text-[#ff633e] lg:hidden">
-                      ₹25,000+:
+                      ₹30,000+:
                     </span>
                     {row.business}
                   </div>

@@ -26,14 +26,15 @@ export function PricingSection() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-[#a69f96]">
-              Four clear options from ₹10,000 starter launches and ₹25,000+ complete
-              websites to custom scopes and our 3-month marketing extension. Open any
-              tier to explore full features.
+              Four clear options from ₹10,000 starter launches and ₹30,000+ complete
+              business websites (plus basic Shopify &amp; WordPress stores) to custom
+              scopes and our 3-month marketing extension. Open any tier to explore full
+              features.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Compact 4-Tier Grid: 10k, 25k+, Custom, 3-Month Offer */}
+        {/* Compact 4-Tier Grid: 10k, 30k, Custom, 3-Month Offer */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PRICING_PACKAGES.map((pkg, idx) => {
             const highlighted = Boolean(pkg.highlighted);

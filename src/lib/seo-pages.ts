@@ -17,7 +17,7 @@ export const SERVICE_SEO_MAP: Record<string, DynamicSeoEntry> = {
     relatedWorkSlug: "maa-laxmi-store",
     relatedWorkLabel: "MAA LAXMI E-Commerce Case Study",
     relatedPricingSlug: "business-website",
-    relatedPricingLabel: "Business Website Package (₹25,000+)",
+    relatedPricingLabel: "Business Website Package (₹30,000+)",
   },
   "landing-page-development": {
     title: "Landing Page Design & Development Services",
@@ -35,7 +35,7 @@ export const SERVICE_SEO_MAP: Record<string, DynamicSeoEntry> = {
     relatedWorkSlug: "lakkadhaara-furniture",
     relatedWorkLabel: "Lakkadhaara Furniture Showcase Case Study",
     relatedPricingSlug: "business-website",
-    relatedPricingLabel: "Business Website Redesign Package (₹25,000+)",
+    relatedPricingLabel: "Business Website Redesign Package (₹30,000+)",
   },
   "instagram-management": {
     title: "Instagram Management & Reel Shoots for Businesses",
@@ -104,9 +104,9 @@ export const PRICING_SEO_MAP: Record<string, DynamicSeoEntry> = {
     relatedWorkLabel: "View Lakkadhaara Showroom Landing Page",
   },
   "business-website": {
-    title: "Business Website Package & Cost (₹25,000+)",
+    title: "Business Website Package & Cost (₹30,000+)",
     description:
-      "Complete multi-page business & e-commerce website package starting at ₹25,000+—including online payments, shipping workflow, WhatsApp & on-page SEO.",
+      "Complete multi-page business & e-commerce website package starting at ₹30,000+—including online payments, shipping workflow, WhatsApp & on-page SEO.",
     relatedServiceSlug: "business-website-development",
     relatedServiceLabel: "Business & E-Commerce Website Deliverables",
     relatedWorkSlug: "maa-laxmi-store",
