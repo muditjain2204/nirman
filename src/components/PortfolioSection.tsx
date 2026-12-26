@@ -15,6 +15,7 @@ import { ActionPillButton, SectionPill } from "@/components/SectionPill";
 import { TaperedProjectTrack } from "@/components/TaperedProjectTrack";
 import { PORTFOLIO_CATEGORIES, ProjectCategory, PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
+import { warmExternalOrigin } from "@/lib/preconnect";
 
 export function PortfolioSection() {
   const [selectedCategory, setSelectedCategory] = useState<
@@ -120,17 +121,17 @@ export function PortfolioSection() {
           {filteredProjects.map((project, index) => (
             <m.article
               key={project.slug}
-              layout
-              initial={{ opacity: 0, y: 30, scale: 0.985 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: "some" }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.65,
-                delay: (index % 3) * 0.06,
+                duration: 0.42,
+                delay: (index % 3) * 0.04,
                 ease: BUTTERY_EASE,
               }}
-              whileHover={{ y: -6, transition: SPRING_UPLIFT }}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#171717]/12 bg-white/80 transition-colors hover:border-[#f24e1e]/60 hover:shadow-[0_20px_40px_-18px_rgba(23,23,23,0.2)]"
+              whileHover={{ y: -4, transition: SPRING_UPLIFT }}
+              onPointerEnter={() => warmExternalOrigin(project.liveUrl)}
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#171717]/12 bg-white/80 transition-colors duration-150 hover:border-[#f24e1e]/60 hover:shadow-[0_20px_40px_-18px_rgba(23,23,23,0.2)]"
             >
               <div>
                 {/* Visual Thumbnail + Overlay Caption */}
@@ -169,10 +170,12 @@ export function PortfolioSection() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onPointerEnter={() => warmExternalOrigin(project.liveUrl)}
+                  onFocus={() => warmExternalOrigin(project.liveUrl)}
                   onClick={() =>
                     trackEvent("project_live_visit", { label: project.title })
                   }
-                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 font-mono text-xs font-semibold text-[#171717] transition-colors hover:text-[#f24e1e] sm:min-h-0"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 font-mono text-xs font-semibold text-[#171717] transition-all duration-150 hover:text-[#f24e1e] active:scale-[0.97] sm:min-h-0"
                 >
                   <span>Visit Live Site</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -180,8 +183,9 @@ export function PortfolioSection() {
 
                 <Link
                   href={`/work/${project.slug}`}
+                  prefetch
                   onClick={() => trackEvent("project_view", { label: project.title })}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-semibold tracking-wide text-[#f24e1e] uppercase transition-colors hover:text-[#171717] sm:min-h-0"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-semibold tracking-wide text-[#f24e1e] uppercase transition-all duration-150 hover:text-[#171717] active:scale-[0.97] sm:min-h-0"
                 >
                   <span>View Project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

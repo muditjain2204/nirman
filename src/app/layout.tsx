@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Anton, DM_Sans, JetBrains_Mono } from "next/font/google";
@@ -5,6 +6,7 @@ import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
+import { NavigationProgress } from "@/components/NavigationProgress";
 import { siteConfig } from "@/config/site";
 import { buildRootJsonLdGraph, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
@@ -124,6 +126,10 @@ export default function RootLayout({
         </a>
 
         <MotionProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
+
           <Navbar />
 
           <main id="main-content">{children}</main>
