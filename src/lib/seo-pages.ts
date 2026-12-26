@@ -64,6 +64,33 @@ export const SERVICE_SEO_MAP: Record<string, DynamicSeoEntry> = {
     relatedPricingSlug: "growth-3-month-extension",
     relatedPricingLabel: "3-Month Social Creative Offer",
   },
+  "ecommerce-website-development": {
+    title: "Ecommerce Website Development Services in India",
+    description:
+      "Custom ecommerce websites with product catalogues, cart & checkout, Razorpay/UPI payments, shipping integration & mobile-first conversion UX.",
+    relatedWorkSlug: "maa-laxmi-store",
+    relatedWorkLabel: "MAA LAXMI E-Commerce Case Study",
+    relatedPricingSlug: "business-website",
+    relatedPricingLabel: "Business & Ecommerce Website Package",
+  },
+  "shopify-store-development": {
+    title: "Shopify Store Development Services",
+    description:
+      "Launch a professional Shopify store with custom storefront design, product catalogue setup, payment gateways, shipping rules & mobile-responsive UX.",
+    relatedWorkSlug: "maa-laxmi-store",
+    relatedWorkLabel: "MAA LAXMI E-Commerce Storefront Showcase",
+    relatedPricingSlug: "business-website",
+    relatedPricingLabel: "Explore Ecommerce & Business Packages",
+  },
+  "woocommerce-development": {
+    title: "WordPress + WooCommerce Store Development",
+    description:
+      "Build a flexible WordPress and WooCommerce online store with custom ecommerce design, product management, cart, checkout & payment gateway setup.",
+    relatedWorkSlug: "kamal-sweets",
+    relatedWorkLabel: "Kamal Sweets E-Commerce Storefront Showcase",
+    relatedPricingSlug: "business-website",
+    relatedPricingLabel: "Explore Ecommerce & Business Packages",
+  },
 };
 
 export const PRICING_SEO_MAP: Record<string, DynamicSeoEntry> = {
