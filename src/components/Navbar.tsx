@@ -14,7 +14,11 @@ import {
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { ACTIVE_SERVICES } from "@/data/services";
+import {
+  ACTIVE_SERVICES,
+  CORE_SERVICES,
+  ECOMMERCE_SERVICES,
+} from "@/data/services";
 import { trackEvent } from "@/lib/analytics";
 
 export function Navbar() {
@@ -25,6 +29,7 @@ export function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const servicesTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -38,7 +43,10 @@ export function Navbar() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setServicesOpen(false);
+        setServicesOpen((wasOpen) => {
+          if (wasOpen) servicesTriggerRef.current?.focus();
+          return false;
+        });
         setMobileOpen(false);
       }
     };
@@ -117,10 +125,20 @@ export function Navbar() {
                   className="relative"
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}
+                  onBlur={(event) => {
+                    if (
+                      dropdownRef.current &&
+                      !dropdownRef.current.contains(event.relatedTarget as Node | null)
+                    ) {
+                      setServicesOpen(false);
+                    }
+                  }}
                 >
                   <button
+                    ref={servicesTriggerRef}
                     type="button"
                     aria-expanded={servicesOpen}
+                    aria-controls="services-dropdown-menu"
                     aria-haspopup="true"
                     onClick={() => setServicesOpen((prev) => !prev)}
                     className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium tracking-tight transition-colors ${
@@ -141,6 +159,9 @@ export function Navbar() {
                   <AnimatePresence>
                     {servicesOpen ? (
                       <m.div
+                        id="services-dropdown-menu"
+                        role="menu"
+                        aria-label="Services menu"
                         initial={{ opacity: 0, y: 12, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.97 }}
@@ -150,45 +171,102 @@ export function Navbar() {
                           damping: 28,
                           mass: 0.72,
                         }}
-                        className="absolute top-full left-0 mt-2.5 w-[560px] overflow-hidden rounded-[30px] border border-[#171717]/12 bg-white/95 p-5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl"
+                        className="absolute top-full left-1/2 mt-2.5 max-h-[calc(100vh-5.5rem)] w-[700px] max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-y-auto rounded-[30px] border border-[#171717]/12 bg-white/95 p-5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl"
                       >
                         <div className="relative z-10">
                           <div className="mb-3 flex items-center justify-between border-b border-[#171717]/10 px-1 pb-2.5">
-                            <span className="font-mono text-[11px] tracking-[0.14em] text-[#59544e] uppercase">
-                              Core Capabilities
+                            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#59544e] uppercase">
+                              <span>Core Capabilities</span>
+                              <span className="rounded-full bg-[#e8e6e1] px-2 py-0.5 text-[10px] font-semibold text-[#171717]">
+                                {String(ACTIVE_SERVICES.length).padStart(2, "0")}
+                              </span>
                             </span>
                             <Link
                               href="/services"
+                              role="menuitem"
                               onClick={() => setServicesOpen(false)}
                               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[#f24e1e] transition-colors hover:bg-[#11100F] hover:text-[#65C8FF]"
                             >
                               All Services
-                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2">
-                            {ACTIVE_SERVICES.map((service) => (
+                          <div className="grid grid-cols-3 gap-2">
+                            {ACTIVE_SERVICES.map((service) => {
+                              const isEcommerce = service.category === "ecommerce";
+                              return (
+                                <Link
+                                  key={service.slug}
+                                  href={`/services/${service.slug}`}
+                                  role="menuitem"
+                                  onClick={() => {
+                                    setServicesOpen(false);
+                                    trackEvent("service_view", { label: service.title });
+                                  }}
+                                  className="group relative flex flex-col justify-between rounded-2xl border border-transparent p-3 transition-all duration-200 hover:border-[#32AFFF]/80 hover:bg-[#11100F] hover:shadow-[0_10px_24px_-6px_rgba(50,175,255,0.45),inset_0_1px_0_rgba(184,235,255,0.28)] focus-visible:border-[#32AFFF] focus-visible:bg-[#11100F] focus-visible:outline-none"
+                                >
+                                  <div className="flex items-center justify-between gap-1">
+                                    <span className="inline-flex items-center gap-1.5">
+                                      <span className="font-mono text-[10px] text-[#f24e1e] transition-colors duration-200 group-hover:text-[#65C8FF] group-focus-visible:text-[#65C8FF]">
+                                        {service.index}
+                                      </span>
+                                      {isEcommerce ? (
+                                        <span className="rounded-full bg-[#f24e1e]/10 px-1.5 py-0.5 font-mono text-[8px] font-semibold tracking-wider text-[#f24e1e] uppercase transition-colors group-hover:bg-[#32AFFF]/20 group-hover:text-[#65C8FF]">
+                                          Ecom
+                                        </span>
+                                      ) : null}
+                                    </span>
+                                    <ArrowUpRight
+                                      className="h-3.5 w-3.5 text-[#59544e] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#32AFFF] group-hover:opacity-100 group-focus-visible:opacity-100"
+                                      aria-hidden="true"
+                                    />
+                                  </div>
+                                  <p className="mt-1.5 text-[13px] leading-snug font-medium text-[#171717] transition-colors duration-200 group-hover:text-[#B8EBFF] group-focus-visible:text-[#B8EBFF]">
+                                    {service.title}
+                                  </p>
+                                </Link>
+                              );
+                            })}
+                          </div>
+
+                          {/* Compact Ecommerce Solutions highlight bar inside dropdown */}
+                          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-[#171717]/10 bg-[#f7f5f0] px-3.5 py-2.5">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#f24e1e] uppercase">
+                                Ecommerce Solutions
+                              </p>
+                              <p className="truncate text-xs text-[#59544e]">
+                                Shopify, WooCommerce &amp; custom storefronts
+                              </p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-1.5">
                               <Link
-                                key={service.slug}
-                                href={`/services/${service.slug}`}
-                                onClick={() => {
-                                  setServicesOpen(false);
-                                  trackEvent("service_view", { label: service.title });
-                                }}
-                                className="group relative rounded-2xl border border-transparent p-3.5 transition-all duration-200 hover:border-[#32AFFF]/80 hover:bg-[#11100F] hover:shadow-[0_10px_24px_-6px_rgba(50,175,255,0.45),inset_0_1px_0_rgba(184,235,255,0.28)]"
+                                href="/services/shopify-store-development"
+                                role="menuitem"
+                                onClick={() => setServicesOpen(false)}
+                                className="rounded-full border border-[#008060]/25 bg-[#008060]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#008060] transition-colors hover:bg-[#008060] hover:text-white"
                               >
-                                <div className="flex items-center justify-between">
-                                  <span className="font-mono text-[10px] text-[#f24e1e] transition-colors duration-200 group-hover:text-[#65C8FF]">
-                                    {service.index}
-                                  </span>
-                                  <ArrowUpRight className="h-3.5 w-3.5 text-[#59544e] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#32AFFF] group-hover:opacity-100" />
-                                </div>
-                                <p className="mt-1.5 text-sm font-medium text-[#171717] transition-colors duration-200 group-hover:text-[#B8EBFF]">
-                                  {service.title}
-                                </p>
+                                Shopify
                               </Link>
-                            ))}
+                              <Link
+                                href="/services/woocommerce-development"
+                                role="menuitem"
+                                onClick={() => setServicesOpen(false)}
+                                className="rounded-full border border-[#7F54B3]/25 bg-[#7F54B3]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#7F54B3] transition-colors hover:bg-[#7F54B3] hover:text-white"
+                              >
+                                WooCommerce
+                              </Link>
+                              <Link
+                                href="/#ecommerce-solutions"
+                                role="menuitem"
+                                onClick={() => setServicesOpen(false)}
+                                className="inline-flex items-center gap-0.5 rounded-full bg-[#130c08] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#f7f5f0] transition-colors hover:bg-[#32AFFF] hover:text-[#08131B]"
+                              >
+                                Compare
+                                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       </m.div>
@@ -325,7 +403,7 @@ export function Navbar() {
                           />
                         </button>
                         {mobileServicesOpen ? (
-                          <div className="mt-1 mb-2 flex flex-col gap-1.5 pl-3">
+                          <div className="mt-1 mb-2 flex flex-col gap-1 pl-3">
                             <Link
                               href="/services"
                               onClick={closeMenus}
@@ -333,14 +411,36 @@ export function Navbar() {
                             >
                               All Services Overview
                             </Link>
-                            {ACTIVE_SERVICES.map((service) => (
+                            <span className="pt-2 pb-0.5 font-mono text-[10px] tracking-[0.14em] text-[#a69f96] uppercase">
+                              Core Capabilities
+                            </span>
+                            {CORE_SERVICES.map((service) => (
                               <Link
                                 key={service.slug}
                                 href={`/services/${service.slug}`}
                                 onClick={closeMenus}
-                                className="py-1.5 text-sm text-[#f7f5f0]/80 hover:text-[#f7f5f0]"
+                                className="flex items-center gap-2 py-1.5 text-sm text-[#f7f5f0]/80 hover:text-[#65C8FF]"
                               >
-                                {service.title}
+                                <span className="font-mono text-[10px] text-[#ff633e]">
+                                  {service.index}
+                                </span>
+                                <span>{service.title}</span>
+                              </Link>
+                            ))}
+                            <span className="pt-3 pb-0.5 font-mono text-[10px] tracking-[0.14em] text-[#ff633e] uppercase">
+                              Ecommerce Solutions
+                            </span>
+                            {ECOMMERCE_SERVICES.map((service) => (
+                              <Link
+                                key={service.slug}
+                                href={`/services/${service.slug}`}
+                                onClick={closeMenus}
+                                className="flex items-center gap-2 py-1.5 text-sm text-[#f7f5f0]/85 hover:text-[#65C8FF]"
+                              >
+                                <span className="font-mono text-[10px] text-[#ff633e]">
+                                  {service.index}
+                                </span>
+                                <span>{service.title}</span>
                               </Link>
                             ))}
                           </div>

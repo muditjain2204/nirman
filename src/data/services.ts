@@ -1,5 +1,5 @@
 export type ServiceStatus = "active" | "planned";
-export type ServiceCategory = "web" | "social";
+export type ServiceCategory = "web" | "social" | "ecommerce";
 export type ServiceCardTone = "ivory" | "orange";
 
 export interface ServiceFeatureHighlight {
@@ -368,9 +368,180 @@ export const SERVICES: ServiceItem[] = [
     timeline: "1 – 2 weeks per kit / ongoing sprint",
     processFocus: "Visual Direction → Grid & Typography → Asset Pack → Handoff",
   },
+  {
+    id: "ecommerce-website-development",
+    slug: "ecommerce-website-development",
+    index: "07",
+    title: "Ecommerce Website Development",
+    shortTitle: "Ecommerce Websites",
+    category: "ecommerce",
+    status: "active",
+    tone: "ivory",
+    tagline:
+      "Launch, manage and scale your online business with custom storefronts, secure checkout, and fulfillment workflows.",
+    shortDescription:
+      "Custom end-to-end ecommerce websites engineered with product catalogues, cart & checkout, payment gateways, and shipping integrations.",
+    overview:
+      "We build conversion-focused ecommerce websites tailored to how Indian and global brands sell online. Whether you need a bespoke Next.js storefront, a rapid Shopify store launch, or a customizable WordPress + WooCommerce setup, we handle UI/UX, product architecture, payments, shipping, and mobile responsiveness end-to-end.",
+    deliverables: [
+      "Custom ecommerce storefront UI/UX design",
+      "Product catalogue, categories & variant setup",
+      "Shopping cart, checkout & customer accounts",
+      "UPI, card & Razorpay payment gateway integration",
+      "Shipping, tax & order management configuration",
+      "Mobile-responsive optimization & technical SEO",
+      "Admin training for products, stock & order fulfillment",
+    ],
+    idealFor: [
+      "D2C brands launching their first online store",
+      "Retail showrooms expanding into pan-India ecommerce",
+      "Existing stores migrating for better speed & conversions",
+    ],
+    timeline: "2 – 5 weeks depending on catalogue & platform",
+    processFocus: "Platform Fit → Storefront Design → Payments & Catalog → QA & Launch",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Platform Flexibility",
+        badge: "Custom · Shopify · Woo",
+        description:
+          "We recommend and build on the right ecommerce stack for your SKU count, budget, and team workflow—not a one-size-fits-all template.",
+      },
+      {
+        number: "02",
+        title: "Checkout & Payment Ready",
+        badge: "Direct Revenue",
+        description:
+          "Seamless Razorpay, UPI, card, NetBanking, and COD checkout flows configured with verified order confirmation.",
+      },
+      {
+        number: "03",
+        title: "Inventory & Shipping Flow",
+        badge: "Operations",
+        description:
+          "Structured stock management, shipping zone rules, and courier workflow readiness so order dispatch runs smoothly.",
+      },
+    ],
+  },
+  {
+    id: "shopify-store-development",
+    slug: "shopify-store-development",
+    index: "08",
+    title: "Shopify Store Development",
+    shortTitle: "Shopify Stores",
+    category: "ecommerce",
+    status: "active",
+    tone: "orange",
+    tagline:
+      "Build a professional online store using Shopify. Manage products, inventory, payments, orders and customers through a powerful ecommerce dashboard.",
+    shortDescription:
+      "Professional Shopify stores with custom storefront design, product catalogues, payment gateways, shipping rules, and mobile-first UX.",
+    overview:
+      "Build a professional online store using Shopify. Manage products, inventory, payments, orders and customers through a powerful ecommerce dashboard—without wrestling with server maintenance. We handle complete store setup, custom theme polish, payment & shipping configuration, and product onboarding so you can launch confidently.",
+    deliverables: [
+      "Shopify store setup and configuration",
+      "Custom storefront design",
+      "Product catalogue setup",
+      "Payment gateway integration",
+      "Shipping configuration",
+      "Inventory and order management",
+      "Mobile-responsive design",
+    ],
+    idealFor: [
+      "Fashion, jewellery, beauty & D2C retail brands",
+      "Merchants seeking reliable hosted ecommerce operations",
+      "Founders wanting fast launch with easy daily management",
+    ],
+    timeline: "1.5 – 3 weeks",
+    processFocus: "Store Setup → Theme & UX → Catalog & Payments → Launch QA",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Custom Storefront Experience",
+        badge: "Shopify",
+        description:
+          "Clean, brand-matched Shopify storefront layouts designed for strong product storytelling and high mobile conversion rates.",
+      },
+      {
+        number: "02",
+        title: "Unified Dashboard Control",
+        badge: "Operations",
+        description:
+          "Manage products, variants, inventory, customer orders, discounts, and fulfillment inside Shopify's intuitive admin panel.",
+      },
+      {
+        number: "03",
+        title: "Payments & Shipping Ready",
+        badge: "Go Live",
+        description:
+          "End-to-end configuration of Indian payment gateways, UPI, COD rules, shipping zones, and tax settings.",
+      },
+    ],
+  },
+  {
+    id: "woocommerce-development",
+    slug: "woocommerce-development",
+    index: "09",
+    title: "WooCommerce Development",
+    shortTitle: "WooCommerce",
+    category: "ecommerce",
+    status: "active",
+    tone: "ivory",
+    tagline:
+      "Get a flexible and customizable ecommerce website powered by WordPress and WooCommerce.",
+    shortDescription:
+      "Flexible WordPress + WooCommerce online stores with custom design, category management, cart & checkout, payments, and full ownership.",
+    overview:
+      "Get a flexible and customizable ecommerce website powered by WordPress and WooCommerce. Ideal for businesses that want full ownership of their storefront, rich content & SEO capabilities alongside ecommerce, and extensible plugin support tailored to unique selling workflows.",
+    deliverables: [
+      "WordPress installation and configuration",
+      "WooCommerce store setup",
+      "Custom ecommerce design",
+      "Product and category management",
+      "Payment gateway integration",
+      "Cart and checkout setup",
+      "Inventory and order management",
+    ],
+    idealFor: [
+      "Businesses wanting full store ownership & zero platform lock-in",
+      "Brands combining content/SEO blogs with online product sales",
+      "Retailers needing flexible WordPress plugins & custom workflows",
+    ],
+    timeline: "2 – 4 weeks",
+    processFocus: "WordPress Setup → WooCommerce Config → Design & Checkout → Testing",
+    featureHighlights: [
+      {
+        number: "01",
+        title: "Full Ownership & Flexibility",
+        badge: "WordPress + Woo",
+        description:
+          "Complete control over your store code, hosting, plugins, URLs, and checkout customizations with no rigid SaaS limits.",
+      },
+      {
+        number: "02",
+        title: "Seamless Product & Category Control",
+        badge: "Catalog",
+        description:
+          "Structured category trees, product variations, stock status controls, and easy editing right inside WordPress.",
+      },
+      {
+        number: "03",
+        title: "Conversion-Ready Cart & Payments",
+        badge: "Checkout",
+        description:
+          "Optimized cart, checkout flow, Razorpay/UPI/card payment gateways, shipping options, and order tracking setup.",
+      },
+    ],
+  },
 ];
 
 export const ACTIVE_SERVICES = SERVICES.filter((service) => service.status === "active");
+export const CORE_SERVICES = ACTIVE_SERVICES.filter(
+  (service) => service.category !== "ecommerce"
+);
+export const ECOMMERCE_SERVICES = ACTIVE_SERVICES.filter(
+  (service) => service.category === "ecommerce"
+);
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return ACTIVE_SERVICES.find((service) => service.slug === slug);

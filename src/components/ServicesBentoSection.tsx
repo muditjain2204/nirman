@@ -1,8 +1,9 @@
 import { ArrowUpRight, Globe, Layout, Layers, Palette, RefreshCw, Share2 } from "lucide-react";
+import { EcommerceSolutionsSection } from "@/components/EcommerceSolutionsSection";
 import { RevealMotionCard, ScrollReveal } from "@/components/ScrollMotion";
 import { ActionPillButton, SectionPill } from "@/components/SectionPill";
 import { TrackedLink } from "@/components/TrackedLinks";
-import { ACTIVE_SERVICES, ServiceItem } from "@/data/services";
+import { CORE_SERVICES, ServiceItem } from "@/data/services";
 
 const SERVICE_ICONS: Record<string, typeof Globe> = {
   "business-website-development": Globe,
@@ -74,14 +75,15 @@ function ServiceBentoCard({ service, idx }: { service: ServiceItem; idx: number 
 }
 
 export function ServicesBentoSection() {
-  const [s1, s2, s3, s4, s5, s6] = ACTIVE_SERVICES;
+  const [s1, s2, s3, s4, s5, s6] = CORE_SERVICES;
 
   return (
-    <section
-      id="services"
-      aria-labelledby="services-heading"
-      className="bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24"
-    >
+    <>
+      <section
+        id="services"
+        aria-labelledby="services-heading"
+        className="bg-[#130c08] py-16 text-[#f7f5f0] lg:py-24"
+      >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Top Row matching ref2 composition */}
         <ScrollReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
@@ -133,6 +135,9 @@ export function ServicesBentoSection() {
           {s6 ? <ServiceBentoCard service={s6} idx={5} /> : null}
         </div>
       </div>
-    </section>
+      </section>
+
+      <EcommerceSolutionsSection tone="dark" />
+    </>
   );
 }

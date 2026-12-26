@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { EcommerceSolutionsSection } from "@/components/EcommerceSolutionsSection";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
-import { ACTIVE_SERVICES } from "@/data/services";
+import { CORE_SERVICES } from "@/data/services";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Website Development & Social Media Services",
+  title: "Website, Ecommerce & Social Media Services",
   description:
-    "Explore Nirman Studio services: business websites with payment & shipping, showroom landing pages, website redesigns, Instagram reels & Facebook management.",
+    "Explore Nirman Studio services: business websites, Shopify & WooCommerce ecommerce stores, showroom landing pages, website redesigns, Instagram reels & Facebook management.",
   path: "/services",
 });
 
@@ -33,11 +34,11 @@ export default function ServicesPage() {
               <span className="text-[#ff633e]">built to convert.</span>
             </h1>
             <p className="text-base leading-relaxed text-[#a69f96] lg:col-span-5">
-              We focus deeply on six core web and social disciplines—from payment &amp;
-              shipping-ready websites and mobile shop landing pages to on-site showroom
-              reel shoots and monthly schedules.{" "}
+              Nine focused disciplines across web engineering, social brand growth, and
+              complete ecommerce solutions—including Shopify and WordPress + WooCommerce
+              store development.{" "}
               <Link
-                href="/pricing/business-website"
+                href="/pricing"
                 className="font-medium text-[#f7f5f0] underline decoration-[#ff633e]/70 underline-offset-4 hover:text-[#ff633e]"
               >
                 Explore INR pricing tiers
@@ -50,8 +51,19 @@ export default function ServicesPage() {
 
       <section className="bg-[#f7f5f0] py-16 text-[#171717] lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#171717]/10 pb-5">
+            <div>
+              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#f24e1e] uppercase">
+                Core Capabilities · 01 – 06
+              </span>
+              <h2 className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">
+                Websites &amp; Social Media Management
+              </h2>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {ACTIVE_SERVICES.map((service) => (
+            {CORE_SERVICES.map((service) => (
               <article
                 key={service.slug}
                 className="flex flex-col justify-between rounded-[24px] border border-[#171717]/12 bg-white/80 p-8 transition-colors hover:border-[#f24e1e]"
@@ -120,6 +132,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <EcommerceSolutionsSection tone="dark" />
 
       <FinalCtaSection />
     </>
