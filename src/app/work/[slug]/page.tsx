@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink, Layers3 } from "lucide-react";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SectionPill } from "@/components/SectionPill";
+import { TrackedExternalLink } from "@/components/TrackedLinks";
 import { getProjectBySlug, getRelatedProjects, PROJECTS } from "@/data/projects";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { WORK_SEO_MAP } from "@/lib/seo-pages";
@@ -87,15 +88,15 @@ export default async function ProjectDetailPage({
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
+                <TrackedExternalLink
                   href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  eventName="project_live_visit"
+                  eventPayload={{ label: project.title }}
                   className="btn-orange-electric inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
                 >
                   <span>Visit Live Website</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </TrackedExternalLink>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/12 pt-5">
@@ -140,25 +141,25 @@ export default async function ProjectDetailPage({
                     <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
                     <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
                   </div>
-                  <a
+                  <TrackedExternalLink
                     href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    eventName="project_live_visit"
+                    eventPayload={{ label: project.title }}
                     className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#a69f96] transition-colors hover:text-[#32AFFF]"
                   >
                     <span>{project.mockupPreview.domain}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+                  </TrackedExternalLink>
                   <span className="font-mono text-[10px] text-[#ff633e] uppercase">
                     {project.badgeLabel}
                   </span>
                 </div>
 
-                <a
+                <TrackedExternalLink
                   href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.title} live website`}
+                  eventName="project_live_visit"
+                  eventPayload={{ label: project.title }}
+                  ariaLabel={`Open ${project.title} live website`}
                   className="group relative block aspect-[16/9] w-full overflow-hidden bg-[#120b07]"
                 >
                   <Image
@@ -173,7 +174,7 @@ export default async function ProjectDetailPage({
                     <span>{project.mockupPreview.ctaLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
-                </a>
+                </TrackedExternalLink>
 
                 {/* Description below the website container */}
                 <div className="border-t border-white/10 bg-[#160f0b] p-5">

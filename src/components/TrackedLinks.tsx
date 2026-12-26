@@ -7,6 +7,7 @@ import {
   type AnalyticsPayload,
   trackEvent,
 } from "@/lib/analytics";
+import { warmExternalOrigin } from "@/lib/preconnect";
 
 interface TrackedLinkProps {
   href: string;
@@ -29,6 +30,7 @@ export function TrackedLink({
   return (
     <Link
       href={href}
+      prefetch
       aria-label={ariaLabel}
       onClick={() => trackEvent(eventName, eventPayload)}
       className={className}
@@ -53,6 +55,8 @@ export function TrackedExternalLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
+      onPointerEnter={() => warmExternalOrigin(href)}
+      onFocus={() => warmExternalOrigin(href)}
       onClick={() => trackEvent(eventName, eventPayload)}
       className={className}
     >

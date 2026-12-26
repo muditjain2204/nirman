@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
+import { warmExternalOrigin } from "@/lib/preconnect";
 
 export function TaperedProjectTrack() {
   const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(null);
@@ -69,12 +70,19 @@ export function TaperedProjectTrack() {
               <Link
                 key={`${project.slug}-${idx}`}
                 href={`/work/${project.slug}`}
-                onMouseEnter={() => setHoveredProject(project)}
+                prefetch
+                onMouseEnter={() => {
+                  setHoveredProject(project);
+                  warmExternalOrigin(project.liveUrl);
+                }}
                 onMouseLeave={() => setHoveredProject(null)}
-                onFocus={() => setHoveredProject(project)}
+                onFocus={() => {
+                  setHoveredProject(project);
+                  warmExternalOrigin(project.liveUrl);
+                }}
                 onBlur={() => setHoveredProject(null)}
                 onClick={() => trackEvent("project_view", { label: project.title })}
-                className={`group/card relative flex w-[285px] shrink-0 flex-col overflow-hidden rounded-2xl bg-[#130c08] text-[#f7f5f0] transition-all duration-300 ease-out sm:w-[340px] lg:w-[375px] ${
+                className={`group/card relative flex w-[285px] shrink-0 flex-col overflow-hidden rounded-2xl bg-[#130c08] text-[#f7f5f0] transition-all duration-200 ease-out active:scale-[0.985] sm:w-[340px] lg:w-[375px] ${
                   isActiveCard
                     ? "z-20 -translate-y-4 scale-[1.06] shadow-[0_30px_60px_-14px_rgba(50,175,255,0.45),0_14px_30px_-10px_rgba(242,78,30,0.4)] ring-2 ring-[#32AFFF]"
                     : isPaused
