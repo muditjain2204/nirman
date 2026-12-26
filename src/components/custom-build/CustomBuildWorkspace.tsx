@@ -472,7 +472,7 @@ export function CustomBuildWorkspace({
                 <div className="mt-1 flex items-baseline justify-between gap-2">
                   <h2 className="text-lg font-semibold">Business Pack</h2>
                   <span className="font-mono text-base font-bold text-[#f24e1e]">
-                    ₹25,000+
+                    ₹30,000+
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[#59544e]">

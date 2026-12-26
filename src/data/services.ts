@@ -433,7 +433,7 @@ export const SERVICES: ServiceItem[] = [
     status: "active",
     tone: "orange",
     tagline:
-      "Build a professional online store using Shopify. Manage products, inventory, payments, orders and customers through a powerful ecommerce dashboard.",
+      "Basic Shopify store setup starting at ₹30,000+. Manage products, inventory, payments, orders and customers through a powerful ecommerce dashboard.",
     shortDescription:
       "Professional Shopify stores with custom storefront design, product catalogues, payment gateways, shipping rules, and mobile-first UX.",
     overview:
@@ -488,7 +488,7 @@ export const SERVICES: ServiceItem[] = [
     status: "active",
     tone: "ivory",
     tagline:
-      "Get a flexible and customizable ecommerce website powered by WordPress and WooCommerce.",
+      "Basic WordPress + WooCommerce store setup starting at ₹30,000+. Get a flexible and customizable ecommerce website powered by WordPress and WooCommerce.",
     shortDescription:
       "Flexible WordPress + WooCommerce online stores with custom design, category management, cart & checkout, payments, and full ownership.",
     overview:

@@ -32,8 +32,8 @@ export const RAZORPAY_CHECKOUT_PLANS: CheckoutPlanConfig[] = [
     name: "Business Website",
     bookingAmountInr: 5000,
     bookingLabel: "₹5,000 Kickoff Deposit",
-    fullAmountInr: 25000,
-    fullLabel: "₹25,000 Base Business Pack",
+    fullAmountInr: 30000,
+    fullLabel: "₹30,000 Base Business Pack",
     summary: "5–8 custom pages + payment, shipping & SEO integrations",
   },
   {
@@ -51,8 +51,8 @@ export const RAZORPAY_CHECKOUT_PLANS: CheckoutPlanConfig[] = [
     name: "3-Month Growth Offer",
     bookingAmountInr: 5000,
     bookingLabel: "₹5,000 Campaign Kickoff Deposit",
-    fullAmountInr: 25000,
-    fullLabel: "₹25,000 Full Business + 3-Month Offer",
+    fullAmountInr: 30000,
+    fullLabel: "₹30,000 Full Business + 3-Month Offer",
     summary: "3 months of marketing for 2-month price + 3 months free updates",
   },
 ];
