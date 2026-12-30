@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/services/shopify",
+        destination: "/services/shopify-store-development",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

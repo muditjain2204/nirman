@@ -15,7 +15,9 @@ import {
 import { SERVICE_SEO_MAP } from "@/lib/seo-pages";
 
 export function generateStaticParams() {
-  return ACTIVE_SERVICES.map((service) => ({ slug: service.slug }));
+  return ACTIVE_SERVICES.filter(
+    (service) => service.slug !== "shopify-store-development"
+  ).map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -96,6 +98,15 @@ export default async function ServiceDetailPage({
                 Delivered remotely for growing brands across India &amp; globally.
               </p>
               <div className="flex flex-col gap-0 pt-1">
+                {service.slug === "business-website-development" ||
+                service.slug === "ecommerce-website-development" ? (
+                  <Link
+                    href="/services/shopify-store-development"
+                    className="inline-flex min-h-[44px] items-center py-1.5 font-mono text-xs text-[#b7e268] underline decoration-[#95BF47]/60 underline-offset-4 hover:text-[#f7f5f0] sm:min-h-0"
+                  >
+                    Shopify Basic Store Launch Package (₹30,000)
+                  </Link>
+                ) : null}
                 {seo?.relatedPricingSlug && seo?.relatedPricingLabel ? (
                   <Link
                     href={`/pricing/${seo.relatedPricingSlug}`}
