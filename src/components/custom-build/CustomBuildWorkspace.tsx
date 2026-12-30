@@ -321,6 +321,13 @@ export function CustomBuildWorkspace({
                 </Link>
               ) : null}
               <Link
+                href="/services/shopify-store-development"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#95BF47]/40 bg-[#95BF47]/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#b7e268] hover:bg-[#95BF47]/20"
+              >
+                <span>Shopify Basic (₹30,000)</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
                 href="/pricing"
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-[#f7f5f0] hover:border-[#ff633e]"
               >

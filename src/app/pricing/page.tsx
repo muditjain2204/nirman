@@ -235,13 +235,22 @@ export default function PricingIndexPage() {
                 branded quotation PDF.
               </p>
             </div>
-            <Link
-              href="/custom-build"
-              className="btn-orange-electric inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-            >
-              <span>Open Custom Build Calculator</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <Link
+                href="/services/shopify-store-development"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#008060]/30 bg-[#008060]/10 px-5 py-3 text-sm font-semibold text-[#00664d] transition-colors hover:bg-[#008060] hover:text-white"
+              >
+                <span>Shopify Basic (₹30,000)</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/custom-build"
+                className="btn-orange-electric inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+              >
+                <span>Open Custom Build Calculator</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
