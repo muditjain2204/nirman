@@ -13,12 +13,14 @@ import {
   X,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { ACTIVE_DIVISIONS } from "@/config/divisions";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import {
   ACTIVE_SERVICES,
   CORE_SERVICES,
   ECOMMERCE_SERVICES,
 } from "@/data/services";
+import { DivisionIcon } from "@/components/divisions/DivisionIcon";
 import { trackEvent } from "@/lib/analytics";
 
 export function Navbar() {
@@ -26,10 +28,14 @@ export function Navbar() {
   const { data: session } = authClient.useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [divisionsOpen, setDivisionsOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileDivisionsOpen, setMobileDivisionsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const divisionsDropdownRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
+  const divisionsTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,12 +53,22 @@ export function Navbar() {
           if (wasOpen) servicesTriggerRef.current?.focus();
           return false;
         });
+        setDivisionsOpen((wasOpen) => {
+          if (wasOpen) divisionsTriggerRef.current?.focus();
+          return false;
+        });
         setMobileOpen(false);
       }
     };
     const onClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setServicesOpen(false);
+      }
+      if (
+        divisionsDropdownRef.current &&
+        !divisionsDropdownRef.current.contains(event.target as Node)
+      ) {
+        setDivisionsOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -66,6 +82,7 @@ export function Navbar() {
   const closeMenus = () => {
     setMobileOpen(false);
     setServicesOpen(false);
+    setDivisionsOpen(false);
   };
 
   const isActive = (href: string) => {
@@ -116,6 +133,160 @@ export function Navbar() {
         <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
           {siteConfig.navItems.map((item) => {
             const active = isActive(item.href);
+
+            if (item.hasDropdown && item.href === "/divisions") {
+              return (
+                <div
+                  key={item.href}
+                  ref={divisionsDropdownRef}
+                  className="relative"
+                  onMouseEnter={() => {
+                    setDivisionsOpen(true);
+                    setServicesOpen(false);
+                  }}
+                  onMouseLeave={() => setDivisionsOpen(false)}
+                  onBlur={(event) => {
+                    if (
+                      divisionsDropdownRef.current &&
+                      !divisionsDropdownRef.current.contains(
+                        event.relatedTarget as Node | null
+                      )
+                    ) {
+                      setDivisionsOpen(false);
+                    }
+                  }}
+                >
+                  <button
+                    ref={divisionsTriggerRef}
+                    type="button"
+                    aria-expanded={divisionsOpen}
+                    aria-controls="divisions-mega-menu"
+                    aria-haspopup="true"
+                    onClick={() => {
+                      setDivisionsOpen((prev) => !prev);
+                      setServicesOpen(false);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium tracking-tight transition-colors ${
+                      active || divisionsOpen
+                        ? "bg-white/[0.08] text-[#f7f5f0]"
+                        : "text-[#f7f5f0]/75 hover:text-[#f7f5f0]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        divisionsOpen ? "rotate-180 text-[#ff633e]" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {divisionsOpen ? (
+                      <m.div
+                        id="divisions-mega-menu"
+                        role="menu"
+                        aria-label="Divisions menu"
+                        initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 28,
+                          mass: 0.72,
+                        }}
+                        className="absolute top-full left-1/2 mt-2.5 max-h-[calc(100vh-5.5rem)] w-[780px] max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-y-auto rounded-[28px] border border-white/15 bg-[#110d0b]/97 p-5 text-[#f7f5f0] shadow-[0_28px_70px_-14px_rgba(0,0,0,0.68)] backdrop-blur-2xl"
+                      >
+                        <div className="mb-3 flex items-center justify-between border-b border-white/10 px-1 pb-2.5">
+                          <span className="font-mono text-[11px] tracking-[0.14em] text-[#a69f96] uppercase">
+                            Three Specialized Divisions
+                          </span>
+                          <Link
+                            href="/divisions"
+                            role="menuitem"
+                            onClick={() => setDivisionsOpen(false)}
+                            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#ff633e] hover:text-[#f7f5f0]"
+                          >
+                            All Divisions
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-3">
+                          {ACTIVE_DIVISIONS.map((division) => (
+                            <div
+                              key={division.id}
+                              className="rounded-2xl border p-3.5"
+                              style={{
+                                backgroundColor: division.theme.darkSurface,
+                                borderColor: division.theme.darkBorderRgba,
+                              }}
+                            >
+                              <Link
+                                href={`/divisions/${division.slug}`}
+                                role="menuitem"
+                                onClick={() => setDivisionsOpen(false)}
+                                className="flex items-center gap-2.5 border-b border-white/10 pb-2.5"
+                              >
+                                <span
+                                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                                  style={{
+                                    backgroundColor: division.theme.primary,
+                                    color: division.theme.onPrimary,
+                                  }}
+                                >
+                                  <DivisionIcon name={division.icon} className="h-4 w-4" />
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="truncate text-xs font-bold tracking-wide text-[#f7f5f0]">
+                                    {division.name}
+                                  </p>
+                                  <p
+                                    className="truncate font-mono text-[9.5px]"
+                                    style={{ color: division.theme.secondary }}
+                                  >
+                                    {division.pillarLabel}
+                                  </p>
+                                </div>
+                              </Link>
+
+                              <ul className="mt-2.5 space-y-1">
+                                <li>
+                                  <Link
+                                    href={`/divisions/${division.slug}`}
+                                    role="menuitem"
+                                    onClick={() => setDivisionsOpen(false)}
+                                    className="block rounded-lg px-2 py-1 text-xs font-medium text-[#f7f5f0]/90 hover:bg-white/[0.06]"
+                                  >
+                                    Overview
+                                  </Link>
+                                </li>
+                                {division.services.map((svc) => (
+                                  <li key={svc.id}>
+                                    <Link
+                                      href={
+                                        svc.existingUrl ??
+                                        `/divisions/${division.slug}/${svc.slug}`
+                                      }
+                                      role="menuitem"
+                                      onClick={() => setDivisionsOpen(false)}
+                                      className="block rounded-lg px-2 py-1 text-[11px] text-[#f7f5f0]/72 hover:bg-white/[0.06] hover:text-[#f7f5f0]"
+                                    >
+                                      {svc.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </m.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
+              );
+            }
 
             if (item.hasDropdown) {
               return (
@@ -386,6 +557,56 @@ export function Navbar() {
               <div className="flex flex-col gap-1">
                 {siteConfig.navItems.map((item) => {
                   const active = isActive(item.href);
+                  if (item.hasDropdown && item.href === "/divisions") {
+                    return (
+                      <div key={item.href} className="border-b border-white/[0.06] py-2">
+                        <button
+                          type="button"
+                          onClick={() => setMobileDivisionsOpen((prev) => !prev)}
+                          aria-expanded={mobileDivisionsOpen}
+                          className="flex w-full items-center justify-between py-2 text-left text-base font-medium text-[#f7f5f0]"
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            className={`h-4 w-4 text-[#ff633e] transition-transform ${
+                              mobileDivisionsOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {mobileDivisionsOpen ? (
+                          <div className="mt-1 mb-2 flex flex-col gap-2 pl-3">
+                            <Link
+                              href="/divisions"
+                              onClick={closeMenus}
+                              className="py-1 text-sm font-medium text-[#ff633e]"
+                            >
+                              All Divisions Overview
+                            </Link>
+                            {ACTIVE_DIVISIONS.map((division) => (
+                              <Link
+                                key={division.id}
+                                href={`/divisions/${division.slug}`}
+                                onClick={closeMenus}
+                                className="flex items-center justify-between rounded-xl border px-3 py-2 text-sm text-[#f7f5f0]"
+                                style={{
+                                  borderColor: division.theme.darkBorderRgba,
+                                  backgroundColor: division.theme.darkSurface,
+                                }}
+                              >
+                                <span className="font-semibold">{division.name}</span>
+                                <span
+                                  className="font-mono text-[10px] uppercase"
+                                  style={{ color: division.theme.secondary }}
+                                >
+                                  {division.pillarLabel}
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  }
                   if (item.hasDropdown) {
                     return (
                       <div key={item.href} className="border-b border-white/[0.06] py-2">

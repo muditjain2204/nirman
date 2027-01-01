@@ -21,6 +21,7 @@ export const siteConfig = {
   },
   navItems: [
     { label: "Home", href: "/" },
+    { label: "Divisions", href: "/divisions", hasDropdown: true },
     { label: "Services", href: "/services", hasDropdown: true },
     { label: "Our Work", href: "/work" },
     { label: "Pricing", href: "/pricing" },
