@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import { ScrollDriftBlock, ScrollReveal } from "@/components/ScrollMotion";
+import { ACTIVE_DIVISIONS } from "@/config/divisions";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { ACTIVE_SERVICES } from "@/data/services";
 
@@ -33,7 +34,41 @@ export function Footer() {
 
         {/* Navigation Grid */}
         <ScrollReveal yOffset={24}>
-          <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Divisions */}
+          <div>
+            <h2 className="font-mono text-xs tracking-[0.16em] text-[#a69f96] uppercase">
+              Divisions
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <Link
+                  href="/divisions"
+                  className="text-sm text-[#f7f5f0]/80 transition-colors hover:text-[#ff633e]"
+                >
+                  All Divisions
+                </Link>
+              </li>
+              {ACTIVE_DIVISIONS.map((division) => (
+                <li key={division.id}>
+                  <Link
+                    href={`/divisions/${division.slug}`}
+                    className="inline-flex items-center gap-2 text-sm text-[#f7f5f0]/85 transition-opacity hover:opacity-100"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: division.theme.primary }}
+                    />
+                    <span>
+                      {division.name} ({division.shortName})
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Services */}
           <div>
             <h2 className="font-mono text-xs tracking-[0.16em] text-[#a69f96] uppercase">

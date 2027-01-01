@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { ACTIVE_DIVISIONS } from "@/config/divisions";
 import { PRICING_PACKAGES } from "@/data/agency";
 import { PROJECTS } from "@/data/projects";
 import { ACTIVE_SERVICES } from "@/data/services";
@@ -84,5 +85,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...pricingRoutes, ...projectRoutes];
+  const divisionRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/divisions`,
+      lastModified: coreUpdated,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...ACTIVE_DIVISIONS.map((division) => ({
+      url: `${baseUrl}/divisions/${division.slug}`,
+      lastModified: coreUpdated,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+  ];
+
+  return [
+    ...staticRoutes,
+    ...divisionRoutes,
+    ...serviceRoutes,
+    ...pricingRoutes,
+    ...projectRoutes,
+  ];
 }
