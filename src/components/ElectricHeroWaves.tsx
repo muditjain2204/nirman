@@ -401,7 +401,7 @@ export function ElectricHeroWaves() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-[8] overflow-hidden mix-blend-screen"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>

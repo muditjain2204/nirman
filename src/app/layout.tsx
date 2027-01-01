@@ -1,7 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { Anton, DM_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Anton,
+  Bodoni_Moda,
+  DM_Sans,
+  JetBrains_Mono,
+  Montserrat,
+} from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -29,6 +35,22 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-nirman-black",
+  display: "swap",
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["italic"],
+  variable: "--font-bodoni-moda",
   display: "swap",
 });
 
@@ -112,7 +134,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${anton.variable} ${jetbrainsMono.variable}`}
+      className={`${dmSans.variable} ${anton.variable} ${jetbrainsMono.variable} ${montserrat.variable} ${bodoniModa.variable}`}
     >
       <body
         suppressHydrationWarning
